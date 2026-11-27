@@ -6,24 +6,28 @@
   <title>Rutgers University — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    .pdf-embed {
-      display: block;
-      width: 100%;
-      height: 750px;
-      margin-top: 1rem;
+    .rutgers-section {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 4px;
-      background: #ebe6dc;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
     }
-    .pdf-fallback {
-      margin: 0.75rem 0 0;
-      font-size: 0.92rem;
-      color: var(--muted);
+    .rutgers-section > h3 {
+      margin: 0 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--navy);
+      font-size: 1.45rem;
     }
-    @media (max-width: 640px) {
-      .pdf-embed {
-        height: 500px;
-      }
+    .rutgers-section p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .rutgers-section p:last-child {
+      margin-bottom: 0;
     }
   </style>
 </head>
@@ -47,13 +51,11 @@
 
   <main class="container">
     <h2>Rutgers University</h2>
-    <p>Anchored in New Brunswick as a major public research university, Rutgers was founded in 1771 as Queen's College, relocated and returned during the Revolutionary War, and was renamed in honor of benefactor Henry Rutgers before becoming the state university of New Jersey in 1956.</p>
 
-    <article class="card">
-      <h3>History of Rutgers College, 1766-1924</h3>
-      <iframe class="pdf-embed" src="https://archive.org/stream/historyofrutgers00demauoft" title="History of Rutgers College, 1766-1924"></iframe>
-      <p class="pdf-fallback"><a href="https://archive.org/details/historyofrutgers00demauoft" target="_blank" rel="noopener">Open or download on Internet Archive in a new tab</a></p>
-    </article>
+    <section class="rutgers-section" aria-labelledby="rutgers-history">
+      <h3 id="rutgers-history">Founding and Early History</h3>
+      <p>Rutgers University started right here in New Brunswick, but it wasn't always based out of the Hub City. On November 10, 1766, Governor William Franklin signed the charter to create Queen's College. But classes wouldn't start until five years later. On May 7, 1771 the new college's Board of Trustees choose New Brunswick over Hackensack in a 10-7 vote held in Hackensack. On October 5, 1771, the Trustees met again, Chaired by Governor Franklin, and they unanimously selected Frederick Frelinghuysen to be the first and at that time only “tutor” or professor at the school. On November 12, 1771, Queen's College opens in a tavern called the Sign of the Red Lion… a building built by Dirk Schuyler on land leased from Phillip French, one of the members of the Board of Trustees. French acquired the full rights to the property on December 13 and sold it to the Trustees.</p>
+    </section>
   </main>
 
   <footer>
