@@ -5,6 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Significant Events — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .event-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .event-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .event-item:last-child {
+      margin-bottom: 0;
+    }
+    .event-date {
+      margin: 0 0 0.45rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .event-description {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -26,30 +56,13 @@
 
   <main class="container">
     <h2>Significant Events</h2>
-    <p>Key historical milestones in New Brunswick, New Jersey, presented chronologically.</p>
 
-    <div class="card-grid">
-      <article class="card">
-        <p class="meta">1680s</p>
-        <h3>Early Settlement at Prigmore's Swamp &amp; Raritan Landing</h3>
-        <p>Early river crossing and landing activity establishes New Brunswick as a key link between Philadelphia and New York.</p>
-      </article>
-      <article class="card">
-        <p class="meta">1730</p>
-        <h3>Royal Charter Granted</h3>
-        <p>New Brunswick receives its charter as a municipality, formalizing local governance along the Raritan River.</p>
-      </article>
-      <article class="card">
-        <p class="meta">1771</p>
-        <h3>Queen's College Charter Established in New Brunswick</h3>
-        <p>The colonial college that became Rutgers University settles in New Brunswick following its 1766 charter.</p>
-      </article>
-      <article class="card">
-        <p class="meta">1830s</p>
-        <h3>Delaware and Raritan Canal &amp; Rail Era</h3>
-        <p>Canal and railroad connections accelerate freight, industry, and travel through New Brunswick.</p>
-      </article>
-    </div>
+    <ul class="event-list">
+      <li class="event-item">
+        <h3 class="event-date">July 9, 1776</h3>
+        <p class="event-description">John Neilson stood on a table in front of the White Hall Tavern on Albany Street, and read the Declaration of Independence aloud in public. The audience included "Patriots" supportive of American independence who cheered at the conclusion of the reading, though several "Loyalists" who opposed independence also were present.</p>
+      </li>
+    </ul>
   </main>
 
   <footer>
