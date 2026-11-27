@@ -5,6 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resources — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .section-heading {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-top: 2.25rem;
+      margin-bottom: 1.5rem;
+      color: var(--navy);
+      font-size: 1.5rem;
+    }
+    .subsection-heading {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+    .resource-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .sanborn-index-img {
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ebe6dc;
+    }
+    .link-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .link-list li {
+      margin-bottom: 0.75rem;
+    }
+    .link-list li:last-child {
+      margin-bottom: 0;
+    }
+    .link-list a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .link-list a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -26,22 +76,27 @@
 
   <main class="container">
     <h2>Resources</h2>
-    <p class="lead">Digitized maps, archival newspapers, institutional repositories, and research tools for investigating New Brunswick history.</p>
 
-    <div class="entry">
-      <h3>Sanborn Fire Insurance Maps (Library of Congress)</h3>
-      <p>High-resolution 1886 and later Sanborn map sheets of New Brunswick detailing building footprints, construction materials, street numbers, and historic landmarks.</p>
-    </div>
+    <h3 class="section-heading">Maps</h3>
 
-    <div class="entry">
-      <h3>19th-Century New Brunswick Newspapers</h3>
-      <p>Archival issues of <em>The Fredonian</em>, <em>New Brunswick Daily Times</em>, and regional dispatches preserved via Chronicling America and digitized microfilm collections.</p>
-    </div>
+    <article class="resource-card">
+      <h4 class="subsection-heading">Sanborn Fire Insurance Maps</h4>
+      <p>May 1886 Sanborn Map &amp; Publishing Co. index sheet for New Brunswick, New Jersey, showing numbered sheets 1 through 17, street index, and building legend.</p>
+      <img class="sanborn-index-img" src="/images/maps/new-brunswick-1886-sanborn-index.png" alt="May 1886 Sanborn Fire Insurance Map index sheet for New Brunswick, New Jersey" />
+    </article>
 
-    <div class="entry">
-      <h3>Local Archives &amp; Historical Repositories</h3>
-      <p>Research collections at the New Brunswick Free Public Library, Rutgers Special Collections and University Archives, and Middlesex County Clerk land records.</p>
-    </div>
+    <h3 class="section-heading">Links</h3>
+
+    <article class="resource-card">
+      <ul class="link-list">
+        <li><a href="https://www.loc.gov/resource/g3814nm.g3814nm_g055651886/?st=gallery">Library of Congress — Sanborn Fire Insurance Map from New Brunswick, Middlesex County (May 1886)</a></li>
+        <li><a href="https://hdl.rutgers.edu/1782.1/rucore00000002110.Map.000060210">Rutgers University Libraries (RUcore) — Sanborn Map of New Brunswick, New Jersey 1886 Index Map</a></li>
+        <li><a href="https://www.nbfpl.org/local-history">New Brunswick Free Public Library — Local History</a></li>
+        <li><a href="http://nbfplarchive.org/">New Brunswick Free Public Library Archives</a></li>
+        <li><a href="https://ejotv.catalogaccess.com/home">Middlesex County History Hub</a></li>
+        <li><a href="https://www.njstatelib.org/database/sanborn_maps_new_jersey_pre_1923_in_color/">New Jersey State Library — Pre-1923 Sanborn Maps of New Jersey</a></li>
+      </ul>
+    </article>
   </main>
 
   <footer>
