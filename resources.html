@@ -303,51 +303,6 @@
     </article>
 
     <article class="resource-card">
-      <h4 class="subsection-heading">Sanborn Fire Insurance Maps</h4>
-      <p>May 1886 Sanborn Map &amp; Publishing Co. index sheet for New Brunswick, New Jersey, showing numbered sheets 1 through 17, street index, and building legend. Click a numbered sheet area (2–17) to open that sheet.</p>
-
-      <div id="sanborn-editor-bar" class="sanborn-editor-bar">
-        <div class="editor-controls">
-          <strong>Coordinate Editor:</strong>
-          <label for="sheet-select">Active Sheet:</label>
-          <select id="sheet-select"></select>
-          <button type="button" id="add-point-btn">+ Add Corner</button>
-          <button type="button" id="remove-point-btn">- Remove Last Corner</button>
-          <button type="button" id="copy-svg-btn" class="primary">Copy &lt;svg&gt; Overlay Code</button>
-          <span id="copy-status"></span>
-        </div>
-        <textarea id="editor-output" class="editor-output" readonly></textarea>
-      </div>
-
-      <div id="sanborn-wrapper" class="sanborn-wrapper">
-        <img
-          id="sanborn-1886-index"
-          class="sanborn-index-img"
-          src="/images/maps/1886-sanborn-index.png"
-          alt="May 1886 Sanborn Fire Insurance Map index sheet for New Brunswick, New Jersey"
-        />
-        <svg id="sanborn-overlay" class="sanborn-overlay" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive Sanborn Map Sheet Selector">
-          <a href="http://arks.princeton.edu/ark:/88435/w9505258n" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="29,361 121,441 180,368 85,290"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/rj430666k" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="232,428 261,422 288,397 206,334 132,427 206,497"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/ms35tb745" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="207,524 335,525 324,410 232,431 209,489"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/h128ng81v" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="312,365 333,462 440,436 377,330"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/c821gm904" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="330,461 338,525 477,525 439,435"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/7m01bn79n" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="384,527 386,637 444,636 447,645 490,648 486,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/3t945s88w" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="260,525 259,608 383,609 384,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/02870x981" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="190,596 160,623 256,661 257,524 168,526"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/v979v5185" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="52,581 91,679 189,595 167,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/qj72p9240" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="100,668 185,762 285,672 156,622"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/ks65hf31f" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="250,709 381,710 386,610 257,610 256,663 288,674"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/g158bk403" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="400,770 493,738 493,649 450,648 445,637 387,637 382,712"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/bc386m316" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="383,845 375,826 414,814 381,710 287,730 296,756 307,783 366,850"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/6m311r40g" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="335,893 329,884 365,852 284,756 209,819 298,926"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/2v23vw501" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="330,884 397,966 451,913 415,817 383,827 386,847 368,849"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/z316q370t" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="404,772 444,899 550,868 496,739"></polygon></a>
-        </svg>
-      </div>
-    </article>
-
-    <article class="resource-card">
       <h4 class="subsection-heading">1876 New Brunswick Ward Maps</h4>
       <p>Click any ward map below to view it larger.</p>
 
@@ -419,6 +374,65 @@
           <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_6thward.jpg" alt="1876 New Brunswick Map — 6th Ward" />
         </button>
         <p class="map-caption-hint">Click the map to view it larger.</p>
+      </div>
+    </article>
+
+    <article class="resource-card">
+      <h4 class="subsection-heading">1882 Middlesex County Map</h4>
+      <button
+        type="button"
+        class="zoomable-map-btn"
+        data-zoom-src="/images/maps/middlesex_county_map_1882.jpg"
+        data-zoom-alt="Enlarged 1882 Middlesex County Map"
+        aria-label="Enlarge 1882 Middlesex County Map"
+      >
+        <img class="zoomable-map-img" src="/images/maps/middlesex_county_map_1882.jpg" alt="1882 Middlesex County Map" />
+      </button>
+      <p class="map-caption-hint">Click the map to view it larger.</p>
+    </article>
+
+    <article class="resource-card">
+      <h4 class="subsection-heading">Sanborn Fire Insurance Maps</h4>
+      <p>May 1886 Sanborn Map &amp; Publishing Co. index sheet for New Brunswick, New Jersey, showing numbered sheets 1 through 17, street index, and building legend. Click a numbered sheet area (2–17) to open that sheet.</p>
+
+      <div id="sanborn-editor-bar" class="sanborn-editor-bar">
+        <div class="editor-controls">
+          <strong>Coordinate Editor:</strong>
+          <label for="sheet-select">Active Sheet:</label>
+          <select id="sheet-select"></select>
+          <button type="button" id="add-point-btn">+ Add Corner</button>
+          <button type="button" id="remove-point-btn">- Remove Last Corner</button>
+          <button type="button" id="copy-svg-btn" class="primary">Copy &lt;svg&gt; Overlay Code</button>
+          <span id="copy-status"></span>
+        </div>
+        <textarea id="editor-output" class="editor-output" readonly></textarea>
+      </div>
+
+      <div id="sanborn-wrapper" class="sanborn-wrapper">
+        <img
+          id="sanborn-1886-index"
+          class="sanborn-index-img"
+          src="/images/maps/1886-sanborn-index.png"
+          alt="May 1886 Sanborn Fire Insurance Map index sheet for New Brunswick, New Jersey"
+        />
+        <svg id="sanborn-overlay" class="sanborn-overlay" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive Sanborn Map Sheet Selector">
+          <a href="http://arks.princeton.edu/ark:/88435/w9505258n" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="29,361 121,441 180,368 85,290"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/rj430666k" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="232,428 261,422 288,397 206,334 132,427 206,497"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/ms35tb745" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="207,524 335,525 324,410 232,431 209,489"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/h128ng81v" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="312,365 333,462 440,436 377,330"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/c821gm904" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="330,461 338,525 477,525 439,435"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/7m01bn79n" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="384,527 386,637 444,636 447,645 490,648 486,524"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/3t945s88w" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="260,525 259,608 383,609 384,524"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/02870x981" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="190,596 160,623 256,661 257,524 168,526"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/v979v5185" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="52,581 91,679 189,595 167,524"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/qj72p9240" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="100,668 185,762 285,672 156,622"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/ks65hf31f" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="250,709 381,710 386,610 257,610 256,663 288,674"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/g158bk403" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="400,770 493,738 493,649 450,648 445,637 387,637 382,712"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/bc386m316" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="383,845 375,826 414,814 381,710 287,730 296,756 307,783 366,850"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/6m311r40g" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="335,893 329,884 365,852 284,756 209,819 298,926"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/2v23vw501" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="330,884 397,966 451,913 415,817 383,827 386,847 368,849"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/z316q370t" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="404,772 444,899 550,868 496,739"></polygon></a>
+        </svg>
       </div>
     </article>
 
