@@ -19,6 +19,21 @@
       font-size: 1.25rem;
       color: var(--navy);
     }
+    .ward-item {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .ward-item:first-of-type {
+      margin-top: 1rem;
+      padding-top: 0;
+      border-top: none;
+    }
+    .ward-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
     .resource-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -30,7 +45,7 @@
       display: block;
       width: 100%;
       max-width: 780px;
-      margin-top: 1rem;
+      margin-top: 0.5rem;
       padding: 0;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -275,8 +290,14 @@
 
     <article class="resource-card">
       <h4 class="subsection-heading">1872 Map of New Brunswick and Princeton</h4>
-      <button type="button" id="open-1872-map" class="zoomable-map-btn" aria-label="Enlarge 1872 Map of New Brunswick and Princeton">
-        <img class="zoomable-map-img" src="/images/maps/1872.jpg" alt="1872 Map of New Brunswick and Princeton" />
+      <button
+        type="button"
+        class="zoomable-map-btn"
+        data-zoom-src="/images/maps/NewBrunswick1872.jpg"
+        data-zoom-alt="Enlarged 1872 Map of New Brunswick and Princeton"
+        aria-label="Enlarge 1872 Map of New Brunswick and Princeton"
+      >
+        <img class="zoomable-map-img" src="/images/maps/NewBrunswick1872.jpg" alt="1872 Map of New Brunswick and Princeton" />
       </button>
       <p class="map-caption-hint">Click the map to view it larger.</p>
     </article>
@@ -326,10 +347,85 @@
       </div>
     </article>
 
-    <div id="map-lightbox" class="map-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged 1872 Map of New Brunswick and Princeton">
+    <article class="resource-card">
+      <h4 class="subsection-heading">1876 New Brunswick Ward Maps</h4>
+      <p>Click any ward map below to view it larger.</p>
+
+      <div class="ward-item">
+        <h5 class="ward-title">1st Ward</h5>
+        <button
+          type="button"
+          class="zoomable-map-btn"
+          data-zoom-src="/images/maps/newbrunswick_1876_1st_ward.jpg"
+          data-zoom-alt="Enlarged 1876 New Brunswick Map — 1st Ward"
+          aria-label="Enlarge 1876 New Brunswick Map — 1st Ward"
+        >
+          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_1st_ward.jpg" alt="1876 New Brunswick Map — 1st Ward" />
+        </button>
+        <p class="map-caption-hint">Click the map to view it larger.</p>
+      </div>
+
+      <div class="ward-item">
+        <h5 class="ward-title">2nd Ward</h5>
+        <button
+          type="button"
+          class="zoomable-map-btn"
+          data-zoom-src="/images/maps/newbrunswick_1876_2ndward.jpg"
+          data-zoom-alt="Enlarged 1876 New Brunswick Map — 2nd Ward"
+          aria-label="Enlarge 1876 New Brunswick Map — 2nd Ward"
+        >
+          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_2ndward.jpg" alt="1876 New Brunswick Map — 2nd Ward" />
+        </button>
+        <p class="map-caption-hint">Click the map to view it larger.</p>
+      </div>
+
+      <div class="ward-item">
+        <h5 class="ward-title">3rd &amp; 4th Wards</h5>
+        <button
+          type="button"
+          class="zoomable-map-btn"
+          data-zoom-src="/images/maps/newbrunswick_1876_3rd_4th_.jpg"
+          data-zoom-alt="Enlarged 1876 New Brunswick Map — 3rd &amp; 4th Wards"
+          aria-label="Enlarge 1876 New Brunswick Map — 3rd &amp; 4th Wards"
+        >
+          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_3rd_4th_.jpg" alt="1876 New Brunswick Map — 3rd &amp; 4th Wards" />
+        </button>
+        <p class="map-caption-hint">Click the map to view it larger.</p>
+      </div>
+
+      <div class="ward-item">
+        <h5 class="ward-title">5th Ward</h5>
+        <button
+          type="button"
+          class="zoomable-map-btn"
+          data-zoom-src="/images/maps/newbrunswick_1876_5th_ward.jpg"
+          data-zoom-alt="Enlarged 1876 New Brunswick Map — 5th Ward"
+          aria-label="Enlarge 1876 New Brunswick Map — 5th Ward"
+        >
+          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_5th_ward.jpg" alt="1876 New Brunswick Map — 5th Ward" />
+        </button>
+        <p class="map-caption-hint">Click the map to view it larger.</p>
+      </div>
+
+      <div class="ward-item">
+        <h5 class="ward-title">6th Ward</h5>
+        <button
+          type="button"
+          class="zoomable-map-btn"
+          data-zoom-src="/images/maps/newbrunswick_1876_6thward.jpg"
+          data-zoom-alt="Enlarged 1876 New Brunswick Map — 6th Ward"
+          aria-label="Enlarge 1876 New Brunswick Map — 6th Ward"
+        >
+          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_6thward.jpg" alt="1876 New Brunswick Map — 6th Ward" />
+        </button>
+        <p class="map-caption-hint">Click the map to view it larger.</p>
+      </div>
+    </article>
+
+    <div id="map-lightbox" class="map-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Map">
       <div class="map-lightbox-inner">
-        <button type="button" id="close-1872-map" class="map-lightbox-close" aria-label="Close enlarged map">&times;</button>
-        <img class="map-lightbox-img" src="/images/maps/1872.jpg" alt="Enlarged 1872 Map of New Brunswick and Princeton" />
+        <button type="button" id="close-map-lightbox" class="map-lightbox-close" aria-label="Close enlarged map">&times;</button>
+        <img id="map-lightbox-img" class="map-lightbox-img" src="" alt="" />
       </div>
     </div>
 
@@ -361,23 +457,40 @@
 
   <script>
     (function () {
-      const openBtn = document.getElementById("open-1872-map");
+      const zoomButtons = Array.from(document.querySelectorAll(".zoomable-map-btn"));
       const lightbox = document.getElementById("map-lightbox");
-      const closeBtn = document.getElementById("close-1872-map");
+      const lightboxImg = document.getElementById("map-lightbox-img");
+      const closeBtn = document.getElementById("close-map-lightbox");
+      let lastTrigger = null;
 
-      if (openBtn && lightbox && closeBtn) {
-        function openLightbox() {
+      if (zoomButtons.length && lightbox && lightboxImg && closeBtn) {
+        function openLightbox(trigger) {
+          const src = trigger.getAttribute("data-zoom-src");
+          const alt = trigger.getAttribute("data-zoom-alt") || "";
+          if (!src) return;
+          lastTrigger = trigger;
+          lightboxImg.src = src;
+          lightboxImg.alt = alt;
           lightbox.classList.add("open");
           closeBtn.focus();
         }
+
         function closeLightbox() {
           lightbox.classList.remove("open");
-          openBtn.focus();
+          lightboxImg.src = "";
+          if (lastTrigger) {
+            lastTrigger.focus();
+            lastTrigger = null;
+          }
         }
-        openBtn.addEventListener("click", openLightbox);
+
+        zoomButtons.forEach((btn) => {
+          btn.addEventListener("click", () => openLightbox(btn));
+        });
+
         closeBtn.addEventListener("click", closeLightbox);
         lightbox.addEventListener("click", (e) => {
-          if (e.target === lightbox || e.target.classList.contains("map-lightbox-img")) {
+          if (e.target === lightbox || e.target === lightboxImg) {
             closeLightbox();
           }
         });
