@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oldest Buildings — Hub City History</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><a href="/">Hub City History</a></h1>
+      <p>Primary Sources, Historic Maps &amp; Neighborhood Archives of New Brunswick, New Jersey</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a class="active" href="/oldest-buildings.html">Oldest Buildings</a>
+      <a href="/significant-events.html">Significant Events</a>
+      <a href="/local-government.html">Local Government</a>
+      <a href="/rutgers-university.html">Rutgers University</a>
+      <a href="/resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h2>Oldest Buildings</h2>
+    <p class="lead">Tracing New Brunswick's surviving colonial, Federal, and 19th-century architecture across downtown and residential corridors.</p>
+
+    <div class="entry">
+      <h3>Christ Episcopal Church (5 Paterson Street)</h3>
+      <p>Established in 1742, with its stone tower dating to 1773 and the current Gothic Revival nave constructed in 1852—one of the oldest continuous landmarks in downtown New Brunswick.</p>
+    </div>
+
+    <div class="entry">
+      <h3>Buccleuch Mansion (Buccleuch Park)</h3>
+      <p>Built circa 1739 by Anthony White overlooking the Raritan River, later occupied by British officers during the Revolutionary War and preserved in Buccleuch Park.</p>
+    </div>
+
+    <div class="entry">
+      <h3>1886 Sanborn Map Surviving Structures Survey</h3>
+      <p>Street-by-street comparisons of 1886 Sanborn Fire Insurance map footprints against modern aerial imagery along Easton Avenue, Suydam Street, and surrounding blocks.</p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
+  </footer>
+</body>
+</html>
