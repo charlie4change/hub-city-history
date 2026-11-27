@@ -5,6 +5,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Local Government — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .gov-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .gov-section > h3 {
+      margin: 0 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--navy);
+      font-size: 1.45rem;
+    }
+    .era-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 0.9rem;
+      overflow: hidden;
+    }
+    .era-group:last-child {
+      margin-bottom: 0;
+    }
+    .era-group summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.95rem 1.25rem;
+      background: #efeae0;
+      color: var(--navy);
+      font-size: 1.18rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+      user-select: none;
+    }
+    .era-group summary::-webkit-details-marker {
+      display: none;
+    }
+    .era-group summary::after {
+      content: "+";
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .era-group[open] summary {
+      border-bottom-color: var(--border);
+    }
+    .era-group[open] summary::after {
+      content: "−";
+    }
+    .era-group summary:hover {
+      background: #e7e0d2;
+    }
+    .era-content {
+      padding: 1.15rem 1.25rem;
+    }
+    .leader-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .leader-item {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .leader-item:first-child {
+      padding-top: 0;
+    }
+    .leader-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .leader-name {
+      margin: 0 0 0.15rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .leader-years {
+      display: block;
+      margin: 0 0 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .leader-notes {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -26,46 +125,115 @@
 
   <main class="container">
     <h2>Local Government</h2>
-    <p>Chronological record of New Brunswick's mayors, council presidents, and municipal leadership structures.</p>
 
-    <section aria-labelledby="colonial-mayors">
-      <h3 id="colonial-mayors">Colonial Mayors</h3>
-      <p>Appointed under the royal charter during the colonial period prior to New Brunswick's re-incorporation as a city in 1784.</p>
+    <section class="gov-section" aria-labelledby="forms-of-government">
+      <h3 id="forms-of-government">Forms of Government</h3>
+      <p>Content coming soon.</p>
     </section>
 
-    <section aria-labelledby="council-presidents">
-      <h3 id="council-presidents">Common Council Presidents (1784–1801)</h3>
-      <p>Following the 1784 city charter, leadership of the Common Council rotated annually under exact term dates before the office of Mayor resumed.</p>
-    </section>
+    <section class="gov-section" aria-labelledby="city-leaders">
+      <h3 id="city-leaders">City Leaders</h3>
 
-    <section aria-labelledby="five-year-mayors">
-      <h3 id="five-year-mayors">Five-Year Term Mayors</h3>
-      <p>Mayors serving five-year terms under New Brunswick's municipal charter provisions.</p>
-    </section>
+      <details class="era-group" open>
+        <summary>Colonial Mayors (1730–1784)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li class="leader-item">
+              <h4 class="leader-name">Thomas Farmer</h4>
+              <span class="leader-years">1730–1747</span>
+              <p class="leader-notes">Thomas Farmer was the first mayor of New Brunswick, appointed under the royal charter granted December 30, 1730 by Colonel John Montgomerie, the colonial governor of New York and New Jersey. Farmer served for over 16 years, until mid-1747.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">James Hude</h4>
+              <span class="leader-years">1747–1762</span>
+              <p class="leader-notes">After more than 16 years as the city's recorder, James Hude was appointed the mayor by order of the colonial governor of New Jersey, Jonathan Belcher, in August 1747. He died in office in November 1762.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">William Ouke</h4>
+              <span class="leader-years">1762–1778</span>
+              <p class="leader-notes">As the city's recorder, Ouke took over as mayor after the death of James Hude, and was installed as mayor under the city's second royal charter, which was dated February 12, 1763. Ouke died in office after a combined 42 years as alderman, recorder, or mayor.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">William Harrison</h4>
+              <span class="leader-years">1778–1784</span>
+              <p class="leader-notes">Harrison took over as mayor after the death of William Ouke, and was the last colonial mayor of New Brunswick. His term ended when New Jersey granted New Brunswick's state charter on September 30, 1784.</p>
+            </li>
+          </ul>
+        </div>
+      </details>
 
-    <section aria-labelledby="one-year-mayors">
-      <h3 id="one-year-mayors">One-Year Term Mayors</h3>
-      <p>Mayors elected to one-year terms during periods of annual mayoral elections.</p>
-    </section>
+      <details class="era-group">
+        <summary>Common Council Presidents (1784–1801)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li class="leader-item">
+              <h4 class="leader-name">Azariah Dunham</h4>
+              <span class="leader-years">1784–1790</span>
+              <p class="leader-notes">Formerly a member of the Continental Congress and the General Assembly, Dunham became the first president of New Brunswick Common Council under the state charter. Died in office January 22, 1790.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">John Schureman</h4>
+              <span class="leader-years">1790–1793</span>
+              <p class="leader-notes">Chosen to replace Azariah Dunham as President of the New Brunswick Common Council after his death.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">Lewis Ford Dunham</h4>
+              <span class="leader-years">1793–1794</span>
+              <p class="leader-notes">The son of former mayor Azariah Dunham, Dr. Lewis Ford Dunham was a surgeon in the American Army and went on to be lead the State Medical Society from 1791-1816.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">John Bubenheim Bayard</h4>
+              <span class="leader-years">1794–1796</span>
+              <p class="leader-notes">Served as a Colonel in Continental Army during the Revolutionary War. Bayard was also a member of the Continental Congress and Speaker of the Pennsylvania Assembly before relocating to New Brunswick in 1788. In 1794, he was chosen to replace Lewis Dunham as the president of New Brunswick Common Council. He went on to become a judge in the Court of Common Pleas.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">Abraham Schuyler</h4>
+              <span class="leader-years">1796–1801</span>
+            </li>
+          </ul>
+        </div>
+      </details>
 
-    <section aria-labelledby="two-year-mayors">
-      <h3 id="two-year-mayors">Two-Year Term Mayors</h3>
-      <p>Mayors elected to two-year terms under subsequent municipal charter updates.</p>
-    </section>
+      <details class="era-group">
+        <summary>Five-Year Term Mayors (1801–1838)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li class="leader-item">
+              <h4 class="leader-name">James Schureman</h4>
+              <span class="leader-years">1801–1813</span>
+              <p class="leader-notes">Son of former council president of New Brunswick John Schureman, James Schureman was born in the city. A second Lt. in the Revolutionary War, James Schureman became a merchant and trustee of his alma mater Queen’s College (today known as Rutgers University). He was a member of the Provincial Congress of New Jersey in 1786, a member of the Continental Congress from 1786-88. He also served as one of the city's first representatives in the United States Congress from 1789-1791, and again from 1797-1799, before becoming US Senator in 1799. James Schureman was appointed to serve as mayor by the New Jersey Legislature under the 1801 charter. He resigned on November 12, 1813 and once again returned to the House of Representatives. He would again return to the mayor role from 1821-1824.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">James Bennett</h4>
+              <span class="leader-years">1813–1821</span>
+              <p class="leader-notes">James Bennett had a tavern on Queen Street, and was appointed to replace James Schureman after his resignation. Bennett died in office on January 21, 1821.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">James Schureman</h4>
+              <span class="leader-years">1821–1824</span>
+              <p class="leader-notes">Schureman was appointed mayor for the second time following the death of James Bennett. Previously served as mayor from 1801-1813. Schureman died in office on January 22, 1824.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">Augustus R. Taylor</h4>
+              <span class="leader-years">1824–1829</span>
+              <p class="leader-notes">Born in New Brunswick, Taylor attended Queen’s College (now known as Rutgers University), and studied medicine at the University of Pennsylvania. He was twice Mayor, but did not live to complete his second tenure of office. Taylor was a physician who took over as acting mayor after the death of James Schureman. He was officially appointed on November 19, 1824.</p>
+            </li>
+            <li class="leader-item">
+              <h4 class="leader-name">Cornelius Low Hardenbergh</h4>
+              <span class="leader-years">1829–1838</span>
+              <p class="leader-notes">A lawyer, professor, and President of the Bank of New Brunswick, Low Hardenbergh also served as a Trustee at his alma mater, Rutgers College, from 1815-60, and in the NJ State Assembly during 1835.</p>
+            </li>
+          </ul>
+        </div>
+      </details>
 
-    <section aria-labelledby="commission-mayors">
-      <h3 id="commission-mayors">Commission Mayors</h3>
-      <p>Mayors serving under New Brunswick's commission form of government.</p>
-    </section>
-
-    <section aria-labelledby="faulkner-act-mayors">
-      <h3 id="faulkner-act-mayors">Faulkner Act Mayors</h3>
-      <p>Mayors serving under the Optional Municipal Charter Law (Faulkner Act) mayor-council form of government.</p>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
-  </footer>
-</body>
-</html>
+      <details class="era-group">
+        <summary>One-Year Term Mayors (1838–1863)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li class="leader-item">
+              <h4 class="leader-name">Augustus R. Taylor</h4>
+              <span class="leader-years">1838–1840</span>
+              <p class="leader-notes">Elected in 1838 and re-elected in 1839. Previously served as Mayor from 1824 to 1829. He was the first mayor to serve after the term was changed from five years to one year.</p>
+            </li>
+            <li class
