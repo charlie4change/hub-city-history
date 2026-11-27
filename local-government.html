@@ -83,6 +83,24 @@
       padding-bottom: 0;
       border-bottom: none;
     }
+    .leader-item.has-photo {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .leader-photo {
+      width: 150px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+    .leader-info {
+      flex: 1;
+      min-width: 0;
+    }
     .leader-name {
       margin: 0 0 0.15rem;
       font-size: 1.12rem;
@@ -102,6 +120,14 @@
       font-size: 0.96rem;
       color: var(--ink);
       line-height: 1.6;
+    }
+    @media (max-width: 640px) {
+      .leader-item.has-photo {
+        flex-direction: column;
+      }
+      .leader-photo {
+        width: 180px;
+      }
     }
   </style>
 </head>
@@ -170,10 +196,17 @@
         <summary>Common Council Presidents (1784–1801)</summary>
         <div class="era-content">
           <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Azariah Dunham</h4>
-              <span class="leader-years">1784–1790</span>
-              <p class="leader-notes">Formerly a member of the Continental Congress and the General Assembly, Dunham became the first president of New Brunswick Common Council under the state charter. Died in office January 22, 1790.</p>
+            <li class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/azariah-dunham.png"
+                alt="Portrait of Azariah Dunham, President of New Brunswick Common Council (1784–1790)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Azariah Dunham</h4>
+                <span class="leader-years">1784–1790</span>
+                <p class="leader-notes">Formerly a member of the Continental Congress and the General Assembly, Dunham became the first president of New Brunswick Common Council under the state charter. Died in office January 22, 1790.</p>
+              </div>
             </li>
             <li class="leader-item">
               <h4 class="leader-name">John Schureman</h4>
@@ -185,10 +218,17 @@
               <span class="leader-years">1793–1794</span>
               <p class="leader-notes">The son of former mayor Azariah Dunham, Dr. Lewis Ford Dunham was a surgeon in the American Army and went on to be lead the State Medical Society from 1791-1816.</p>
             </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Bubenheim Bayard</h4>
-              <span class="leader-years">1794–1796</span>
-              <p class="leader-notes">Served as a Colonel in Continental Army during the Revolutionary War. Bayard was also a member of the Continental Congress and Speaker of the Pennsylvania Assembly before relocating to New Brunswick in 1788. In 1794, he was chosen to replace Lewis Dunham as the president of New Brunswick Common Council. He went on to become a judge in the Court of Common Pleas.</p>
+            <li class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/john-bayard.png"
+                alt="Portrait of John Bubenheim Bayard, President of New Brunswick Common Council (1794–1796)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John Bubenheim Bayard</h4>
+                <span class="leader-years">1794–1796</span>
+                <p class="leader-notes">Served as a Colonel in Continental Army during the Revolutionary War. Bayard was also a member of the Continental Congress and Speaker of the Pennsylvania Assembly before relocating to New Brunswick in 1788. In 1794, he was chosen to replace Lewis Dunham as the president of New Brunswick Common Council. He went on to become a judge in the Court of Common Pleas.</p>
+              </div>
             </li>
             <li class="leader-item">
               <h4 class="leader-name">Abraham Schuyler</h4>
