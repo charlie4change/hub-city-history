@@ -5,6 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oldest Buildings — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .era-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 1.1rem;
+      overflow: hidden;
+    }
+    .era-group summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.35rem;
+      background: #efeae0;
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+      user-select: none;
+    }
+    .era-group summary::-webkit-details-marker {
+      display: none;
+    }
+    .era-group summary::after {
+      content: "+";
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .era-group[open] summary {
+      border-bottom-color: var(--border);
+    }
+    .era-group[open] summary::after {
+      content: "−";
+    }
+    .era-group summary:hover {
+      background: #e7e0d2;
+    }
+    .era-content {
+      padding: 1.25rem 1.35rem;
+    }
+    .building-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .building-item {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .building-item:first-child {
+      padding-top: 0;
+    }
+    .building-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .building-item.has-photo {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .building-photo {
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+    .building-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .building-name,
+    .building-address {
+      margin: 0 0 0.15rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .building-year {
+      display: block;
+      margin: 0.1rem 0 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .building-notes {
+      margin: 0.4rem 0 0;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    @media (max-width: 640px) {
+      .building-item.has-photo {
+        flex-direction: column;
+      }
+      .building-photo {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -26,57 +134,78 @@
 
   <main class="container">
     <h2>Oldest Buildings</h2>
-    <p>Historic structures in New Brunswick, New Jersey, organized chronologically.</p>
+    <p class="lead">Standing structures in New Brunswick, New Jersey built prior to 1870, organized chronologically by era and decade. Click any time period to expand or collapse the list.</p>
 
-    <section aria-labelledby="buccleuch-heading">
-      <h3 id="buccleuch-heading">Buccleuch Mansion</h3>
-      <article class="card">
-        <div class="photo-placeholder">Buccleuch Mansion photograph</div>
-        <h4>Buccleuch Mansion</h4>
-        <p class="meta">Buccleuch Park</p>
-        <p>Historic Georgian-style home built in the 18th century along the Raritan River, preserved within Buccleuch Park.</p>
-      </article>
-    </section>
+    <details class="era-group" open>
+      <summary>18th Century (1700s)</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item has-photo">
+            <img
+              class="building-photo"
+              src="/images/buildings/buccleuch-mansion.png"
+              alt="Buccleuch Mansion at 200 College Avenue in Buccleuch Park, New Brunswick, New Jersey"
+            />
+            <div class="building-info">
+              <h3 class="building-name">Buccleuch Mansion</h3>
+              <p class="building-address">200 College Avenue (Buccleuch Park)</p>
+              <span class="building-year">1734–1739</span>
+            </div>
+          </li>
 
-    <section aria-labelledby="y1700s-heading">
-      <h3 id="y1700s-heading">1700s</h3>
-      <article class="card">
-        <h4>Historic 18th-Century Structure</h4>
-        <p class="meta">c. 1740s &middot; Burnet Street</p>
-        <p>Early colonial-era building along New Brunswick's riverfront corridor.</p>
-      </article>
-    </section>
+          <li class="building-item">
+            <h3 class="building-name">Henry Guest House</h3>
+            <p class="building-address">58 Livingston Avenue</p>
+            <span class="building-year">1760</span>
+          </li>
 
-    <section aria-labelledby="early-1800s-heading">
-      <h3 id="early-1800s-heading">Early 1800s</h3>
-      <article class="card">
-        <h4>Early Federal &amp; Commercial Architecture</h4>
-        <p class="meta">c. 1810s &middot; George Street</p>
-        <p>Early 19th-century brick and frame structures reflecting the city's growth as a regional trade and canal hub.</p>
-      </article>
-    </section>
+          <li class="building-item">
+            <p class="building-address">13 Mine Street</p>
+            <span class="building-year">1772</span>
+          </li>
 
-    <section aria-labelledby="y1850s-heading">
-      <h3 id="y1850s-heading">1850s</h3>
-      <article class="card">
-        <h4>Mid-Century Town &amp; Institutional Buildings</h4>
-        <p class="meta">c. 1850s &middot; Easton Avenue</p>
-        <p>Mid-19th-century structures constructed during New Brunswick's expansion along Easton Avenue and adjacent neighborhoods.</p>
-      </article>
-    </section>
+          <li class="building-item">
+            <h3 class="building-name">Zeta Beta Tau Fraternity House</h3>
+            <p class="building-address">26 Union Street</p>
+            <span class="building-year">1772</span>
+          </li>
 
-    <section aria-labelledby="y1860s-heading">
-      <h3 id="y1860s-heading">1860s</h3>
-      <article class="card">
-        <h4>Civil War-Era &amp; Late-1860s Structures</h4>
-        <p class="meta">c. 1865 &middot; Livingston Avenue</p>
-        <p>Buildings dating from the 1860s across New Brunswick's established residential and commercial corridors.</p>
-      </article>
-    </section>
-  </main>
+          <li class="building-item">
+            <p class="building-address">28 Wyckoff Street</p>
+            <span class="building-year">c. 1772</span>
+          </li>
 
-  <footer>
-    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
-  </footer>
-</body>
-</html>
+          <li class="building-item">
+            <p class="building-address">276 Hamilton Street</p>
+            <span class="building-year">c. 1772</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Christ Church Steeple</h3>
+            <p class="building-address">5 Paterson Street</p>
+            <span class="building-year">1773</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">15 Mine Street</p>
+            <span class="building-year">1782</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="era-group">
+      <summary>1800s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <h3 class="building-name">Old Queens</h3>
+            <p class="building-address">83 Somerset Street</p>
+            <span class="building-year">1809–1825</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="era-group">
+      <summary>1810s
