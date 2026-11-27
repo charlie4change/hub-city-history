@@ -106,26 +106,17 @@
       width: 100%;
       height: 100%;
     }
-    .sanborn-sheet {
+    .sanborn-overlay polygon {
       fill: rgba(139, 38, 29, 0.14);
       stroke: rgba(139, 38, 29, 0.75);
       stroke-width: 2;
       cursor: pointer;
       transition: fill 0.15s ease;
     }
-    .sanborn-sheet:hover,
-    .sanborn-sheet:focus {
+    .sanborn-overlay polygon:hover,
+    .sanborn-overlay polygon:focus {
       fill: rgba(139, 38, 29, 0.34);
       outline: none;
-    }
-    .sanborn-label {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      fill: #1b2430;
-      pointer-events: none;
-      text-anchor: middle;
-      dominant-baseline: central;
     }
     .sanborn-editor-bar {
       display: none;
@@ -283,27 +274,27 @@
       <p class="resource-meta">Click any numbered sheet on the index map below to open the corresponding high-resolution 1886 Sanborn sheet at Princeton University Library.</p>
       <div class="sanborn-wrapper" id="sanbornWrapper">
         <img src="/images/maps/1886-sanborn-index.png" alt="1886 Sanborn Fire Insurance Index Map of New Brunswick, New Jersey" />
-        <svg class="sanborn-overlay" id="sanbornSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="1886 Sanborn Sheet Links">
-          <a href="https://arks.princeton.edu/ark:/88435/dc1831cs48k" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="2" points="390,95 495,95 495,215 390,215" /><text class="sanborn-label" x="442" y="155">2</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dc3484zs16x" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="3" points="495,95 600,95 600,215 495,215" /><text class="sanborn-label" x="547" y="155">3</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dc4m90fb808" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="4" points="390,215 495,215 495,335 390,335" /><text class="sanborn-label" x="442" y="275">4</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dc5x21ts51z" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="5" points="495,215 600,215 600,335 495,335" /><text class="sanborn-label" x="547" y="275">5</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dc6682x915v" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="6" points="600,215 705,215 705,335 600,335" /><text class="sanborn-label" x="652" y="275">6</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dc7h14b1670" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="7" points="390,335 495,335 495,455 390,455" /><text class="sanborn-label" x="442" y="395">7</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dc8s45qn88m" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="8" points="495,335 600,335 600,455 495,455" /><text class="sanborn-label" x="547" y="395">8</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dc9z903609p" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="9" points="600,335 705,335 705,455 600,455" /><text class="sanborn-label" x="652" y="395">9</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dcb8515v42z" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="10" points="705,335 810,335 810,455 705,455" /><text class="sanborn-label" x="757" y="395">10</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dccf95jn85p" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="11" points="390,455 495,455 495,575 390,575" /><text class="sanborn-label" x="442" y="515">11</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dcdp394227k" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="12" points="495,455 600,455 600,575 495,575" /><text class="sanborn-label" x="547" y="515">12</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dcfx719t69d" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="13" points="600,455 705,455 705,575 600,575" /><text class="sanborn-label" x="652" y="515">13</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dcg732dc946" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="14" points="705,455 810,455 810,575 705,575" /><text class="sanborn-label" x="757" y="515">14</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dchh63t737r" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="15" points="495,575 600,575 600,695 495,695" /><text class="sanborn-label" x="547" y="635">15</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dcjs956v79q" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="16" points="600,575 705,575 705,695 600,695" /><text class="sanborn-label" x="652" y="635">16</text></a>
-          <a href="https://arks.princeton.edu/ark:/88435/dckw52jg117" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="17" points="705,575 810,575 810,695 705,695" /><text class="sanborn-label" x="757" y="635">17</text></a>
+        <svg id="sanborn-overlay" class="sanborn-overlay" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive Sanborn Map Sheet Selector">
+          <a href="http://arks.princeton.edu/ark:/88435/w9505258n" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="29,361 121,441 180,368 85,290"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/rj430666k" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="232,428 261,422 288,397 206,334 132,427 206,497"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/ms35tb745" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="207,524 335,525 324,410 232,431 209,489"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/h128ng81v" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="312,365 333,462 440,436 377,330"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/c821gm904" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="330,461 338,525 477,525 439,435"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/7m01bn79n" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="384,527 386,637 444,636 447,645 490,648 486,524"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/3t945s88w" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="260,525 259,608 383,609 384,524"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/02870x981" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="190,596 160,623 256,661 257,524 168,526"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/v979v5185" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="52,581 91,679 189,595 167,524"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/qj72p9240" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="100,668 185,762 285,672 156,622"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/ks65hf31f" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="250,709 381,710 386,610 257,610 256,663 288,674"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/g158bk403" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="400,770 493,738 493,649 450,648 445,637 387,637 382,712"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/bc386m316" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="383,845 375,826 414,814 381,710 287,730 296,756 307,783 366,850"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/6m311r40g" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="335,893 329,884 365,852 284,756 209,819 298,926"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/2v23vw501" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="330,884 397,966 451,913 415,817 383,827 386,847 368,849"></polygon></a>
+          <a href="http://arks.princeton.edu/ark:/88435/z316q370t" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="404,772 444,899 550,868 496,739"></polygon></a>
         </svg>
       </div>
       <div class="sanborn-editor-bar" id="sanbornEditorBar">
-        <strong>Editor Mode (?edit=1):</strong> Click 4 corners on the map to log normalized 0–1000 polygon coordinates: <span id="sanbornCoords">waiting for clicks...</span>
+        <strong>Editor Mode (?edit=1):</strong> Click corners on the map to log 851&times;1010 polygon coordinates: <span id="sanbornCoords">waiting for clicks...</span>
       </div>
     </section>
   </main>
@@ -352,20 +343,17 @@
       if (new URLSearchParams(window.location.search).get("edit") === "1") {
         const bar = document.getElementById("sanbornEditorBar");
         const coordsOut = document.getElementById("sanbornCoords");
-        const svg = document.getElementById("sanbornSvg");
+        const svg = document.getElementById("sanborn-overlay");
         let pts = [];
         bar.classList.add("active");
         svg.addEventListener("click", (e) => {
           e.preventDefault();
           const rect = svg.getBoundingClientRect();
-          const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000);
-          const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000);
+          const x = Math.round(((e.clientX - rect.left) / rect.width) * 851);
+          const y = Math.round(((e.clientY - rect.top) / rect.height) * 1010);
           pts.push(`${x},${y}`);
           coordsOut.textContent = pts.join(" ");
-          if (pts.length === 4) {
-            console.log('points="' + pts.join(" ") + '"');
-            pts = [];
-          }
+          console.log('Current points:', pts.join(" "));
         });
       }
     })();
