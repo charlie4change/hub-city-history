@@ -3,40 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Local Government — Hub City History</title>
+  <title>Oldest Buildings — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    .gov-section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .gov-section > h3 {
-      margin: 0 0 1rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 2px solid var(--border);
-      color: var(--navy);
-      font-size: 1.45rem;
-    }
     .era-group {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 4px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1.1rem;
       overflow: hidden;
-    }
-    .era-group:last-child {
-      margin-bottom: 0;
     }
     .era-group summary {
       list-style: none;
       cursor: pointer;
-      padding: 0.95rem 1.25rem;
+      padding: 1rem 1.35rem;
       background: #efeae0;
       color: var(--navy);
-      font-size: 1.18rem;
+      font-size: 1.25rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -50,7 +33,7 @@
     .era-group summary::after {
       content: "+";
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 600;
       color: var(--accent);
       line-height: 1;
@@ -65,31 +48,31 @@
       background: #e7e0d2;
     }
     .era-content {
-      padding: 1.15rem 1.25rem;
+      padding: 1.25rem 1.35rem;
     }
-    .leader-list {
+    .building-list {
       list-style: none;
       margin: 0;
       padding: 0;
     }
-    .leader-item {
+    .building-item {
       padding: 0.9rem 0;
       border-bottom: 1px solid var(--border);
     }
-    .leader-item:first-child {
+    .building-item:first-child {
       padding-top: 0;
     }
-    .leader-item:last-child {
+    .building-item:last-child {
       padding-bottom: 0;
       border-bottom: none;
     }
-    .leader-item.has-photo {
+    .building-item.has-photo {
       display: flex;
       align-items: flex-start;
       gap: 1.25rem;
     }
-    .leader-photo {
-      width: 150px;
+    .building-photo {
+      width: 240px;
       max-width: 100%;
       height: auto;
       border-radius: 4px;
@@ -97,36 +80,36 @@
       flex-shrink: 0;
       display: block;
     }
-    .leader-info {
+    .building-info {
       flex: 1;
       min-width: 0;
     }
-    .leader-name {
+    .building-name,
+    .building-address {
       margin: 0 0 0.15rem;
       font-size: 1.12rem;
       font-weight: 700;
       color: var(--navy);
       line-height: 1.35;
     }
-    .leader-years {
+    .building-year {
       display: block;
-      margin: 0 0 0.45rem;
+      margin: 0.1rem 0 0;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--accent);
     }
-    .leader-notes {
-      margin: 0;
+    .building-notes {
+      margin: 0.4rem 0 0;
       font-size: 0.96rem;
       color: var(--ink);
-      line-height: 1.6;
     }
     @media (max-width: 640px) {
-      .leader-item.has-photo {
+      .building-item.has-photo {
         flex-direction: column;
       }
-      .leader-photo {
-        width: 180px;
+      .building-photo {
+        width: 100%;
       }
     }
   </style>
@@ -141,661 +124,1576 @@
 
   <nav>
     <div class="container">
-      <a href="/oldest-buildings.html">Oldest Buildings</a>
+      <a class="active" href="/oldest-buildings.html">Oldest Buildings</a>
       <a href="/significant-events.html">Significant Events</a>
-      <a class="active" href="/local-government.html">Local Government</a>
+      <a href="/local-government.html">Local Government</a>
       <a href="/rutgers-university.html">Rutgers University</a>
       <a href="/resources.html">Resources</a>
     </div>
   </nav>
 
   <main class="container">
-    <h2>Local Government</h2>
+    <h2>Oldest Buildings</h2>
+    <p class="lead">Standing structures in New Brunswick, New Jersey built prior to 1890, organized chronologically by era and decade. Click any time period to expand or collapse the list.</p>
 
-    <section class="gov-section" aria-labelledby="forms-of-government">
-      <h3 id="forms-of-government">Forms of Government</h3>
-      <p>The leaders of New Brunswick have not always been elected. In the early years of the city, its leaders were selected by the British monarchy.</p>
-      <p>The first four mayors are considered "colonial" in that their power stemmed from royal charters granted by the Kingdom of Great Britain. Beginning in 1784, the leaders of the city served pursuant to a charter granted by the State of New Jersey.</p>
-      <p>From 1784 to 1801, there was no mayor and New Brunswick's top official was referred to as "President of the Common Council." Subsequently, several mayors were appointed by the State Legislature of New Jersey. Beginning in the early 19th century, mayors were directly elected by voters. Initially, the term was one year and beginning in 1863, it was two years. Partisan mayor elections were held in April until 1901 when they were combined with the November general election.</p>
-      <p>Beginning in 1915, New Brunswick's form of government changed to the Walsh Act, with no direct elections for mayor. Instead, every four years, the city held a non-partisan election in May, electing five commissioners, who would then select from among themselves who would be given the title of mayor. Though not always the case, the title would often go to the candidate who received the most votes in the preceding election.</p>
-      <p>Since 1970, New Brunswick has been run under the Faulkner Act's Mayor-Council plan, with partisan mayor elections every four years. Party primary elections are held in June and the general election is held in November. Democrats have swept all but the 1974 elections, when an independent slate of candidates prevailed.</p>
-    </section>
+    <details class="era-group" open>
+      <summary>18th Century</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item has-photo">
+            <img
+              class="building-photo"
+              src="/images/buildings/buccleuch-mansion.png"
+              alt="Buccleuch Mansion at 321 Easton Avenue in Buccleuch Park, New Brunswick, New Jersey"
+            />
+            <div class="building-info">
+              <h3 class="building-name">Buccleuch Mansion</h3>
+              <p class="building-address">321 Easton Avenue (Buccleuch Park)</p>
+              <span class="building-year">c. 1734–1739</span>
+            </div>
+          </li>
 
-    <section class="gov-section" aria-labelledby="city-leaders">
-      <h3 id="city-leaders">City Leaders</h3>
+          <li class="building-item">
+            <h3 class="building-name">Henry Guest House</h3>
+            <p class="building-address">58 Livingston Avenue</p>
+            <span class="building-year">c. 1760</span>
+          </li>
 
-      <details class="era-group" open>
-        <summary>Colonial Mayors (1730–1784)</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Thomas Farmer</h4>
-              <span class="leader-years">1730–1747</span>
-              <p class="leader-notes">Thomas Farmer was the first mayor of New Brunswick, appointed under the royal charter granted December 30, 1730 by Colonel John Montgomerie, the colonial governor of New York and New Jersey. Farmer served for over 16 years, until mid-1747.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">James Hude</h4>
-              <span class="leader-years">1747–1762</span>
-              <p class="leader-notes">After more than 16 years as the city's recorder, James Hude was appointed the mayor by order of the colonial governor of New Jersey, Jonathan Belcher, in August 1747. He died in office in November 1762.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">William Ouke</h4>
-              <span class="leader-years">1762–1778</span>
-              <p class="leader-notes">As the city's recorder, Ouke took over as mayor after the death of James Hude, and was installed as mayor under the city's second royal charter, which was dated February 12, 1763. Ouke died in office after a combined 42 years as alderman, recorder, or mayor.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">William Harrison</h4>
-              <span class="leader-years">1778–1784</span>
-              <p class="leader-notes">Harrison took over as mayor after the death of William Ouke, and was the last colonial mayor of New Brunswick. His term ended when New Jersey granted New Brunswick's state charter on September 30, 1784.</p>
-            </li>
-          </ul>
-        </div>
-      </details>
+          <li class="building-item">
+            <p class="building-address">13 Mine Street</p>
+            <span class="building-year">c. 1772</span>
+          </li>
 
-      <details class="era-group" open>
-        <summary>Common Council Presidents (1784–1801)</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/mayors/azariah-dunham.png"
-                alt="Portrait of Azariah Dunham, President of New Brunswick Common Council (1784–1790)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">Azariah Dunham</h4>
-                <span class="leader-years">1784–1790</span>
-                <p class="leader-notes">Formerly a member of the Continental Congress and the General Assembly, Dunham became the first president of New Brunswick Common Council under the state charter. Died in office January 22, 1790.</p>
-              </div>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Schureman</h4>
-              <span class="leader-years">1790–1793</span>
-              <p class="leader-notes">Chosen to replace Azariah Dunham as President of the New Brunswick Common Council after his death.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Lewis Ford Dunham</h4>
-              <span class="leader-years">1793–1794</span>
-              <p class="leader-notes">The son of former mayor Azariah Dunham, Dr. Lewis Ford Dunham was a surgeon in the American Army and went on to be lead the State Medical Society from 1791-1816.</p>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/mayors/john-bayard.png"
-                alt="Portrait of John Bubenheim Bayard, President of New Brunswick Common Council (1794–1796)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">John Bubenheim Bayard</h4>
-                <span class="leader-years">1794–1796</span>
-                <p class="leader-notes">Served as a Colonel in Continental Army during the Revolutionary War. Bayard was also a member of the Continental Congress and Speaker of the Pennsylvania Assembly before relocating to New Brunswick in 1788. In 1794, he was chosen to replace Lewis Dunham as the president of New Brunswick Common Council. He went on to become a judge in the Court of Common Pleas.</p>
-              </div>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Abraham Schuyler</h4>
-              <span class="leader-years">1796–1801</span>
-            </li>
-          </ul>
-        </div>
-      </details>
+          <li class="building-item">
+            <h3 class="building-name">Zeta Beta Tau Fraternity House</h3>
+            <p class="building-address">106 College Avenue</p>
+            <span class="building-year">c. 1772</span>
+          </li>
 
-      <details class="era-group" open>
-        <summary>Five-Year Term Mayors (1801–1838)</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">James Schureman</h4>
-              <span class="leader-years">1801–1813</span>
-              <p class="leader-notes">Son of former council president of New Brunswick John Schureman, James Schureman was born in the city. A second Lt. in the Revolutionary War, James Schureman became a merchant and trustee of his alma mater Queen’s College (today known as Rutgers University). He was a member of the Provincial Congress of New Jersey in 1786, a member of the Continental Congress from 1786-88. He also served as one of the city's first representatives in the United States Congress from 1789-1791, and again from 1797-1799, before becoming US Senator in 1799. James Schureman was appointed to serve as mayor by the New Jersey Legislature under the 1801 charter. He resigned on November 12, 1813 and once again returned to the House of Representatives. He would again return to the mayor role from 1821-1824.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">James Bennett</h4>
-              <span class="leader-years">1813–1821</span>
-              <p class="leader-notes">James Bennett had a tavern on Queen Street, and was appointed to replace James Schureman after his resignation. Bennett died in office on January 21, 1821.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">James Schureman</h4>
-              <span class="leader-years">1821–1824</span>
-              <p class="leader-notes">Schureman was appointed mayor for the second time following the death of James Bennett. Previously served as mayor from 1801-1813. Schureman died in office on January 22, 1824.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Augustus R. Taylor</h4>
-              <span class="leader-years">1824–1829</span>
-              <p class="leader-notes">Born in New Brunswick, Taylor attended Queen’s College (now known as Rutgers University), and studied medicine at the University of Pennsylvania. He was twice Mayor, but did not live to complete his second tenure of office. Taylor was a physician who took over as acting mayor after the death of James Schureman. He was officially appointed on November 19, 1824.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Cornelius Low Hardenbergh</h4>
-              <span class="leader-years">1829–1838</span>
-              <p class="leader-notes">A lawyer, professor, and President of the Bank of New Brunswick, Low Hardenbergh also served as a Trustee at his alma mater, Rutgers College, from 1815-60, and in the NJ State Assembly during 1835.</p>
-            </li>
-          </ul>
-        </div>
-      </details>
+          <li class="building-item">
+            <p class="building-address">28 Wyckoff Street</p>
+            <span class="building-year">c. 1772</span>
+          </li>
 
-      <details class="era-group" open>
-        <summary>One-Year Term Mayors (1838–1863)</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Augustus R. Taylor</h4>
-              <span class="leader-years">1838–1840</span>
-              <p class="leader-notes">Elected in 1838 and re-elected in 1839. Previously served as Mayor from 1824 to 1829. He was the first mayor to serve after the term was changed from five years to one year.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">David W. Vail</h4>
-              <span class="leader-years">1840–1841</span>
-              <p class="leader-notes">Elected in 1840.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Littleton Kirkpatrick</h4>
-              <span class="leader-years">1841–1842</span>
-              <p class="leader-notes">Elected in 1841. A former surrogate Middlesex County, Kirkpatrick defeated incumbent Mayor David W. Vail at the annual town meeting by a vote of 358-304. Kirkpatrick was the grandson of John Bubenheim Bayard, former president of New Brunswick, and went on to be elected to the US Congress, where he served from 1843-1845. His brother John Bayard Kirkpatrick would serve as mayor from 1857-1858.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Fitz-Randolph Smith</h4>
-              <span class="leader-years">1842–1843</span>
-              <p class="leader-notes">Elected in 1842.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Acken</h4>
-              <span class="leader-years">1843–1845</span>
-              <p class="leader-notes">Elected in 1843 and re-elected in 1844.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">William H. Leupp</h4>
-              <span class="leader-years">1845–1846</span>
-              <p class="leader-notes">Elected in 1845 and re-elected in 1846.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Van Dyke</h4>
-              <span class="leader-years">1846–1847</span>
-              <p class="leader-notes">Elected in 1846. He returned for another term in 1852-1853.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Martin A. Howell</h4>
-              <span class="leader-years">1847–1848</span>
-              <p class="leader-notes">Elected in 1847.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Augustus F. Taylor</h4>
-              <span class="leader-years">1848–1849</span>
-              <p class="leader-notes">Elected in 1848. He was a physician, and son of previous Mayor Augustus R. Taylor.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">David Fitz Randolph</h4>
-              <span class="leader-years">1849–1851</span>
-              <p class="leader-notes">Elected in 1849 and re-elected in 1850.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Peter N. Wyckoff</h4>
-              <span class="leader-years">1851–1852</span>
-              <p class="leader-notes">Elected in 1851.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Van Dyke</h4>
-              <span class="leader-years">1852–1853</span>
-              <p class="leader-notes">Elected in 1852. Previously served as Mayor 1846–1847.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John B. Hill</h4>
-              <span class="leader-years">1853–1855</span>
-              <p class="leader-notes">Elected in 1853 and re-elected in 1854.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Abraham V. Schenck</h4>
-              <span class="leader-years">1855–1856</span>
-              <p class="leader-notes">Elected in 1855. Schenck went on to serve as State Senator, where he was Senate President in 1885.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Lyle van Nuis</h4>
-              <span class="leader-years">1856–1857</span>
-              <p class="leader-notes">Elected in 1856. Returned as mayor for two more non-consecutive terms, from 1861-1863 and 1877-1879.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Bayard Kirkpatrick</h4>
-              <span class="leader-years">1857–1858</span>
-              <p class="leader-notes">Elected in 1857. Brother of former New Brunswick Mayor Littleton Kirkpatrick and grandson of former New Brunswick President John Bubenheim Bayard. Resigned from office November 29, 1858.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Tunis Van Doren Hoagland</h4>
-              <span class="leader-years">1858–1859</span>
-              <p class="leader-notes">Hoagland was elected to fill vacancy created by John Bayard Kirkpatrick's resignation.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Peter Conover Onderdonk</h4>
-              <span class="leader-years">1859–1860</span>
-              <p class="leader-notes">Elected in 1859.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ezekiel M. Patterson</h4>
-              <span class="leader-years">1860–1861</span>
-              <p class="leader-notes">Elected in 1860.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Lyle van Nuis</h4>
-              <span class="leader-years">1861–1863</span>
-              <p class="leader-notes">Elected in 1861 and re-elected in 1862. Previously served as mayor 1856-1857. Would go on to serve as mayor again from 1877-1879.</p>
-            </li>
-          </ul>
-        </div>
-      </details>
+          <li class="building-item">
+            <p class="building-address">276 Hamilton Street</p>
+            <span class="building-year">c. 1772</span>
+          </li>
 
-      <details class="era-group" open>
-        <summary>Two-Year Term Mayors (1863–1915)</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Richard McDonald</h4>
-              <span class="leader-years">1863–1865</span>
-              <p class="leader-notes">He was the first mayor to serve under the charter of 1863, which extended the mayoral term of office from one year to two years.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Augustus T. Stout</h4>
-              <span class="leader-years">1865</span>
-              <p class="leader-notes">Elected in 1865. He died in office shortly after being elected.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John T. Jenkins</h4>
-              <span class="leader-years">1865–1867</span>
-              <p class="leader-notes">He resigned from office.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Miles Ross</h4>
-              <span class="leader-years">1867–1869</span>
-              <p class="leader-notes">Elected in 1867.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">George J. Janeway</h4>
-              <span class="leader-years">1869–1871</span>
-              <p class="leader-notes">Elected in 1869.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Garret Conover</h4>
-              <span class="leader-years">1871–1873</span>
-              <p class="leader-notes">Elected in 1871.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Thomas M. DeRussy</h4>
-              <span class="leader-years">1873–1875</span>
-              <p class="leader-notes">Elected in April 1873. DeRussy ran as a Democrat, and defeated a Republican named Cook.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Isaiah Rolfe</h4>
-              <span class="leader-years">1875–1877</span>
-              <p class="leader-notes">Elected in April 1875. Rolfe ran as a Republican, and defeated a Democrat named Conover.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Lyle Van Nuis</h4>
-              <span class="leader-years">1877–1879</span>
-              <p class="leader-notes">Elected in April 1877. Van Nuis ran as a Democrat, and defeated a Republican named Williamson. Van Nuis previously served as mayor from 1856-1857 and 1861-1863.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">DeWitt Ten Broeck Reilly</h4>
-              <span class="leader-years">1879–1881</span>
-              <p class="leader-notes">Elected in April 1879. Reilly ran as a Republican, narrowly defeating a Democrat named Waker.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">William S. Strong</h4>
-              <span class="leader-years">1881–1889</span>
-              <p class="leader-notes">Elected in April 1881, re-elected in 1883, 1885, and 1887. Strong ran as a Democrat each time, defeating Republicans named McIntosh (1881), Resnick (1883), and Morris (1885), and a Progressive candidate named Janeway (1887).</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">James H. Van Cleef</h4>
-              <span class="leader-years">1889–1895</span>
-              <p class="leader-notes">Elected in April 1889, and re-elected in 1891 and 1893. Van Cleef ran as a Democrat each time, defeating a Republican named Fisher in 1889. He ran unopposed for re-election in 1891 and 1893.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Nicholas Williamson</h4>
-              <span class="leader-years">1895–1901</span>
-              <p class="leader-notes">Elected in April 1895, and re-elected in 1897 and 1899. Williamson ran as a Republican each time, defeating Democrats named Atkinson (1895) and Hoagland (1897). He ran unopposed for re-election in 1899 and his final term was extended until December 31, 1901 by a state law that moved local elections from April to November. In 1901, Williamson lost his re-election bid.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">George A. Viehmann</h4>
-              <span class="leader-years">1902–1903</span>
-              <p class="leader-notes">Elected in November 1901 after a state law abolished spring municipal elections. Viehmann ran as a Democrat and defeated the incumbent mayor, Republican Nicholas Williamson, in a close race.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">William S. Meyers</h4>
-              <span class="leader-years">1904–1905</span>
-              <p class="leader-notes">Elected in November 1903. Meyers ran as a Republican and defeated Democrat Charles Deshler in a close race.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Drury W. Cooper</h4>
-              <span class="leader-years">1906–1907</span>
-              <p class="leader-notes">Elected in November 1905. Cooper, an attorney, ran as a Republican and defeated Democrat John Lawrence.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">W. Edwin Florance</h4>
-              <span class="leader-years">1908–1909</span>
-              <p class="leader-notes">Elected in November 1907, Florance ran as a Democrat and defeated Republican Theodore Whitlock in a close race. An attorney who worked in banking and insurance, Florance also served as a member of the State Board of Education during his time as mayor, and after his term, he went on to become a "Prosecutor of the Pleas of Middlesex County" from 1914-1915, and then State Senator from 1916-18.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John J. Morrison</h4>
-              <span class="leader-years">1910–1913</span>
-              <p class="leader-notes">Elected in November 1909, and re-elected in 1911. Morrison was a grocer and bank official who ran as a Republican and defeated Democrat Grover T. Applegate both times in close races. Morrison also served as President of the New Jersey State League of Municipalities for two years, and held many roles in city government. He later served as mayor under the commission form of government from 1918-1935.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Austin Scott</h4>
-              <span class="leader-years">1914–1915</span>
-              <p class="leader-notes">Elected in November 1913, defeating Republican Elmer E. Wyckoff in a close race. Scott, a former Rutgers University President, ran as a Democrat. He was New Brunswick's last mayor under aldermanic form of government, and his term was cut short when voters approved a change to a different form of government in March 1915. He sought election under the new form of government, coming in seventh place in a contest for five Commissioner seats.</p>
-            </li>
-          </ul>
-        </div>
-      </details>
+          <li class="building-item">
+            <h3 class="building-name">Christ Church Steeple</h3>
+            <p class="building-address">5 Paterson Street</p>
+            <span class="building-year">c. 1773</span>
+          </li>
 
-      <details class="era-group" open>
-        <summary>Commission Mayors (1915–1970)</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Edward Farrington</h4>
-              <span class="leader-years">1915–1918</span>
-              <p class="leader-notes">Elected to the City Commission on April 6, 1915, Farrington was New Brunswick's first mayor under the Commission form of government. Elected at the age of 29, he was the youngest person to occupy the office. He led the city government during World War I, but died in December 1918 in a viral epidemic. Farrington Lake was named in his honor.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John J. Morrison</h4>
-              <span class="leader-years">1918–1935</span>
-              <p class="leader-notes">An elected member of the inaugural City Commission, Morrison was chosen by his colleagues to take on the position of mayor after death of Edward Farrington. Morrison had previously served as Mayor from 1910 to 1914. He was re-elected to the Commission in 1923, 1927, and 1931. In 1935, he lost his re-election bid.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Frederick F. Richardson</h4>
-              <span class="leader-years">1935–1939</span>
-              <p class="leader-notes">First elected to the City Commission in May 1935, and selected by his commissioner colleagues to serve as mayor. Richardson won re-election to the commission in 1939, but did not continue as mayor. In 1943, he lost his re-election bid.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Richard V. Mulligan</h4>
-              <span class="leader-years">1939–1942</span>
-              <p class="leader-notes">Mulligan was appointed to the City Commission June 28, 1938 (replacing Samuel D. Hoffman), and was first elected in May 1939. Mulligan was then selected by his commissioner colleagues to serve as mayor. Mulligan resigned from elected office to take a job with Johnson &amp; Johnson, and Harry W. Dwyer was elevated to the mayor position, while Herbert Dailey was selected to replace Mulligan on the commission March 3, 1942.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Harry W. Dwyer</h4>
-              <span class="leader-years">1942–1943</span>
-              <p class="leader-notes">Dwyer was first elected to the City Commission in May 1939, and in 1942, he was selected by his commissioner colleagues to serve as mayor after the resignation of Richard V. Mulligan. Dwyer won re-election to the commission in 1943, but did not continue as mayor. He resigned from the commission to become City Clerk on December 3, 1946.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Chester W. Paulus</h4>
-              <span class="leader-years">1943–1951</span>
-              <p class="leader-notes">First elected to the City Commission in May 1943, Paulus was selected by his commissioner colleagues to serve as mayor. He was re-elected in 1947 and again served as mayor. After being re-elected to the commission in 1951, he was replaced as mayor. Paulus would be re-installed as mayor after Lynch left the commission in 1955.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John A. Lynch, Sr.</h4>
-              <span class="leader-years">1951–1954</span>
-              <p class="leader-notes">Lynch was appointed to the City Commission on December 3, 1946 (replacing Harry W. Dwyer), and was first elected to body in 1947. Lynch was re-elected in 1951, and selected by his commissioner colleagues to serve as mayor. In 1955, Lynch was re-elected to the commission, but resigned to focus on his campaign for State Senate.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Chester W. Paulus</h4>
-              <span class="leader-years">1955–1967</span>
-              <p class="leader-notes">Paulus was again selected by his fellow commissioners to serve as mayor in 1955. He was re-elected in 1959 and 1963, and continued to serve as mayor. After 27 years in elected office, Paulus lost his 1967 re-election campaign.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Patricia Q. Sheehan</h4>
-              <span class="leader-years">1967–1970</span>
-              <p class="leader-notes">Elected to the City Commission in May 1967, Sheehan was selected by her commissioner colleagues to serve as mayor, becoming the city's first female mayor. She was the last mayor under the commission form of government, and the first under the new form.</p>
-            </li>
-          </ul>
-        </div>
-      </details>
+          <li class="building-item">
+            <p class="building-address">15 Mine Street</p>
+            <span class="building-year">c. 1782</span>
+          </li>
+        </ul>
+      </div>
+    </details>
 
-      <details class="era-group" open>
-        <summary>Faulkner Act Mayors (1971–present)</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Patricia Q. Sheehan</h4>
-              <span class="leader-years">1971–1974</span>
-              <p class="leader-notes">After voters changed to a new partisan form of government with direct mayor elections, Sheehan ran as a Democrat and won re-election in November 1970. Sheehan resigned from office to become the Commissioner of the NJ Department of Community Affairs in the administration of Governor Brendan Byrne.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Aldrage B. Cooper II</h4>
-              <span class="leader-years">1974</span>
-              <p class="leader-notes">After the resignation of Patricia Sheehan, Cooper was appointed mayor on February 20, 1974 to finish her term. Cooper was New Brunswick's first African-American mayor. Margaret Bertalan replaced Cooper on the City Council, while Cooper unsuccessfully sought a full term as mayor in the 1974 election.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Richard J. Mulligan</h4>
-              <span class="leader-years">1975–1978</span>
-              <p class="leader-notes">Elected in November 1974. Mulligan ran as an independent candidate. Resigned during his term and moved to Jackson, Wyoming. Son of former Mayor Richard V. Mulligan.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Gilbert L. Nelson</h4>
-              <span class="leader-years">1978</span>
-              <p class="leader-notes">After the resignation of Richard J. Mulligan, Nelson was appointed mayor on September 21, 1978. He finished out Mulligan's term and did not run for a full term.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John A. Lynch Jr.</h4>
-              <span class="leader-years">1979–1991</span>
-              <p class="leader-notes">Elected in November 1978, and re-elected in 1982 and 1986. Lynch ran as a Democrat each time. He is the son of former mayor John A. Lynch, Sr. Like his father, John Lynch, Jr. also represented New Brunswick in the State Senate. Lynch, Jr. did not run for re-election in 1990, the same year that he became senate president.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">James M. Cahill</h4>
-              <span class="leader-years">1991–present</span>
-              <p class="leader-notes">Elected in November 1990, Cahill was re-elected in 1994, 1998, 2002, 2006, 2010, 2014, 2018, and 2022. Cahill ran as a Democrat each time. Cousin of former mayor John A. Lynch Jr. Currently in his ninth term as mayor, he has been in office for 35 years, 330 days and is the longest-serving mayor in New Brunswick's history.</p>
-            </li>
-          </ul>
-        </div>
-      </details>
+    <details class="era-group" open>
+      <summary>1800s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <h3 class="building-name">Old Queens</h3>
+            <p class="building-address">83 Somerset Street</p>
+            <span class="building-year">c. 1809–1825</span>
+          </li>
+        </ul>
+      </div>
+    </details>
 
-      <details class="era-group" open>
-        <summary>Superintendents of Schools</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Henry B. Pierce</h4>
-              <span class="leader-years">1865–1885</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Charles Jacobus</h4>
-              <span class="leader-years">1885–1890</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ellis A. Apgar</h4>
-              <span class="leader-years">1880–1891</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">George B. Ryan</h4>
-              <span class="leader-years">1891–1899</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Wm. G. Armstrong</h4>
-              <span class="leader-years">1899–1910</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">George H. Eckels</h4>
-              <span class="leader-years">1910–1917</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ira T. Chapman</h4>
-              <span class="leader-years">1917–1923</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Frederick J. Sickles</h4>
-              <span class="leader-years">1923–1949</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Maurice W. Rowland</h4>
-              <span class="leader-years">July 1, 1950–June 30, 1964</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Morris F. Epps</h4>
-              <span class="leader-years">July 1, 1964–December 12, 1971</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Francis G. Reen*</h4>
-              <span class="leader-years">December 13, 1971–September 30, 1972</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools. *Acting Superintendent</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Charles H. Durant III</h4>
-              <span class="leader-years">Oct. 1, 1972–September 15, 1975</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Francis G. Reen</h4>
-              <span class="leader-years">September 16, 1975–June 30, 1979</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">William Hall</h4>
-              <span class="leader-years">July 1, 1979–March 6, 1980</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Vacant</h4>
-              <span class="leader-years">March 7, 1980–July 7, 1980</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ronald Larkin</h4>
-              <span class="leader-years">July 8, 1980–June 30, 2004</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Richard Kaplan</h4>
-              <span class="leader-years">July 1, 2004–June 30, 2015</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Aubrey Johnson</h4>
-              <span class="leader-years">July 1, 2015–present</span>
-              <p class="leader-notes">Superintendent of New Brunswick Public Schools.</p>
-            </li>
-          </ul>
-        </div>
-      </details>
+    <details class="era-group" open>
+      <summary>1810s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <h3 class="building-name">First Reformed Church</h3>
+            <p class="building-address">9 Bayard Street</p>
+            <span class="building-year">c. 1812</span>
+          </li>
 
-      <details class="era-group" open>
-        <summary>New Brunswick Housing Authority Leaders</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Joseph Hertz</h4>
-              <span class="leader-years">July 1948–May 1958</span>
-              <p class="leader-notes">Died on the job.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Joseph McHenry</h4>
-              <span class="leader-years">June 1958–1967</span>
-              <p class="leader-notes">Left sometime between June 9 and November 29, 1967.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Richard Keefe</h4>
-              <span class="leader-years">1967–Sept. 1989</span>
-              <p class="leader-notes">Resigned.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ron Jampel</h4>
-              <span class="leader-years">Sept. 1989–mid-1990</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">James M. Zullo</h4>
-              <span class="leader-years">May 1990–July 1993</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">David Williams</h4>
-              <span class="leader-years">July 1993–April 1997</span>
-              <p class="leader-notes">Retired.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Clarke*</h4>
-              <span class="leader-years">April 1997–mid-1998</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Kevin Quince</h4>
-              <span class="leader-years">mid-1998–March 2002</span>
-              <p class="leader-notes">Suspended.</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Clarke</h4>
-              <span class="leader-years">March 2002–August 2023</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Dan Toto</h4>
-              <span class="leader-years">September 2023–present</span>
-            </li>
-          </ul>
-        </div>
-      </details>
+          <li class="building-item">
+            <h3 class="building-name">Jennings House</h3>
+            <p class="building-address">1100 George Street</p>
+            <span class="building-year">c. 1819</span>
+          </li>
+        </ul>
+      </div>
+    </details>
 
-      <details class="era-group" open>
-        <summary>New Brunswick Parking Authority Leaders</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">John Deiner</h4>
-              <span class="leader-years">–1971</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Fred R. Burke</h4>
-              <span class="leader-years">1971–1976</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Toni Manley*</h4>
-              <span class="leader-years">1976–1977</span>
-              <p class="leader-notes">*Acting/Interim Executive Director</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Fred R. Burke</h4>
-              <span class="leader-years">1977–1980</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">James Kopencey</h4>
-              <span class="leader-years">1980–1986</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Francis J. Del Monaco Jr.</h4>
-              <span class="leader-years">1986–1989</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Leonard Bier*</h4>
-              <span class="leader-years">1989–1990</span>
-              <p class="leader-notes">*Acting/Interim Executive Director</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Victor Bullen</h4>
-              <span class="leader-years">1990</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Thomas A. Loughlin III</h4>
-              <span class="leader-years">1990–1993</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">James M. Zullo</h4>
-              <span class="leader-years">1993–2000</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Mitch Karon</h4>
-              <span class="leader-years">2000–2021</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Matthew Kennedy</h4>
-              <span class="leader-years">July 2021–June 2023</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Mitch Karon*</h4>
-              <span class="leader-years">June 2023–November 2026</span>
-              <p class="leader-notes">*Acting/Interim Executive Director</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Kevin Livingston</h4>
-              <span class="leader-years">November 2026–present</span>
-            </li>
-          </ul>
-        </div>
-      </details>
-    </section>
+    <details class="era-group" open>
+      <summary>1820s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <p class="building-address">70 Comstock Street</p>
+            <span class="building-year">c. 1820</span>
+          </li>
 
-    <section class="gov-section" aria-labelledby="election-results">
-      <h3 id="election-results">Election Results</h3>
-      <p>Content coming soon.</p>
-    </section>
+          <li class="building-item">
+            <p class="building-address">11 Landing Lane</p>
+            <span class="building-year">c. 1820</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">58 Easton Avenue</p>
+            <span class="building-year">c. 1822</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">43 Division Street</p>
+            <span class="building-year">c. 1822</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">203 Hamilton Street</p>
+            <span class="building-year">c. 1822</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">6 Prosper Street</p>
+            <span class="building-year">c. 1822</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">43 Huntington Street (formerly 41 Huntington Street)</p>
+            <span class="building-year">c. 1822</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">23 Pennington Road</p>
+            <span class="building-year">c. 1822</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">83 Delafield Street</p>
+            <span class="building-year">c. 1828</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="era-group" open>
+      <summary>1830s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <h3 class="building-name">Alexander Johnston Hall</h3>
+            <p class="building-address">101 Somerset Street</p>
+            <span class="building-year">c. 1830</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Wood Lawn Mansion</h3>
+            <p class="building-address">191 Ryders Lane</p>
+            <span class="building-year">c. 1830</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">290 Townsend Street</p>
+            <span class="building-year">c. 1830</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">15 Hartwell Street</p>
+            <span class="building-year">c. 1832</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">306 Townsend Street</p>
+            <span class="building-year">c. 1836</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="era-group" open>
+      <summary>1840s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <h3 class="building-name">St. Peter’s Church Rectory</h3>
+            <p class="building-address">94 Somerset Street</p>
+            <span class="building-year">c. 1840</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">54 Seaman Street</p>
+            <span class="building-year">c. 1840</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">50 Seaman Street</p>
+            <span class="building-year">c. 1840</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">54 Baldwin Street</p>
+            <span class="building-year">c. 1840</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">466 Remsen Avenue</p>
+            <span class="building-year">c. 1840</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">63 Bartlett Street</p>
+            <span class="building-year">c. 1842</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Thomas Agnew House</h3>
+            <p class="building-address">2 Crest Road</p>
+            <span class="building-year">c. 1844</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Van Nest Hall</h3>
+            <p class="building-address">19 College Avenue</p>
+            <span class="building-year">c. 1847</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">1 Stone Street</p>
+            <span class="building-year">c. 1847</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="era-group" open>
+      <summary>1850s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <p class="building-address">108 Easton Avenue</p>
+            <span class="building-year">c. 1850</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">54 Welton Street</p>
+            <span class="building-year">c. 1850</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">310 Townsend Street</p>
+            <span class="building-year">c. 1850</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">87 Jones Avenue</p>
+            <span class="building-year">c. 1850</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Bishop House</h3>
+            <p class="building-address">115 College Avenue</p>
+            <span class="building-year">c. 1851–1852</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">154 Hamilton Street</p>
+            <span class="building-year">c. 1852</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">45 Mine Street</p>
+            <span class="building-year">c. 1852</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">30 Prosper Street</p>
+            <span class="building-year">c. 1852</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">28 Prosper Street</p>
+            <span class="building-year">c. 1852</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">26 Prosper Street</p>
+            <span class="building-year">c. 1852</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">280 Delavan Street</p>
+            <span class="building-year">c. 1852</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">200 Hamilton Street</p>
+            <span class="building-year">c. 1852</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Christ Church (Main Sanctuary)</h3>
+            <p class="building-address">5 Paterson Street</p>
+            <span class="building-year">c. 1854</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">41 Mine Street</p>
+            <span class="building-year">c. 1857</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="era-group" open>
+      <summary>1860s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <h3 class="building-name">Bates House</h3>
+            <p class="building-address">33 Remsen Avenue</p>
+            <span class="building-year">c. 1860</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Joyce Kilmer House</h3>
+            <p class="building-address">17 Joyce Kilmer Avenue</p>
+            <span class="building-year">c. 1860</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">55 Prosper Street</p>
+            <span class="building-year">c. 1860</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">21 Hardenbergh Street</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">100 Easton Avenue</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">10 Guilden Street</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">14 Hartwell Street</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">10 Prosper Street</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">22 Stone Street</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">5 Sicard Street</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">10 Bartlett Street</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">254 Hamilton Street</p>
+            <span class="building-year">c. 1862</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">St. Peter’s R.C. Church</h3>
+            <p class="building-address">94 Somerset Street</p>
+            <span class="building-year">c. 1865</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">23 Easton Avenue</p>
+            <span class="building-year">c. 1865</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">St. John the Baptist Church</h3>
+            <p class="building-address">36 Neilson Street</p>
+            <span class="building-year">c. 1865</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">78 Louis Street</p>
+            <span class="building-year">c. 1865</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Daniel S. Schanck Observatory</h3>
+            <p class="building-address">498 George Street</p>
+            <span class="building-year">c. 1866</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">New Brunswick Water Treatment Plant</h3>
+            <p class="building-address">1 Comstock Street</p>
+            <span class="building-year">c. 1867</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">167 Hamilton Street</p>
+            <span class="building-year">c. 1867</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">237 Hamilton Street</p>
+            <span class="building-year">c. 1867</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">82 Senior Street</p>
+            <span class="building-year">c. 1867</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">165 French Street</p>
+            <span class="building-year">c. 1867</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Demarest House</h3>
+            <p class="building-address">542 George Street</p>
+            <span class="building-year">c. 1868</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Jarrard House</h3>
+            <p class="building-address">125 George Street</p>
+            <span class="building-year">c. 1868</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">162 French Street</p>
+            <span class="building-year">c. 1868</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">22 Baldwin Street</p>
+            <span class="building-year">c. 1869</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="era-group" open>
+      <summary>1870s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <h3 class="building-name">Jacob W. Janeway House</h3>
+            <p class="building-address">184 Livingston Avenue</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">72 Easton Avenue</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">176 Hamilton Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">109 Easton Avenue</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">28 Sicard Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">15 Bartlett Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">25 Senior Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">247 George Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">216 George Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">20 Joyce Kilmer Avenue</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">264 Townsend Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">254 Townsend Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">60 Joyce Kilmer Avenue</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">40 Railroad Avenue</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">311 Seaman Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">268 Suydam Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">254 Suydam Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">228 Suydam Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">138 Baldwin Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">133 Sandford Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">38 Powers Street</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">259 Remsen Avenue</p>
+            <span class="building-year">c. 1870</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Kirkpatrick Chapel</h3>
+            <p class="building-address">81 Somerset Street</p>
+            <span class="building-year">c. 1871–1873</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">William H Johnson House</h3>
+            <p class="building-address">52 Welton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Geological Hall</h3>
+            <p class="building-address">85 Somerset Street</p>
+            <span class="building-year">c. 1871–1872</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Hale Street School</h3>
+            <p class="building-address">373 Hale Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">116 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">114 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">11 Hardenbergh Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">14 Condict Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">23 Hardenbergh Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">25 Hardenbergh Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">144 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">140 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">138 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">136 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">170 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">168 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">20 Division Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">180 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">178 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">40 Division Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">32 Division Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">32 Mine Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">93 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">101 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">106 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">102 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">98 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">96 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">26 Central Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">18 Central Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">16 Central Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">14 Central Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">16 Guilden Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">161 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">163 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">169 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">171 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">177 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">183 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">199 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">219 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">221 Hamilton Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">20 Hartwell Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">15 Robinson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">27 Robinson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">39 Robinson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">3 Duke Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">49 Delafield Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">86 Guilden Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">84 Guilden Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">76 Guilden Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">3 Delafield Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">48 Guilden Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">15/17 Guilden Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">114 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">116 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">112 Easton Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">39 Mine Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">49 Mine Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">51 Mine Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">34 Prosper Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">24 Prosper Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">20 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">18 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">16 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">14 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">37 Prosper Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">64 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">60 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">54 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">57 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">36 Bartlett Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">21 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">23 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">29 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">31 Stone Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">7 Sicard Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">28 Bartlett Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">114 College Avenue</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">61 Bartlett Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">66 Morrell Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">22 Sicard Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">84 Ray Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">53 Morrell Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">92 Senior Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">56 Wyckoff Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">52 Wyckoff Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">58 Senior Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">77 Richardson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">91 Richardson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">99 Richardson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">101 Richardson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">65 Richardson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">25 Richardson Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">83 Sicard Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">45 Delavan Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">7 Oak Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">54 High Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">1110 George Street</p>
+            <span class="building-year">c. 1872</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Edwin Elberson House</h3>
+            <p class="building-address">90 Livingston Avenue</p>
+            <span class="building-year">c. 1875</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Gardner Sage Library</h3>
+            <p class="building-address">21 Seminary Place</p>
+            <span class="building-year">c. 1873–1875</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">United Methodist Church</h3>
+            <p class="building-address">323 George Street</p>
+            <span class="building-year">c. 1876–1896</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Moore-Saulsberry House</h3>
+            <p class="building-address">75 Livingston Avenue</p>
+            <span class="building-year">c. 1876</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Home News Print Shop</h3>
+            <p class="building-address">29 Dennis Street</p>
+            <span class="building-year">c. 1876</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">45 Easton Avenue</p>
+            <span class="building-year">c. 1877</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">51 Huntington Street</p>
+            <span class="building-year">c. 1877</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">36 Louis Street</p>
+            <span class="building-year">c. 1877</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">13 Hartwell Street</p>
+            <span class="building-year">c. 1878</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Emanuel Lutheran Church</h3>
+            <p class="building-address">3 Kirkpatrick Street</p>
+            <span class="building-year">c. 1878</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="era-group" open>
+      <summary>1880s</summary>
+      <div class="era-content">
+        <ul class="building-list">
+          <li class="building-item">
+            <h3 class="building-name">Emily Smith House</h3>
+            <p class="building-address">29 Remsen Avenue</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Alfred J. Buttler House</h3>
+            <p class="building-address">77 Livingston Avenue</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Mueller &amp; New Jewelers</h3>
+            <p class="building-address">357 George Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">24 Prospect Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">117 Easton Avenue</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">217 George Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">185 Redmond Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">16 Lee Avenue</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">270 Redmond Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">54 Drift Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">39 Throop Avenue</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">38 Lee Avenue</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">48 Joyce Kilmer Avenue</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">305 Seaman Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">224 Handy Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">60 Baldwin Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">40 Comstock Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">263 Remsen Avenue</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">220 Lawrence Street</p>
+            <span class="building-year">c. 1880</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">7 Harvey Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">8 Prospect Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">112 Hamilton Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">110 Hamilton Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">13 Hardenbergh Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">8 Condict Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">32 Hardenbergh Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">30 Division Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">16 Mine Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">17 Hartwell Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">36 Central Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">30 Central Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">28 Central Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">24 Central Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">22 Central Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">20 Central Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">179 Hamilton Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">16 Hartwell Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">35 Robinson Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">115 Easton Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">119 Easton Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">33 Prosper Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">133 Easton Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">135 Easton Avenue</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">41 Stone Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">13 Stone Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">59 Bartlett Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">14 Louis Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">207 Redmond Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">75 Louis Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">238 Hamilton Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">234 Hamilton Street</p>
+            <span class="building-year">c. 1882</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Peter H. Suydam House</h3>
+            <p class="building-address">67 Livingston Avenue</p>
+            <span class="building-year">c. 1883</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Charles H. Runyon House</h3>
+            <p class="building-address">155 Livingston Avenue</p>
+            <span class="building-year">c. 1883</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">51 Joyce Kilmer Avenue</p>
+            <span class="building-year">c. 1884</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">David Fitz Randolph Runyon House</h3>
+            <p class="building-address">99 Livingston Avenue</p>
+            <span class="building-year">c. 1885</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Suydam Street Reformed Church</h3>
+            <p class="building-address">74 Drift Street</p>
+            <span class="building-year">c. 1885–1886</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">United Methodist Church Education Building</h3>
+            <p class="building-address">323 George Street</p>
+            <span class="building-year">c. 1885</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">9 Bayard Street</p>
+            <span class="building-year">c. 1885</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">71 Livingston Avenue</p>
+            <span class="building-year">c. 1885</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">85 Remsen Avenue</p>
+            <span class="building-year">c. 1885</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">178 Remsen Avenue</p>
+            <span class="building-year">c. 1885</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Sacred Heart Church</h3>
+            <p class="building-address">56 Throop Avenue</p>
+            <span class="building-year">c. 1886</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Raritan Engine Company</h3>
+            <p class="building-address">81 Remsen Avenue</p>
+            <span class="building-year">c. 1886</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">James Holman House</h3>
+            <p class="building-address">103 Livingston Avenue</p>
+            <span class="building-year">c. 1886</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Steven Howell House</h3>
+            <p class="building-address">61 Livingston Avenue</p>
+            <span class="building-year">c. 1886</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">John B. Drury House</h3>
+            <p class="building-address">86–88 Livingston Avenue</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Robert M. Pettit House</h3>
+            <p class="building-address">144 Livingston Avenue</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Pettit House Carriage House</h3>
+            <p class="building-address">144 Livingston Avenue</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">25 Prosper Street</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">7 Stone Street</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">35 Senior Street</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">67 Wyckoff Street</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">279 Seaman Street</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">97 Louis Street</p>
+            <span class="building-year">c. 1887</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">H. Brewster Willis House</h3>
+            <p class="building-address">185 Livingston Avenue</p>
+            <span class="building-year">c. 1888</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Alfred E. Bergen House</h3>
+            <p class="building-address">183 Livingston Avenue</p>
+            <span class="building-year">c. 1888</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">James Deshler House</h3>
+            <p class="building-address">151–153 Livingston Avenue</p>
+            <span class="building-year">c. 1889</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">New Jersey Hall</h3>
+            <span class="building-year">c. 1889</span>
+          </li>
+
+          <li class="building-item">
+            <h3 class="building-name">Byron D. Halstead House</h3>
+            <p class="building-address">121–123 Livingston Avenue</p>
+            <span class="building-year">c. 1889</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">274 Sandford Street</p>
+            <span class="building-year">c. 1889</span>
+          </li>
+
+          <li class="building-item">
+            <p class="building-address">297 Somerset Street</p>
+            <span class="building-year">c. 1889</span>
+          </li>
+        </ul>
+      </div>
+    </details>
   </main>
 
   <footer>
