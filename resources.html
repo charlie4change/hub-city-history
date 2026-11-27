@@ -26,15 +26,115 @@
       border-radius: 4px;
       margin-bottom: 1.5rem;
     }
-    .sanborn-index-img {
+    .sanborn-wrapper {
+      position: relative;
       display: block;
       width: 100%;
       max-width: 780px;
-      height: auto;
       margin-top: 1rem;
       border: 1px solid var(--border);
       border-radius: 4px;
       background: #ebe6dc;
+      overflow: hidden;
+    }
+    .sanborn-index-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .sanborn-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .sanborn-overlay polygon {
+      fill: rgba(25, 65, 115, 0.08);
+      stroke: transparent;
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill 0.15s ease, stroke 0.15s ease;
+    }
+    .sanborn-overlay a:hover polygon,
+    .sanborn-overlay a:focus polygon {
+      fill: rgba(168, 50, 45, 0.28);
+      stroke: #a8322d;
+    }
+    /* Visual Editor Styles (active only with ?edit=1) */
+    .sanborn-editor-bar {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      background: #f4efe6;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.92rem;
+    }
+    .sanborn-editor-bar.active {
+      display: block;
+    }
+    .editor-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .editor-controls select,
+    .editor-controls button {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .editor-controls button.primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      font-weight: 600;
+    }
+    .editor-output {
+      width: 100%;
+      height: 120px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      box-sizing: border-box;
+    }
+    .sanborn-wrapper.editing polygon {
+      fill: rgba(24, 92, 168, 0.24);
+      stroke: #185ca8;
+      stroke-width: 2;
+      cursor: move;
+    }
+    .sanborn-wrapper.editing polygon.selected {
+      fill: rgba(185, 45, 40, 0.32);
+      stroke: #b92d28;
+      stroke-width: 2.5;
+    }
+    .sanborn-wrapper.editing text.sheet-label {
+      font-family: sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #111;
+      paint-order: stroke;
+      stroke: #fff;
+      stroke-width: 3px;
+      pointer-events: none;
+    }
+    .sanborn-wrapper.editing circle.vertex-handle {
+      fill: #fff;
+      stroke: #b92d28;
+      stroke-width: 2.5;
+      cursor: grab;
     }
     .pdf-embed {
       display: block;
@@ -109,31 +209,46 @@
     <article class="resource-card">
       <h4 class="subsection-heading">Sanborn Fire Insurance Maps</h4>
       <p>May 1886 Sanborn Map &amp; Publishing Co. index sheet for New Brunswick, New Jersey, showing numbered sheets 1 through 17, street index, and building legend. Click a numbered sheet area (2–17) to open that sheet.</p>
-      <img
-        id="sanborn-1886-index"
-        class="sanborn-index-img"
-        src="/images/maps/1886-sanborn-index.png"
-        usemap="#sanborn-1886-map"
-        alt="May 1886 Sanborn Fire Insurance Map index sheet for New Brunswick, New Jersey"
-      />
-      <map name="sanborn-1886-map">
-        <area shape="poly" coords="26,278,108,334,152,272,68,214" href="http://arks.princeton.edu/ark:/88435/w9505258n" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 2" title="Sheet 2" />
-        <area shape="poly" coords="108,334,205,402,256,332,152,272" href="http://arks.princeton.edu/ark:/88435/rj430666k" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 3" title="Sheet 3" />
-        <area shape="poly" coords="256,332,374,405,414,352,298,274" href="http://arks.princeton.edu/ark:/88435/ms35tb745" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 4" title="Sheet 4" />
-        <area shape="poly" coords="152,272,298,274,356,192,205,186" href="http://arks.princeton.edu/ark:/88435/h128ng81v" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 5" title="Sheet 5" />
-        <area shape="poly" coords="298,274,414,352,464,296,356,192" href="http://arks.princeton.edu/ark:/88435/c821gm904" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 6" title="Sheet 6" />
-        <area shape="poly" coords="414,352,554,442,602,388,464,296" href="http://arks.princeton.edu/ark:/88435/7m01bn79n" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 7" title="Sheet 7" />
-        <area shape="poly" coords="338,448,478,518,524,458,384,386" href="http://arks.princeton.edu/ark:/88435/3t945s88w" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 8" title="Sheet 8" />
-        <area shape="poly" coords="188,520,282,568,324,504,230,456" href="http://arks.princeton.edu/ark:/88435/02870x981" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 9" title="Sheet 9" />
-        <area shape="poly" coords="82,468,188,520,230,456,126,404" href="http://arks.princeton.edu/ark:/88435/v979v5185" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 10" title="Sheet 10" />
-        <area shape="poly" coords="148,596,268,656,312,584,192,524" href="http://arks.princeton.edu/ark:/88435/qj72p9240" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 11" title="Sheet 11" />
-        <area shape="poly" coords="302,576,456,646,496,574,344,504" href="http://arks.princeton.edu/ark:/88435/ks65hf31f" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 12" title="Sheet 12" />
-        <area shape="poly" coords="468,642,592,694,626,626,502,574" href="http://arks.princeton.edu/ark:/88435/g158bk403" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 13" title="Sheet 13" />
-        <area shape="poly" coords="348,738,516,808,554,724,386,654" href="http://arks.princeton.edu/ark:/88435/bc386m316" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 14" title="Sheet 14" />
-        <area shape="poly" coords="212,836,374,904,414,804,252,736" href="http://arks.princeton.edu/ark:/88435/6m311r40g" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 15" title="Sheet 15" />
-        <area shape="poly" coords="386,912,534,974,578,864,430,802" href="http://arks.princeton.edu/ark:/88435/2v23vw501" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 16" title="Sheet 16" />
-        <area shape="poly" coords="524,782,638,832,672,748,558,698" href="http://arks.princeton.edu/ark:/88435/z316q370t" target="_blank" rel="noopener" alt="Sanborn 1886 Sheet 17" title="Sheet 17" />
-      </map>
+
+      <div id="sanborn-editor-bar" class="sanborn-editor-bar">
+        <div class="editor-controls">
+          <strong>Coordinate Editor:</strong>
+          <label for="sheet-select">Active Sheet:</label>
+          <select id="sheet-select"></select>
+          <button type="button" id="add-point-btn">+ Add Corner</button>
+          <button type="button" id="remove-point-btn">- Remove Last Corner</button>
+          <button type="button" id="copy-svg-btn" class="primary">Copy &lt;svg&gt; Overlay Code</button>
+          <span id="copy-status"></span>
+        </div>
+        <textarea id="editor-output" class="editor-output" readonly></textarea>
+      </div>
+
+      <div id="sanborn-wrapper" class="sanborn-wrapper">
+        <img
+          id="sanborn-1886-index"
+          class="sanborn-index-img"
+          src="/images/maps/1886-sanborn-index.png"
+          alt="May 1886 Sanborn Fire Insurance Map index sheet for New Brunswick, New Jersey"
+        />
+        <svg id="sanborn-overlay" class="sanborn-overlay" viewBox="0 0 1000 1333" preserveAspectRatio="none" aria-label="Interactive Sanborn Map Sheet Selector">
+          <a href="http://arks.princeton.edu/ark:/88435/w9505258n" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="25,271 105,326 148,266 66,209" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/rj430666k" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="105,326 200,393 250,324 148,266" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/ms35tb745" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="250,324 365,396 404,344 291,268" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/h128ng81v" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="148,266 291,268 348,188 200,182" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/c821gm904" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="291,268 404,344 453,289 348,188" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/7m01bn79n" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="404,344 541,432 588,379 453,289" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/3t945s88w" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="330,438 467,506 512,447 375,377" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/02870x981" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="184,508 275,555 316,492 225,445" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/v979v5185" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="80,457 184,508 225,445 123,395" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/qj72p9240" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="145,582 262,641 305,570 188,512" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/ks65hf31f" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="295,563 445,631 484,561 336,492" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/g158bk403" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="457,627 578,678 611,611 490,561" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/bc386m316" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="340,721 504,789 541,707 377,639" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/6m311r40g" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="207,816 365,883 404,785 246,719" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/2v23vw501" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="377,891 521,951 564,844 420,783" /></a>
+          <a href="http://arks.princeton.edu/ark:/88435/z316q370t" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="512,764 623,813 656,731 545,682" /></a>
+        </svg>
+      </div>
     </article>
 
     <h3 class="section-heading">Books</h3>
@@ -165,35 +280,211 @@
   <script>
     (function () {
       const img = document.getElementById("sanborn-1886-index");
-      const map = document.querySelector('map[name="sanborn-1886-map"]');
-      if (!img || !map) return;
+      const svg = document.getElementById("sanborn-overlay");
+      if (!img || !svg) return;
 
-      const areas = Array.from(map.querySelectorAll("area"));
-      areas.forEach((area) => {
-        area.dataset.baseCoords = area.getAttribute("coords");
-      });
-
-      const BASE_WIDTH = 1024;
-      const BASE_HEIGHT = 1365;
-
-      function rescaleAreas() {
-        const currentWidth = img.clientWidth || BASE_WIDTH;
-        const currentHeight = img.clientHeight || BASE_HEIGHT;
-        const scaleX = currentWidth / BASE_WIDTH;
-        const scaleY = currentHeight / BASE_HEIGHT;
-
-        areas.forEach((area) => {
-          const base = area.dataset.baseCoords.split(",").map(Number);
-          const scaled = base.map((val, idx) =>
-            Math.round(val * (idx % 2 === 0 ? scaleX : scaleY))
-          );
-          area.setAttribute("coords", scaled.join(","));
-        });
+      // Sync SVG viewBox to the exact natural dimensions of the loaded image
+      function syncViewBox() {
+        if (img.naturalWidth && img.naturalHeight) {
+          const oldBox = svg.getAttribute("viewBox").split(" ").map(Number);
+          const scaleX = img.naturalWidth / oldBox[2];
+          const scaleY = img.naturalHeight / oldBox[3];
+          svg.setAttribute("viewBox", `0 0 ${img.naturalWidth} ${img.naturalHeight}`);
+          svg.querySelectorAll("polygon").forEach((poly) => {
+            const pts = parsePoints(poly).map(([x, y]) => [
+              Math.round(x * scaleX),
+              Math.round(y * scaleY),
+            ]);
+            setPoints(poly, pts);
+          });
+        }
       }
 
-      if (img.complete) rescaleAreas();
-      img.addEventListener("load", rescaleAreas);
-      window.addEventListener("resize", rescaleAreas);
+      function parsePoints(poly) {
+        return poly
+          .getAttribute("points")
+          .trim()
+          .split(/\s+/)
+          .map((pair) => pair.split(",").map(Number));
+      }
+
+      function setPoints(poly, pts) {
+        poly.setAttribute(
+          "points",
+          pts.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join(" ")
+        );
+      }
+
+      const isEditMode = new URLSearchParams(window.location.search).get("edit") === "1";
+
+      function initEditor() {
+        if (!isEditMode) return;
+
+        const bar = document.getElementById("sanborn-editor-bar");
+        const wrapper = document.getElementById("sanborn-wrapper");
+        const select = document.getElementById("sheet-select");
+        const output = document.getElementById("editor-output");
+        const copyBtn = document.getElementById("copy-svg-btn");
+        const addBtn = document.getElementById("add-point-btn");
+        const removeBtn = document.getElementById("remove-point-btn");
+        const status = document.getElementById("copy-status");
+
+        bar.classList.add("active");
+        wrapper.classList.add("editing");
+
+        const links = Array.from(svg.querySelectorAll("a"));
+        let selectedSheet = "2";
+        let dragState = null;
+
+        // Disable link navigation while editing
+        links.forEach((a) => {
+          a.addEventListener("click", (e) => e.preventDefault());
+          const poly = a.querySelector("polygon");
+          const num = poly.dataset.sheet;
+          const opt = document.createElement("option");
+          opt.value = num;
+          opt.textContent = `Sheet ${num}`;
+          select.appendChild(opt);
+
+          poly.addEventListener("mousedown", (e) => {
+            e.stopPropagation();
+            selectedSheet = num;
+            select.value = num;
+            const pt = clientToSvg(e.clientX, e.clientY);
+            dragState = {
+              type: "poly",
+              poly,
+              startX: pt.x,
+              startY: pt.y,
+              origPts: parsePoints(poly),
+            };
+            renderEditorOverlay();
+          });
+        });
+
+        select.addEventListener("change", () => {
+          selectedSheet = select.value;
+          renderEditorOverlay();
+        });
+
+        addBtn.addEventListener("click", () => {
+          const poly = svg.querySelector(`polygon[data-sheet="${selectedSheet}"]`);
+          const pts = parsePoints(poly);
+          const last = pts[pts.length - 1];
+          const first = pts[0];
+          pts.push([Math.round((last[0] + first[0]) / 2), Math.round((last[1] + first[1]) / 2)]);
+          setPoints(poly, pts);
+          renderEditorOverlay();
+        });
+
+        removeBtn.addEventListener("click", () => {
+          const poly = svg.querySelector(`polygon[data-sheet="${selectedSheet}"]`);
+          const pts = parsePoints(poly);
+          if (pts.length > 3) {
+            pts.pop();
+            setPoints(poly, pts);
+            renderEditorOverlay();
+          }
+        });
+
+        copyBtn.addEventListener("click", () => {
+          output.select();
+          navigator.clipboard?.writeText(output.value);
+          status.textContent = "Copied!";
+          setTimeout(() => (status.textContent = ""), 2000);
+        });
+
+        function clientToSvg(clientX, clientY) {
+          const rect = svg.getBoundingClientRect();
+          const vb = svg.viewBox.baseVal;
+          return {
+            x: ((clientX - rect.left) / rect.width) * vb.width,
+            y: ((clientY - rect.top) / rect.height) * vb.height,
+          };
+        }
+
+        function renderEditorOverlay() {
+          svg.querySelectorAll(".editor-ui").forEach((el) => el.remove());
+          const ns = "http://www.w3.org/2000/svg";
+
+          links.forEach((a) => {
+            const poly = a.querySelector("polygon");
+            const num = poly.dataset.sheet;
+            const pts = parsePoints(poly);
+            poly.classList.toggle("selected", num === selectedSheet);
+
+            // Center label
+            const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+            const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+            const label = document.createElementNS(ns, "text");
+            label.setAttribute("class", "sheet-label editor-ui");
+            label.setAttribute("x", Math.round(cx));
+            label.setAttribute("y", Math.round(cy));
+            label.setAttribute("text-anchor", "middle");
+            label.setAttribute("dominant-baseline", "central");
+            label.textContent = num;
+            svg.appendChild(label);
+
+            // Draggable corner handles for selected sheet
+            if (num === selectedSheet) {
+              pts.forEach(([x, y], idx) => {
+                const circle = document.createElementNS(ns, "circle");
+                circle.setAttribute("class", "vertex-handle editor-ui");
+                circle.setAttribute("cx", x);
+                circle.setAttribute("cy", y);
+                circle.setAttribute("r", Math.max(7, Math.round(svg.viewBox.baseVal.width * 0.008)));
+                circle.addEventListener("mousedown", (e) => {
+                  e.stopPropagation();
+                  dragState = { type: "vertex", poly, idx };
+                });
+                svg.appendChild(circle);
+              });
+            }
+          });
+
+          // Export clean <svg> markup without editor handles
+          const clone = svg.cloneNode(true);
+          clone.querySelectorAll(".editor-ui").forEach((el) => el.remove());
+          clone.querySelectorAll("polygon").forEach((p) => p.removeAttribute("class"));
+          output.value = clone.outerHTML;
+        }
+
+        window.addEventListener("mousemove", (e) => {
+          if (!dragState) return;
+          const pt = clientToSvg(e.clientX, e.clientY);
+          if (dragState.type === "vertex") {
+            const pts = parsePoints(dragState.poly);
+            pts[dragState.idx] = [Math.round(pt.x), Math.round(pt.y)];
+            setPoints(dragState.poly, pts);
+          } else if (dragState.type === "poly") {
+            const dx = pt.x - dragState.startX;
+            const dy = pt.y - dragState.startY;
+            const moved = dragState.origPts.map(([ox, oy]) => [
+              Math.round(ox + dx),
+              Math.round(oy + dy),
+            ]);
+            setPoints(dragState.poly, moved);
+          }
+          renderEditorOverlay();
+        });
+
+        window.addEventListener("mouseup", () => {
+          dragState = null;
+        });
+
+        renderEditorOverlay();
+      }
+
+      function onReady() {
+        syncViewBox();
+        initEditor();
+      }
+
+      if (img.complete) {
+        onReady();
+      } else {
+        img.addEventListener("load", onReady);
+      }
     })();
   </script>
 </body>
