@@ -26,6 +26,73 @@
       border-radius: 4px;
       margin-bottom: 1.5rem;
     }
+    .zoomable-map-btn {
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      margin-top: 1rem;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ebe6dc;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .zoomable-map-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .map-caption-hint {
+      margin: 0.5rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .map-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 20, 28, 0.88);
+      padding: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+    .map-lightbox.open {
+      display: flex;
+    }
+    .map-lightbox-inner {
+      position: relative;
+      max-width: 95vw;
+      max-height: 92vh;
+    }
+    .map-lightbox-img {
+      display: block;
+      max-width: 95vw;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      border: 2px solid #fff;
+      border-radius: 4px;
+      background: #ebe6dc;
+      cursor: zoom-out;
+    }
+    .map-lightbox-close {
+      position: absolute;
+      top: -0.75rem;
+      right: -0.75rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--navy);
+      font-size: 1.25rem;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .sanborn-wrapper {
       position: relative;
       display: block;
@@ -207,6 +274,14 @@
     <h3 class="section-heading">Maps</h3>
 
     <article class="resource-card">
+      <h4 class="subsection-heading">1872 Map of New Brunswick and Princeton</h4>
+      <button type="button" id="open-1872-map" class="zoomable-map-btn" aria-label="Enlarge 1872 Map of New Brunswick and Princeton">
+        <img class="zoomable-map-img" src="/images/maps/1872.jpg" alt="1872 Map of New Brunswick and Princeton" />
+      </button>
+      <p class="map-caption-hint">Click the map to view it larger.</p>
+    </article>
+
+    <article class="resource-card">
       <h4 class="subsection-heading">Sanborn Fire Insurance Maps</h4>
       <p>May 1886 Sanborn Map &amp; Publishing Co. index sheet for New Brunswick, New Jersey, showing numbered sheets 1 through 17, street index, and building legend. Click a numbered sheet area (2–17) to open that sheet.</p>
 
@@ -251,6 +326,13 @@
       </div>
     </article>
 
+    <div id="map-lightbox" class="map-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged 1872 Map of New Brunswick and Princeton">
+      <div class="map-lightbox-inner">
+        <button type="button" id="close-1872-map" class="map-lightbox-close" aria-label="Close enlarged map">&times;</button>
+        <img class="map-lightbox-img" src="/images/maps/1872.jpg" alt="Enlarged 1872 Map of New Brunswick and Princeton" />
+      </div>
+    </div>
+
     <h3 class="section-heading">Books</h3>
 
     <article class="resource-card">
@@ -278,6 +360,35 @@
   </footer>
 
   <script>
+    (function () {
+      const openBtn = document.getElementById("open-1872-map");
+      const lightbox = document.getElementById("map-lightbox");
+      const closeBtn = document.getElementById("close-1872-map");
+
+      if (openBtn && lightbox && closeBtn) {
+        function openLightbox() {
+          lightbox.classList.add("open");
+          closeBtn.focus();
+        }
+        function closeLightbox() {
+          lightbox.classList.remove("open");
+          openBtn.focus();
+        }
+        openBtn.addEventListener("click", openLightbox);
+        closeBtn.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox || e.target.classList.contains("map-lightbox-img")) {
+            closeLightbox();
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && lightbox.classList.contains("open")) {
+            closeLightbox();
+          }
+        });
+      }
+    })();
+
     (function () {
       const img = document.getElementById("sanborn-1886-index");
       const svg = document.getElementById("sanborn-overlay");
@@ -331,3 +442,157 @@
 
         bar.classList.add("active");
         wrapper.classList.add("editing");
+
+        const links = Array.from(svg.querySelectorAll("a"));
+        let selectedSheet = "2";
+        let dragState = null;
+
+        links.forEach((a) => {
+          a.addEventListener("click", (e) => e.preventDefault());
+          const poly = a.querySelector("polygon");
+          const num = poly.dataset.sheet;
+          const opt = document.createElement("option");
+          opt.value = num;
+          opt.textContent = `Sheet ${num}`;
+          select.appendChild(opt);
+
+          poly.addEventListener("mousedown", (e) => {
+            e.stopPropagation();
+            selectedSheet = num;
+            select.value = num;
+            const pt = clientToSvg(e.clientX, e.clientY);
+            dragState = {
+              type: "poly",
+              poly,
+              startX: pt.x,
+              startY: pt.y,
+              origPts: parsePoints(poly),
+            };
+            renderEditorOverlay();
+          });
+        });
+
+        select.addEventListener("change", () => {
+          selectedSheet = select.value;
+          renderEditorOverlay();
+        });
+
+        addBtn.addEventListener("click", () => {
+          const poly = svg.querySelector(`polygon[data-sheet="${selectedSheet}"]`);
+          const pts = parsePoints(poly);
+          const last = pts[pts.length - 1];
+          const first = pts[0];
+          pts.push([Math.round((last[0] + first[0]) / 2), Math.round((last[1] + first[1]) / 2)]);
+          setPoints(poly, pts);
+          renderEditorOverlay();
+        });
+
+        removeBtn.addEventListener("click", () => {
+          const poly = svg.querySelector(`polygon[data-sheet="${selectedSheet}"]`);
+          const pts = parsePoints(poly);
+          if (pts.length > 3) {
+            pts.pop();
+            setPoints(poly, pts);
+            renderEditorOverlay();
+          }
+        });
+
+        copyBtn.addEventListener("click", () => {
+          output.select();
+          navigator.clipboard?.writeText(output.value);
+          status.textContent = "Copied!";
+          setTimeout(() => (status.textContent = ""), 2000);
+        });
+
+        function clientToSvg(clientX, clientY) {
+          const rect = svg.getBoundingClientRect();
+          const vb = svg.viewBox.baseVal;
+          return {
+            x: ((clientX - rect.left) / rect.width) * vb.width,
+            y: ((clientY - rect.top) / rect.height) * vb.height,
+          };
+        }
+
+        function renderEditorOverlay() {
+          svg.querySelectorAll(".editor-ui").forEach((el) => el.remove());
+          const ns = "http://www.w3.org/2000/svg";
+
+          links.forEach((a) => {
+            const poly = a.querySelector("polygon");
+            const num = poly.dataset.sheet;
+            const pts = parsePoints(poly);
+            poly.classList.toggle("selected", num === selectedSheet);
+
+            const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+            const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+            const label = document.createElementNS(ns, "text");
+            label.setAttribute("class", "sheet-label editor-ui");
+            label.setAttribute("x", Math.round(cx));
+            label.setAttribute("y", Math.round(cy));
+            label.setAttribute("text-anchor", "middle");
+            label.setAttribute("dominant-baseline", "central");
+            label.textContent = num;
+            svg.appendChild(label);
+
+            if (num === selectedSheet) {
+              pts.forEach(([x, y], idx) => {
+                const circle = document.createElementNS(ns, "circle");
+                circle.setAttribute("class", "vertex-handle editor-ui");
+                circle.setAttribute("cx", x);
+                circle.setAttribute("cy", y);
+                circle.setAttribute("r", Math.max(7, Math.round(svg.viewBox.baseVal.width * 0.008)));
+                circle.addEventListener("mousedown", (e) => {
+                  e.stopPropagation();
+                  dragState = { type: "vertex", poly, idx };
+                });
+                svg.appendChild(circle);
+              });
+            }
+          });
+
+          const clone = svg.cloneNode(true);
+          clone.querySelectorAll(".editor-ui").forEach((el) => el.remove());
+          clone.querySelectorAll("polygon").forEach((p) => p.removeAttribute("class"));
+          output.value = clone.outerHTML;
+        }
+
+        window.addEventListener("mousemove", (e) => {
+          if (!dragState) return;
+          const pt = clientToSvg(e.clientX, e.clientY);
+          if (dragState.type === "vertex") {
+            const pts = parsePoints(dragState.poly);
+            pts[dragState.idx] = [Math.round(pt.x), Math.round(pt.y)];
+            setPoints(dragState.poly, pts);
+          } else if (dragState.type === "poly") {
+            const dx = pt.x - dragState.startX;
+            const dy = pt.y - dragState.startY;
+            const moved = dragState.origPts.map(([ox, oy]) => [
+              Math.round(ox + dx),
+              Math.round(oy + dy),
+            ]);
+            setPoints(dragState.poly, moved);
+          }
+          renderEditorOverlay();
+        });
+
+        window.addEventListener("mouseup", () => {
+          dragState = null;
+        });
+
+        renderEditorOverlay();
+      }
+
+      function onReady() {
+        syncViewBox();
+        initEditor();
+      }
+
+      if (img.complete) {
+        onReady();
+      } else {
+        img.addEventListener("load", onReady);
+      }
+    })();
+  </script>
+</body>
+</html>
