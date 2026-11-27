@@ -1,0 +1,129 @@
+:root {
+  --bg: #f7f4ee;
+  --ink: #1e1c1a;
+  --muted: #5c564e;
+  --accent: #8b261d;
+  --navy: #1b2430;
+  --nav-bg: #263242;
+  --card: #ffffff;
+  --border: #dcd5c7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+header {
+  background: var(--navy);
+  color: #f7f4ee;
+  padding: 2.2rem 1.5rem;
+  border-bottom: 4px solid var(--accent);
+}
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 2.3rem;
+  letter-spacing: 0.02em;
+}
+header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+header p {
+  margin: 0;
+  color: #cbd5e1;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+nav {
+  background: var(--nav-bg);
+  padding: 0.75rem 1.5rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.92rem;
+}
+nav .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+nav a {
+  color: #f7f4ee;
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover,
+nav a.active {
+  border-bottom-color: #f4a261;
+  color: #ffffff;
+}
+main { padding: 2rem 1.5rem 4rem; }
+h2 {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.4rem;
+  margin-top: 0;
+  color: var(--navy);
+  font-size: 1.75rem;
+}
+.lead {
+  font-size: 1.12rem;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1.35rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card .tag {
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-weight: 700;
+}
+.card h3 { margin: 0.4rem 0 0.6rem; font-size: 1.25rem; }
+.card h3 a { color: var(--navy); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.98rem; }
+.card .more {
+  font-family: system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.card .more:hover { text-decoration: underline; }
+.entry {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  border-radius: 4px;
+  margin-bottom: 1.25rem;
+}
+.entry h3 { margin-top: 0; color: var(--navy); }
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
