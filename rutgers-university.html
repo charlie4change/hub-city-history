@@ -5,6 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rutgers University — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .section-heading {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-top: 2.25rem;
+      margin-bottom: 1.5rem;
+      color: var(--navy);
+      font-size: 1.5rem;
+    }
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .pdf-embed {
+      display: block;
+      width: 100%;
+      height: 750px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ebe6dc;
+    }
+    .pdf-fallback {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .pdf-fallback a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .pdf-fallback a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 640px) {
+      .pdf-embed {
+        height: 500px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -26,22 +69,14 @@
 
   <main class="container">
     <h2>Rutgers University</h2>
-    <p class="lead">More than two and a half centuries of shared history between New Brunswick and Rutgers, The State University of New Jersey.</p>
+    <p class="lead">Today, Rutgers, The State University of New Jersey, enrolls more than 71,000 students across major campuses in New Brunswick, Newark, and Camden alongside Rutgers Health, spanning over 6,000 acres statewide with dozens of schools and colleges and hundreds of research centers and institutes. The institution began as Queen's College in New Brunswick in 1771 before relocating during the Revolutionary War and eventually returning to the Hub City. It was renamed for Henry Rutgers in 1825 and has operated continuously in New Brunswick, expanding to other parts of the state, and becoming a public state university in 1956.</p>
 
-    <div class="entry">
-      <h3>1766 — Chartering of Queen's College</h3>
-      <p>Chartered on November 10, 1766, Queen's College held early classes in downtown New Brunswick taverns and storefronts before establishing its permanent campus.</p>
-    </div>
+    <h3 class="section-heading">History of Rutgers College, 1766-1924</h3>
 
-    <div class="entry">
-      <h3>Old Queens (1809–1825)</h3>
-      <p>Designed by architect John McComb Jr., Old Queens stands as the oldest building on the Rutgers campus and the centerpiece of the Queen's Campus historic district.</p>
-    </div>
-
-    <div class="entry">
-      <h3>Neighborhood &amp; Campus Evolution</h3>
-      <p>How College Avenue, Seminary Place, and surrounding New Brunswick residential streets grew alongside Rutgers College, Douglass College, and modern university expansions.</p>
-    </div>
+    <article class="book-card">
+      <iframe class="pdf-embed" src="https://ia601909.us.archive.org/14/items/historyofrutgers00dema/historyofrutgers00dema.pdf" title="History of Rutgers College, 1766-1924"></iframe>
+      <p class="pdf-fallback"><a href="https://ia601909.us.archive.org/14/items/historyofrutgers00dema/historyofrutgers00dema.pdf" target="_blank" rel="noopener">Open or download PDF in a new tab</a></p>
+    </article>
   </main>
 
   <footer>
