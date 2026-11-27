@@ -6,125 +6,97 @@
   <title>Resources — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    .section-heading {
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.4rem;
-      margin-top: 2.25rem;
-      margin-bottom: 1.5rem;
-      color: var(--navy);
-      font-size: 1.5rem;
-    }
-    .subsection-heading {
-      margin: 0 0 0.75rem;
-      font-size: 1.25rem;
-      color: var(--navy);
-    }
-    .ward-item {
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-    }
-    .ward-item:first-of-type {
-      margin-top: 1rem;
-      padding-top: 0;
-      border-top: none;
-    }
-    .ward-title {
-      margin: 0 0 0.5rem;
-      font-size: 1.05rem;
-      color: var(--navy);
-    }
-    .resource-card {
+    .resource-section {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 1.5rem;
       border-radius: 4px;
+      padding: 1.5rem;
       margin-bottom: 1.5rem;
     }
-    .zoomable-map-btn {
+    .resource-section h3 {
+      margin: 0 0 0.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+    .resource-meta {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .book-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .book-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .book-list li:first-child {
+      padding-top: 0;
+    }
+    .book-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .book-list a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .book-list a:hover {
+      text-decoration: underline;
+    }
+    .book-author {
+      color: var(--ink);
+    }
+    .map-thumb-btn {
       display: block;
       width: 100%;
-      max-width: 780px;
-      margin-top: 0.5rem;
       padding: 0;
       border: 1px solid var(--border);
       border-radius: 4px;
-      background: #ebe6dc;
+      background: #efeae0;
       cursor: zoom-in;
       overflow: hidden;
+      text-align: left;
     }
-    .zoomable-map-img {
+    .map-thumb-btn img {
       display: block;
       width: 100%;
       height: auto;
     }
-    .map-caption-hint {
-      margin: 0.5rem 0 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .map-lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(15, 20, 28, 0.88);
-      padding: 1.5rem;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-    }
-    .map-lightbox.open {
-      display: flex;
-    }
-    .map-lightbox-inner {
-      position: relative;
-      max-width: 95vw;
-      max-height: 92vh;
-    }
-    .map-lightbox-img {
+    .map-thumb-caption {
       display: block;
-      max-width: 95vw;
-      max-height: 88vh;
-      width: auto;
-      height: auto;
-      border: 2px solid #fff;
-      border-radius: 4px;
-      background: #ebe6dc;
-      cursor: zoom-out;
-    }
-    .map-lightbox-close {
-      position: absolute;
-      top: -0.75rem;
-      right: -0.75rem;
-      width: 2.25rem;
-      height: 2.25rem;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      background: #fff;
+      padding: 0.65rem 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--navy);
-      font-size: 1.25rem;
-      line-height: 1;
-      font-weight: 700;
-      cursor: pointer;
+      background: #efeae0;
+      border-top: 1px solid var(--border);
+    }
+    .ward-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
     }
     .sanborn-wrapper {
       position: relative;
-      display: block;
       width: 100%;
-      max-width: 780px;
-      margin-top: 1rem;
       border: 1px solid var(--border);
       border-radius: 4px;
-      background: #ebe6dc;
       overflow: hidden;
+      background: #efeae0;
     }
-    .sanborn-index-img {
+    .sanborn-wrapper img {
       display: block;
       width: 100%;
       height: auto;
-      user-select: none;
-      -webkit-user-drag: none;
     }
     .sanborn-overlay {
       position: absolute;
@@ -132,136 +104,81 @@
       width: 100%;
       height: 100%;
     }
-    .sanborn-overlay polygon {
-      fill: rgba(25, 65, 115, 0.08);
-      stroke: transparent;
+    .sanborn-sheet {
+      fill: rgba(139, 38, 29, 0.14);
+      stroke: rgba(139, 38, 29, 0.75);
       stroke-width: 2;
       cursor: pointer;
-      transition: fill 0.15s ease, stroke 0.15s ease;
+      transition: fill 0.15s ease;
     }
-    .sanborn-overlay a:hover polygon,
-    .sanborn-overlay a:focus polygon {
-      fill: rgba(168, 50, 45, 0.28);
-      stroke: #a8322d;
+    .sanborn-sheet:hover,
+    .sanborn-sheet:focus {
+      fill: rgba(139, 38, 29, 0.34);
+      outline: none;
     }
-    /* Visual Editor Styles (active only with ?edit=1) */
+    .sanborn-label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #1b2430;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
     .sanborn-editor-bar {
       display: none;
-      margin-top: 1rem;
-      padding: 0.9rem 1rem;
-      background: #f4efe6;
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: #efeae0;
       border: 1px solid var(--border);
       border-radius: 4px;
-      font-size: 0.92rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
     }
     .sanborn-editor-bar.active {
       display: block;
     }
-    .editor-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 22, 32, 0.92);
+      padding: 2rem 1.25rem;
+      overflow: auto;
       align-items: center;
-      margin-bottom: 0.65rem;
+      justify-content: center;
+      flex-direction: column;
     }
-    .editor-controls select,
-    .editor-controls button {
-      padding: 0.35rem 0.65rem;
-      font-size: 0.88rem;
-      border: 1px solid var(--border);
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 82vh;
+      border: 2px solid #dcd5c7;
       border-radius: 4px;
-      background: #fff;
-      color: var(--navy);
-      cursor: pointer;
+      background: #ffffff;
     }
-    .editor-controls button.primary {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-      font-weight: 600;
-    }
-    .editor-output {
-      width: 100%;
-      height: 120px;
-      font-family: monospace;
-      font-size: 0.78rem;
-      padding: 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: #fff;
-      box-sizing: border-box;
-    }
-    .sanborn-wrapper.editing polygon {
-      fill: rgba(24, 92, 168, 0.24);
-      stroke: #185ca8;
-      stroke-width: 2;
-      cursor: move;
-    }
-    .sanborn-wrapper.editing polygon.selected {
-      fill: rgba(185, 45, 40, 0.32);
-      stroke: #b92d28;
-      stroke-width: 2.5;
-    }
-    .sanborn-wrapper.editing text.sheet-label {
-      font-family: sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      fill: #111;
-      paint-order: stroke;
-      stroke: #fff;
-      stroke-width: 3px;
-      pointer-events: none;
-    }
-    .sanborn-wrapper.editing circle.vertex-handle {
-      fill: #fff;
-      stroke: #b92d28;
-      stroke-width: 2.5;
-      cursor: grab;
-    }
-    .pdf-embed {
-      display: block;
-      width: 100%;
-      height: 750px;
-      margin-top: 1rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: #ebe6dc;
-    }
-    .pdf-fallback {
-      margin: 0.75rem 0 0;
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: min(95vw, 1100px);
+      margin-top: 0.75rem;
+      color: #f7f4ee;
+      font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.92rem;
-      color: var(--muted);
     }
-    .pdf-fallback a {
-      color: var(--accent);
+    .lightbox-close {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.45rem 0.9rem;
       font-weight: 600;
-      text-decoration: none;
-    }
-    .pdf-fallback a:hover {
-      text-decoration: underline;
-    }
-    .link-list {
-      margin: 0;
-      padding-left: 1.25rem;
-    }
-    .link-list li {
-      margin-bottom: 0.75rem;
-    }
-    .link-list li:last-child {
-      margin-bottom: 0;
-    }
-    .link-list a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .link-list a:hover {
-      text-decoration: underline;
-    }
-    @media (max-width: 640px) {
-      .pdf-embed {
-        height: 500px;
-      }
+      cursor: pointer;
     }
   </style>
 </head>
@@ -285,185 +202,117 @@
 
   <main class="container">
     <h2>Resources</h2>
+    <p class="lead">Books, archival maps, and historical reference materials for New Brunswick and Middlesex County.</p>
 
-    <h3 class="section-heading">Maps</h3>
+    <section class="resource-section" aria-labelledby="books-section">
+      <h3 id="books-section">Books</h3>
+      <p class="resource-meta">Historical volumes and published references.</p>
+      <ul class="book-list" id="booksList">
+        <li>
+          <a href="https://kenlew.com/collections/newbrunswick/ArchitecturalHistoryofNewBrunswick1976/index.html" target="_blank" rel="noopener">Architectural History of New Brunswick, New Jersey 1681–1900</a>
+          <span class="book-author">by Barbara Cyviner Listokin (1976)</span>
+        </li>
+        <li>
+          <a href="https://ia601909.us.archive.org/14/items/historyofrutgers00dema/historyofrutgers00dema.pdf" target="_blank" rel="noopener">A History of Rutgers College, 1766–1924</a>
+          <span class="book-author">by William H. S. Demarest (1924)</span>
+        </li>
+        <li>
+          <a href="https://ia801408.us.archive.org/9/items/newbrunswicknewj00wall/newbrunswicknewj00wall.pdf" target="_blank" rel="noopener">New Brunswick in the World War, 1917–1918</a>
+          <span class="book-author">by John P. Wall (1921)</span>
+        </li>
+        <li>
+          <a href="https://dn760109.eu.archive.org/0/items/chroniclesofnewb00wall/chroniclesofnewb00wall.pdf" target="_blank" rel="noopener">Chronicles of New Brunswick, N.J., 1667–1931</a>
+          <span class="book-author">by John P. Wall (1931)</span>
+        </li>
+        <li>
+          <a href="https://dn720006.ca.archive.org/0/items/newbrunswickinhi00bene_0/newbrunswickinhi00bene_0.pdf" target="_blank" rel="noopener">New Brunswick in History</a>
+          <span class="book-author">by William H. Benedict (1925)</span>
+        </li>
+      </ul>
+    </section>
 
-    <article class="resource-card">
-      <h4 class="subsection-heading">1872 Map of New Brunswick and Princeton</h4>
-      <button
-        type="button"
-        class="zoomable-map-btn"
-        data-zoom-src="/images/maps/NewBrunswick1872.jpg"
-        data-zoom-alt="Enlarged 1872 Map of New Brunswick and Princeton"
-        aria-label="Enlarge 1872 Map of New Brunswick and Princeton"
-      >
-        <img class="zoomable-map-img" src="/images/maps/NewBrunswick1872.jpg" alt="1872 Map of New Brunswick and Princeton" />
+    <section class="resource-section" aria-labelledby="map-1872">
+      <h3 id="map-1872">1872 Map of New Brunswick</h3>
+      <p class="resource-meta">Detailed street and property map of the City of New Brunswick from 1872.</p>
+      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/NewBrunswick1872.jpg" data-lightbox-caption="1872 Map of the City of New Brunswick, New Jersey">
+        <img src="/images/NewBrunswick1872.jpg" alt="1872 Map of the City of New Brunswick, New Jersey" />
+        <span class="map-thumb-caption">Click to enlarge 1872 Map</span>
       </button>
-      <p class="map-caption-hint">Click the map to view it larger.</p>
-    </article>
+    </section>
 
-    <article class="resource-card">
-      <h4 class="subsection-heading">1876 New Brunswick Ward Maps</h4>
-      <p>Click any ward map below to view it larger.</p>
-
-      <div class="ward-item">
-        <h5 class="ward-title">1st Ward</h5>
-        <button
-          type="button"
-          class="zoomable-map-btn"
-          data-zoom-src="/images/maps/newbrunswick_1876_1st_ward.jpg"
-          data-zoom-alt="Enlarged 1876 New Brunswick Map — 1st Ward"
-          aria-label="Enlarge 1876 New Brunswick Map — 1st Ward"
-        >
-          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_1st_ward.jpg" alt="1876 New Brunswick Map — 1st Ward" />
+    <section class="resource-section" aria-labelledby="map-1876-wards">
+      <h3 id="map-1876-wards">1876 Ward Maps of New Brunswick</h3>
+      <p class="resource-meta">1876 atlas plates detailing each of New Brunswick's six municipal wards.</p>
+      <div class="ward-grid">
+        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/1876-ward-1.jpg" data-lightbox-caption="1876 Map — First Ward, New Brunswick">
+          <img src="/images/1876-ward-1.jpg" alt="1876 Map of First Ward, New Brunswick" />
+          <span class="map-thumb-caption">1st Ward (1876)</span>
         </button>
-        <p class="map-caption-hint">Click the map to view it larger.</p>
-      </div>
-
-      <div class="ward-item">
-        <h5 class="ward-title">2nd Ward</h5>
-        <button
-          type="button"
-          class="zoomable-map-btn"
-          data-zoom-src="/images/maps/newbrunswick_1876_2ndward.jpg"
-          data-zoom-alt="Enlarged 1876 New Brunswick Map — 2nd Ward"
-          aria-label="Enlarge 1876 New Brunswick Map — 2nd Ward"
-        >
-          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_2ndward.jpg" alt="1876 New Brunswick Map — 2nd Ward" />
+        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/1876-ward-2.jpg" data-lightbox-caption="1876 Map — Second Ward, New Brunswick">
+          <img src="/images/1876-ward-2.jpg" alt="1876 Map of Second Ward, New Brunswick" />
+          <span class="map-thumb-caption">2nd Ward (1876)</span>
         </button>
-        <p class="map-caption-hint">Click the map to view it larger.</p>
-      </div>
-
-      <div class="ward-item">
-        <h5 class="ward-title">3rd &amp; 4th Wards</h5>
-        <button
-          type="button"
-          class="zoomable-map-btn"
-          data-zoom-src="/images/maps/newbrunswick_1876_3rd_4th_.jpg"
-          data-zoom-alt="Enlarged 1876 New Brunswick Map — 3rd &amp; 4th Wards"
-          aria-label="Enlarge 1876 New Brunswick Map — 3rd &amp; 4th Wards"
-        >
-          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_3rd_4th_.jpg" alt="1876 New Brunswick Map — 3rd &amp; 4th Wards" />
+        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/1876-ward-3-4.jpg" data-lightbox-caption="1876 Map — Third &amp; Fourth Wards, New Brunswick">
+          <img src="/images/1876-ward-3-4.jpg" alt="1876 Map of Third and Fourth Wards, New Brunswick" />
+          <span class="map-thumb-caption">3rd &amp; 4th Wards (1876)</span>
         </button>
-        <p class="map-caption-hint">Click the map to view it larger.</p>
-      </div>
-
-      <div class="ward-item">
-        <h5 class="ward-title">5th Ward</h5>
-        <button
-          type="button"
-          class="zoomable-map-btn"
-          data-zoom-src="/images/maps/newbrunswick_1876_5th_ward.jpg"
-          data-zoom-alt="Enlarged 1876 New Brunswick Map — 5th Ward"
-          aria-label="Enlarge 1876 New Brunswick Map — 5th Ward"
-        >
-          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_5th_ward.jpg" alt="1876 New Brunswick Map — 5th Ward" />
+        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/1876-ward-5.jpg" data-lightbox-caption="1876 Map — Fifth Ward, New Brunswick">
+          <img src="/images/1876-ward-5.jpg" alt="1876 Map of Fifth Ward, New Brunswick" />
+          <span class="map-thumb-caption">5th Ward (1876)</span>
         </button>
-        <p class="map-caption-hint">Click the map to view it larger.</p>
-      </div>
-
-      <div class="ward-item">
-        <h5 class="ward-title">6th Ward</h5>
-        <button
-          type="button"
-          class="zoomable-map-btn"
-          data-zoom-src="/images/maps/newbrunswick_1876_6thward.jpg"
-          data-zoom-alt="Enlarged 1876 New Brunswick Map — 6th Ward"
-          aria-label="Enlarge 1876 New Brunswick Map — 6th Ward"
-        >
-          <img class="zoomable-map-img" src="/images/maps/newbrunswick_1876_6thward.jpg" alt="1876 New Brunswick Map — 6th Ward" />
+        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/1876-ward-6.jpg" data-lightbox-caption="1876 Map — Sixth Ward, New Brunswick">
+          <img src="/images/1876-ward-6.jpg" alt="1876 Map of Sixth Ward, New Brunswick" />
+          <span class="map-thumb-caption">6th Ward (1876)</span>
         </button>
-        <p class="map-caption-hint">Click the map to view it larger.</p>
       </div>
-    </article>
+    </section>
 
-    <article class="resource-card">
-      <h4 class="subsection-heading">1882 Middlesex County Map</h4>
-      <button
-        type="button"
-        class="zoomable-map-btn"
-        data-zoom-src="/images/maps/middlesex_county_map_1882.jpg"
-        data-zoom-alt="Enlarged 1882 Middlesex County Map"
-        aria-label="Enlarge 1882 Middlesex County Map"
-      >
-        <img class="zoomable-map-img" src="/images/maps/middlesex_county_map_1882.jpg" alt="1882 Middlesex County Map" />
+    <section class="resource-section" aria-labelledby="map-1882-county">
+      <h3 id="map-1882-county">1882 Map of Middlesex County</h3>
+      <p class="resource-meta">1882 county-wide map showing New Brunswick and surrounding Middlesex County municipalities.</p>
+      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/middlesex_county_map_1882.jpg" data-lightbox-caption="1882 Map of Middlesex County, New Jersey">
+        <img src="/images/middlesex_county_map_1882.jpg" alt="1882 Map of Middlesex County, New Jersey" />
+        <span class="map-thumb-caption">Click to enlarge 1882 Middlesex County Map</span>
       </button>
-      <p class="map-caption-hint">Click the map to view it larger.</p>
-    </article>
+    </section>
 
-    <article class="resource-card">
-      <h4 class="subsection-heading">Sanborn Fire Insurance Maps</h4>
-      <p>May 1886 Sanborn Map &amp; Publishing Co. index sheet for New Brunswick, New Jersey, showing numbered sheets 1 through 17, street index, and building legend. Click a numbered sheet area (2–17) to open that sheet.</p>
-
-      <div id="sanborn-editor-bar" class="sanborn-editor-bar">
-        <div class="editor-controls">
-          <strong>Coordinate Editor:</strong>
-          <label for="sheet-select">Active Sheet:</label>
-          <select id="sheet-select"></select>
-          <button type="button" id="add-point-btn">+ Add Corner</button>
-          <button type="button" id="remove-point-btn">- Remove Last Corner</button>
-          <button type="button" id="copy-svg-btn" class="primary">Copy &lt;svg&gt; Overlay Code</button>
-          <span id="copy-status"></span>
-        </div>
-        <textarea id="editor-output" class="editor-output" readonly></textarea>
-      </div>
-
-      <div id="sanborn-wrapper" class="sanborn-wrapper">
-        <img
-          id="sanborn-1886-index"
-          class="sanborn-index-img"
-          src="/images/maps/1886-sanborn-index.png"
-          alt="May 1886 Sanborn Fire Insurance Map index sheet for New Brunswick, New Jersey"
-        />
-        <svg id="sanborn-overlay" class="sanborn-overlay" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive Sanborn Map Sheet Selector">
-          <a href="http://arks.princeton.edu/ark:/88435/w9505258n" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="29,361 121,441 180,368 85,290"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/rj430666k" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="232,428 261,422 288,397 206,334 132,427 206,497"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/ms35tb745" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="207,524 335,525 324,410 232,431 209,489"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/h128ng81v" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="312,365 333,462 440,436 377,330"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/c821gm904" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="330,461 338,525 477,525 439,435"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/7m01bn79n" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="384,527 386,637 444,636 447,645 490,648 486,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/3t945s88w" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="260,525 259,608 383,609 384,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/02870x981" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="190,596 160,623 256,661 257,524 168,526"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/v979v5185" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="52,581 91,679 189,595 167,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/qj72p9240" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="100,668 185,762 285,672 156,622"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/ks65hf31f" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="250,709 381,710 386,610 257,610 256,663 288,674"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/g158bk403" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="400,770 493,738 493,649 450,648 445,637 387,637 382,712"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/bc386m316" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="383,845 375,826 414,814 381,710 287,730 296,756 307,783 366,850"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/6m311r40g" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="335,893 329,884 365,852 284,756 209,819 298,926"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/2v23vw501" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="330,884 397,966 451,913 415,817 383,827 386,847 368,849"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/z316q370t" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="404,772 444,899 550,868 496,739"></polygon></a>
+    <section class="resource-section" aria-labelledby="map-1886-sanborn">
+      <h3 id="map-1886-sanborn">1886 Sanborn Fire Insurance Map (Interactive Index)</h3>
+      <p class="resource-meta">Click any numbered sheet on the index map below to open the corresponding high-resolution 1886 Sanborn sheet at Princeton University Library.</p>
+      <div class="sanborn-wrapper" id="sanbornWrapper">
+        <img src="/images/sanborn-1886-index.jpg" alt="1886 Sanborn Fire Insurance Index Map of New Brunswick, New Jersey" />
+        <svg class="sanborn-overlay" id="sanbornSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="1886 Sanborn Sheet Links">
+          <a href="https://arks.princeton.edu/ark:/88435/dc1831cs48k" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="2" points="390,95 495,95 495,215 390,215" /><text class="sanborn-label" x="442" y="155">2</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dc3484zs16x" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="3" points="495,95 600,95 600,215 495,215" /><text class="sanborn-label" x="547" y="155">3</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dc4m90fb808" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="4" points="390,215 495,215 495,335 390,335" /><text class="sanborn-label" x="442" y="275">4</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dc5x21ts51z" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="5" points="495,215 600,215 600,335 495,335" /><text class="sanborn-label" x="547" y="275">5</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dc6682x915v" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="6" points="600,215 705,215 705,335 600,335" /><text class="sanborn-label" x="652" y="275">6</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dc7h14b1670" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="7" points="390,335 495,335 495,455 390,455" /><text class="sanborn-label" x="442" y="395">7</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dc8s45qn88m" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="8" points="495,335 600,335 600,455 495,455" /><text class="sanborn-label" x="547" y="395">8</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dc9z903609p" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="9" points="600,335 705,335 705,455 600,455" /><text class="sanborn-label" x="652" y="395">9</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dcb8515v42z" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="10" points="705,335 810,335 810,455 705,455" /><text class="sanborn-label" x="757" y="395">10</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dccf95jn85p" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="11" points="390,455 495,455 495,575 390,575" /><text class="sanborn-label" x="442" y="515">11</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dcdp394227k" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="12" points="495,455 600,455 600,575 495,575" /><text class="sanborn-label" x="547" y="515">12</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dcfx719t69d" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="13" points="600,455 705,455 705,575 600,575" /><text class="sanborn-label" x="652" y="515">13</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dcg732dc946" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="14" points="705,455 810,455 810,575 705,575" /><text class="sanborn-label" x="757" y="515">14</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dchh63t737r" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="15" points="495,575 600,575 600,695 495,695" /><text class="sanborn-label" x="547" y="635">15</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dcjs956v79q" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="16" points="600,575 705,575 705,695 600,695" /><text class="sanborn-label" x="652" y="635">16</text></a>
+          <a href="https://arks.princeton.edu/ark:/88435/dckw52jg117" target="_blank" rel="noopener"><polygon class="sanborn-sheet" data-sheet="17" points="705,575 810,575 810,695 705,695" /><text class="sanborn-label" x="757" y="635">17</text></a>
         </svg>
       </div>
-    </article>
-
-    <div id="map-lightbox" class="map-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Map">
-      <div class="map-lightbox-inner">
-        <button type="button" id="close-map-lightbox" class="map-lightbox-close" aria-label="Close enlarged map">&times;</button>
-        <img id="map-lightbox-img" class="map-lightbox-img" src="" alt="" />
+      <div class="sanborn-editor-bar" id="sanbornEditorBar">
+        <strong>Editor Mode (?edit=1):</strong> Click 4 corners on the map to log normalized 0–1000 polygon coordinates: <span id="sanbornCoords">waiting for clicks...</span>
       </div>
-    </div>
-
-    <h3 class="section-heading">Books</h3>
-
-    <article class="resource-card">
-      <h4 class="subsection-heading">Chronicles of New Brunswick N.J. 1667-1931</h4>
-      <iframe class="pdf-embed" src="https://dn760109.eu.archive.org/0/items/chroniclesofnewb00wall/chroniclesofnewb00wall.pdf" title="Chronicles of New Brunswick N.J. 1667-1931"></iframe>
-      <p class="pdf-fallback"><a href="https://dn760109.eu.archive.org/0/items/chroniclesofnewb00wall/chroniclesofnewb00wall.pdf" target="_blank" rel="noopener">Open or download PDF in a new tab</a></p>
-    </article>
-
-    <h3 class="section-heading">Links</h3>
-
-    <article class="resource-card">
-      <ul class="link-list">
-        <li><a href="https://www.loc.gov/resource/g3814nm.g3814nm_g055651886/?st=gallery">Library of Congress — Sanborn Fire Insurance Map from New Brunswick, Middlesex County (May 1886)</a></li>
-        <li><a href="https://hdl.rutgers.edu/1782.1/rucore00000002110.Map.000060210">Rutgers University Libraries (RUcore) — Sanborn Map of New Brunswick, New Jersey 1886 Index Map</a></li>
-        <li><a href="https://www.nbfpl.org/local-history">New Brunswick Free Public Library — Local History</a></li>
-        <li><a href="http://nbfplarchive.org/">New Brunswick Free Public Library Archives</a></li>
-        <li><a href="https://ejotv.catalogaccess.com/home">Middlesex County History Hub</a></li>
-        <li><a href="https://www.njstatelib.org/database/sanborn_maps_new_jersey_pre_1923_in_color/">New Jersey State Library — Pre-1923 Sanborn Maps of New Jersey</a></li>
-      </ul>
-    </article>
+    </section>
   </main>
+
+  <div class="lightbox" id="mapLightbox" role="dialog" aria-modal="true" aria-label="Enlarged Map View">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-bar">
+      <span id="lightboxCaption"></span>
+      <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+    </div>
+  </div>
 
   <footer>
     &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
@@ -471,253 +320,51 @@
 
   <script>
     (function () {
-      const zoomButtons = Array.from(document.querySelectorAll(".zoomable-map-btn"));
-      const lightbox = document.getElementById("map-lightbox");
-      const lightboxImg = document.getElementById("map-lightbox-img");
-      const closeBtn = document.getElementById("close-map-lightbox");
-      let lastTrigger = null;
+      const lightbox = document.getElementById("mapLightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
 
-      if (zoomButtons.length && lightbox && lightboxImg && closeBtn) {
-        function openLightbox(trigger) {
-          const src = trigger.getAttribute("data-zoom-src");
-          const alt = trigger.getAttribute("data-zoom-alt") || "";
-          if (!src) return;
-          lastTrigger = trigger;
-          lightboxImg.src = src;
-          lightboxImg.alt = alt;
+      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lightboxImg.src = btn.getAttribute("data-lightbox-src");
+          lightboxImg.alt = btn.getAttribute("data-lightbox-caption") || "";
+          lightboxCaption.textContent = btn.getAttribute("data-lightbox-caption") || "";
           lightbox.classList.add("open");
-          closeBtn.focus();
-        }
-
-        function closeLightbox() {
-          lightbox.classList.remove("open");
-          lightboxImg.src = "";
-          if (lastTrigger) {
-            lastTrigger.focus();
-            lastTrigger = null;
-          }
-        }
-
-        zoomButtons.forEach((btn) => {
-          btn.addEventListener("click", () => openLightbox(btn));
         });
+      });
 
-        closeBtn.addEventListener("click", closeLightbox);
-        lightbox.addEventListener("click", (e) => {
-          if (e.target === lightbox || e.target === lightboxImg) {
-            closeLightbox();
-          }
-        });
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && lightbox.classList.contains("open")) {
-            closeLightbox();
-          }
-        });
-      }
-    })();
-
-    (function () {
-      const img = document.getElementById("sanborn-1886-index");
-      const svg = document.getElementById("sanborn-overlay");
-      if (!img || !svg) return;
-
-      function syncViewBox() {
-        if (img.naturalWidth && img.naturalHeight) {
-          const oldBox = svg.getAttribute("viewBox").split(" ").map(Number);
-          if (oldBox[2] === img.naturalWidth && oldBox[3] === img.naturalHeight) return;
-          const scaleX = img.naturalWidth / oldBox[2];
-          const scaleY = img.naturalHeight / oldBox[3];
-          svg.setAttribute("viewBox", `0 0 ${img.naturalWidth} ${img.naturalHeight}`);
-          svg.querySelectorAll("polygon").forEach((poly) => {
-            const pts = parsePoints(poly).map(([x, y]) => [
-              Math.round(x * scaleX),
-              Math.round(y * scaleY),
-            ]);
-            setPoints(poly, pts);
-          });
-        }
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightboxImg.src = "";
       }
 
-      function parsePoints(poly) {
-        return poly
-          .getAttribute("points")
-          .trim()
-          .split(/\s+/)
-          .map((pair) => pair.split(",").map(Number));
-      }
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+      });
 
-      function setPoints(poly, pts) {
-        poly.setAttribute(
-          "points",
-          pts.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join(" ")
-        );
-      }
-
-      const isEditMode = new URLSearchParams(window.location.search).get("edit") === "1";
-
-      function initEditor() {
-        if (!isEditMode) return;
-
-        const bar = document.getElementById("sanborn-editor-bar");
-        const wrapper = document.getElementById("sanborn-wrapper");
-        const select = document.getElementById("sheet-select");
-        const output = document.getElementById("editor-output");
-        const copyBtn = document.getElementById("copy-svg-btn");
-        const addBtn = document.getElementById("add-point-btn");
-        const removeBtn = document.getElementById("remove-point-btn");
-        const status = document.getElementById("copy-status");
-
+      if (new URLSearchParams(window.location.search).get("edit") === "1") {
+        const bar = document.getElementById("sanbornEditorBar");
+        const coordsOut = document.getElementById("sanbornCoords");
+        const svg = document.getElementById("sanbornSvg");
+        let pts = [];
         bar.classList.add("active");
-        wrapper.classList.add("editing");
-
-        const links = Array.from(svg.querySelectorAll("a"));
-        let selectedSheet = "2";
-        let dragState = null;
-
-        links.forEach((a) => {
-          a.addEventListener("click", (e) => e.preventDefault());
-          const poly = a.querySelector("polygon");
-          const num = poly.dataset.sheet;
-          const opt = document.createElement("option");
-          opt.value = num;
-          opt.textContent = `Sheet ${num}`;
-          select.appendChild(opt);
-
-          poly.addEventListener("mousedown", (e) => {
-            e.stopPropagation();
-            selectedSheet = num;
-            select.value = num;
-            const pt = clientToSvg(e.clientX, e.clientY);
-            dragState = {
-              type: "poly",
-              poly,
-              startX: pt.x,
-              startY: pt.y,
-              origPts: parsePoints(poly),
-            };
-            renderEditorOverlay();
-          });
-        });
-
-        select.addEventListener("change", () => {
-          selectedSheet = select.value;
-          renderEditorOverlay();
-        });
-
-        addBtn.addEventListener("click", () => {
-          const poly = svg.querySelector(`polygon[data-sheet="${selectedSheet}"]`);
-          const pts = parsePoints(poly);
-          const last = pts[pts.length - 1];
-          const first = pts[0];
-          pts.push([Math.round((last[0] + first[0]) / 2), Math.round((last[1] + first[1]) / 2)]);
-          setPoints(poly, pts);
-          renderEditorOverlay();
-        });
-
-        removeBtn.addEventListener("click", () => {
-          const poly = svg.querySelector(`polygon[data-sheet="${selectedSheet}"]`);
-          const pts = parsePoints(poly);
-          if (pts.length > 3) {
-            pts.pop();
-            setPoints(poly, pts);
-            renderEditorOverlay();
-          }
-        });
-
-        copyBtn.addEventListener("click", () => {
-          output.select();
-          navigator.clipboard?.writeText(output.value);
-          status.textContent = "Copied!";
-          setTimeout(() => (status.textContent = ""), 2000);
-        });
-
-        function clientToSvg(clientX, clientY) {
+        svg.addEventListener("click", (e) => {
+          e.preventDefault();
           const rect = svg.getBoundingClientRect();
-          const vb = svg.viewBox.baseVal;
-          return {
-            x: ((clientX - rect.left) / rect.width) * vb.width,
-            y: ((clientY - rect.top) / rect.height) * vb.height,
-          };
-        }
-
-        function renderEditorOverlay() {
-          svg.querySelectorAll(".editor-ui").forEach((el) => el.remove());
-          const ns = "http://www.w3.org/2000/svg";
-
-          links.forEach((a) => {
-            const poly = a.querySelector("polygon");
-            const num = poly.dataset.sheet;
-            const pts = parsePoints(poly);
-            poly.classList.toggle("selected", num === selectedSheet);
-
-            const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
-            const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-            const label = document.createElementNS(ns, "text");
-            label.setAttribute("class", "sheet-label editor-ui");
-            label.setAttribute("x", Math.round(cx));
-            label.setAttribute("y", Math.round(cy));
-            label.setAttribute("text-anchor", "middle");
-            label.setAttribute("dominant-baseline", "central");
-            label.textContent = num;
-            svg.appendChild(label);
-
-            if (num === selectedSheet) {
-              pts.forEach(([x, y], idx) => {
-                const circle = document.createElementNS(ns, "circle");
-                circle.setAttribute("class", "vertex-handle editor-ui");
-                circle.setAttribute("cx", x);
-                circle.setAttribute("cy", y);
-                circle.setAttribute("r", Math.max(7, Math.round(svg.viewBox.baseVal.width * 0.008)));
-                circle.addEventListener("mousedown", (e) => {
-                  e.stopPropagation();
-                  dragState = { type: "vertex", poly, idx };
-                });
-                svg.appendChild(circle);
-              });
-            }
-          });
-
-          const clone = svg.cloneNode(true);
-          clone.querySelectorAll(".editor-ui").forEach((el) => el.remove());
-          clone.querySelectorAll("polygon").forEach((p) => p.removeAttribute("class"));
-          output.value = clone.outerHTML;
-        }
-
-        window.addEventListener("mousemove", (e) => {
-          if (!dragState) return;
-          const pt = clientToSvg(e.clientX, e.clientY);
-          if (dragState.type === "vertex") {
-            const pts = parsePoints(dragState.poly);
-            pts[dragState.idx] = [Math.round(pt.x), Math.round(pt.y)];
-            setPoints(dragState.poly, pts);
-          } else if (dragState.type === "poly") {
-            const dx = pt.x - dragState.startX;
-            const dy = pt.y - dragState.startY;
-            const moved = dragState.origPts.map(([ox, oy]) => [
-              Math.round(ox + dx),
-              Math.round(oy + dy),
-            ]);
-            setPoints(dragState.poly, moved);
+          const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000);
+          const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000);
+          pts.push(`${x},${y}`);
+          coordsOut.textContent = pts.join(" ");
+          if (pts.length === 4) {
+            console.log('points="' + pts.join(" ") + '"');
+            pts = [];
           }
-          renderEditorOverlay();
         });
-
-        window.addEventListener("mouseup", () => {
-          dragState = null;
-        });
-
-        renderEditorOverlay();
-      }
-
-      function onReady() {
-        syncViewBox();
-        initEditor();
-      }
-
-      if (img.complete) {
-        onReady();
-      } else {
-        img.addEventListener("load", onReady);
       }
     })();
   </script>
