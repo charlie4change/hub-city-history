@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hub City History — New Brunswick, New Jersey</title>
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .card-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -25,28 +37,60 @@
   </nav>
 
   <main class="container">
-    <h2>Welcome to Hub City History</h2>
+    <section class="intro">
+      <h2>Welcome to Hub City History</h2>
+      <p>Exploring the people, landmarks, institutions, and moments that shaped New Brunswick, New Jersey—from its early riverfront settlement and colonial charter to its role as a center of higher education, industry, and civic life.</p>
+    </section>
 
-    <div class="card-grid">
+    <div class="grid">
       <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/buildings/buccleuch-mansion.png"
+          alt="Buccleuch Mansion at 321 Easton Avenue in New Brunswick, New Jersey"
+        />
         <h3><a href="/oldest-buildings.html">Oldest Buildings</a></h3>
-        <p>Look here for a comprehensive list of the oldest buildings still standing in the Hub City, and information about them.</p>
+        <p>Standing structures built prior to 1890, organized chronologically by era and decade.</p>
       </article>
+
       <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/john-neilson-statute.jpg"
+          alt="Statue of Colonel John Neilson in New Brunswick, New Jersey"
+        />
         <h3><a href="/significant-events.html">Significant Events</a></h3>
-        <p>Learn about some of the historic milestones and events that took place throughout our history.</p>
+        <p>Key milestones, turning points, and historical events in New Brunswick's story.</p>
       </article>
+
       <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/city-hall.jpg"
+          alt="New Brunswick City Hall at 78 Bayard Street in New Brunswick, New Jersey"
+        />
         <h3><a href="/local-government.html">Local Government</a></h3>
-        <p>See the definitive list of our Mayors and learn more about the various forms of government New Brunswick has used over time.</p>
+        <p>Charters, forms of government, mayors, school superintendents, and local authority leaders.</p>
       </article>
+
       <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/old-queens.jpg"
+          alt="Old Queens at 83 Somerset Street on the Rutgers University campus in New Brunswick, New Jersey"
+        />
         <h3><a href="/rutgers-university.html">Rutgers University</a></h3>
-        <p>Read the in-depth history of how Queen's College evolved from a small colonial college into one of the nation's most respected institutions of higher learning.</p>
+        <p>The history of Queen's College and Rutgers in New Brunswick.</p>
       </article>
+
       <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/maps/1850-map-NB.jpg"
+          alt="1850 Map of the City of New Brunswick, New Jersey"
+        />
         <h3><a href="/resources.html">Resources</a></h3>
-        <p>Check out our collection of old maps, books, and links to learn more about Hub City History.</p>
+        <p>Books, historical maps, and reference materials for researching New Brunswick.</p>
       </article>
     </div>
   </main>
