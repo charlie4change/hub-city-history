@@ -118,6 +118,23 @@
       fill: rgba(139, 38, 29, 0.34);
       outline: none;
     }
+    .sanborn-overlay polygon.selected-poly {
+      fill: rgba(29, 78, 216, 0.24);
+      stroke: #1d4ed8;
+      stroke-width: 2.5;
+    }
+    .sanborn-handle {
+      fill: #ffffff;
+      stroke: #1d4ed8;
+      stroke-width: 2.5;
+      cursor: grab;
+    }
+    .sanborn-handle:hover,
+    .sanborn-handle.dragging {
+      fill: #fde047;
+      stroke: #8b261d;
+      cursor: grabbing;
+    }
     .sanborn-editor-bar {
       display: none;
       margin-top: 0.75rem;
@@ -130,6 +147,27 @@
     }
     .sanborn-editor-bar.active {
       display: block;
+    }
+    .sanborn-editor-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .sanborn-editor-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.35rem 0.7rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sanborn-editor-btn:hover {
+      opacity: 0.92;
     }
     .lightbox {
       display: none;
@@ -387,7 +425,12 @@
         </svg>
       </div>
       <div class="sanborn-editor-bar" id="sanbornEditorBar">
-        <strong>Editor Mode (?edit=1):</strong> Click corners on either Sanborn map to log 851&times;1010 polygon coordinates: <span id="sanbornCoords">waiting for clicks...</span>
+        <strong>Editor Mode (?edit=1):</strong> Click a polygon or drag any corner handle on the map.
+        <div id="sanbornCoords">waiting for selection or drag...</div>
+        <div class="sanborn-editor-controls">
+          <button type="button" class="sanborn-editor-btn" id="copyPointsBtn">Copy points attribute</button>
+          <button type="button" class="sanborn-editor-btn" id="copyAllPolygonsBtn">Copy all modified &lt;polygon&gt; tags</button>
+        </div>
       </div>
     </section>
   </main>
@@ -434,26 +477,146 @@
       });
 
       if (new URLSearchParams(window.location.search).get("edit") === "1") {
+        const SVG_NS = "http://www.w3.org/2000/svg";
         const bar = document.getElementById("sanbornEditorBar");
         const coordsOut = document.getElementById("sanbornCoords");
-        let activeSvg = null;
-        let pts = [];
+        const copyPointsBtn = document.getElementById("copyPointsBtn");
+        const copyAllPolygonsBtn = document.getElementById("copyAllPolygonsBtn");
         bar.classList.add("active");
+
+        let selectedPolygon = null;
+        const modifiedPolygons = new Set();
+
+        function clientToSvg(svg, clientX, clientY) {
+          const rect = svg.getBoundingClientRect();
+          const x = Math.max(0, Math.min(851, Math.round(((clientX - rect.left) / rect.width) * 851)));
+          const y = Math.max(0, Math.min(1010, Math.round(((clientY - rect.top) / rect.height) * 1010)));
+          return { x, y };
+        }
+
+        function parsePoints(poly) {
+          return (poly.getAttribute("points") || "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((pair) => {
+              const [x, y] = pair.split(",").map(Number);
+              return { x, y };
+            });
+        }
+
+        function formatPoints(pts) {
+          return pts.map((p) => `${p.x},${p.y}`).join(" ");
+        }
+
+        function updateReadout(poly) {
+          if (!poly) return;
+          const svg = poly.ownerSVGElement;
+          const year = svg ? (svg.getAttribute("data-map-year") || "") : "";
+          const sheet = poly.getAttribute("data-sheet") || "?";
+          const label = (poly.parentElement && poly.parentElement.querySelector("title"))
+            ? poly.parentElement.querySelector("title").textContent
+            : `Sheet ${sheet}`;
+          const ptsStr = poly.getAttribute("points") || "";
+          coordsOut.textContent = `[${year} - ${label}] points="${ptsStr}"`;
+          console.log(`[${year} - ${label}]`, ptsStr);
+        }
+
+        function selectPolygon(poly) {
+          if (selectedPolygon && selectedPolygon !== poly) {
+            selectedPolygon.classList.remove("selected-poly");
+          }
+          selectedPolygon = poly;
+          selectedPolygon.classList.add("selected-poly");
+          updateReadout(poly);
+        }
+
         document.querySelectorAll(".sanborn-overlay").forEach((svg) => {
-          svg.addEventListener("click", (e) => {
-            e.preventDefault();
-            if (activeSvg !== svg) {
-              activeSvg = svg;
-              pts = [];
+          const handlesGroup = document.createElementNS(SVG_NS, "g");
+          handlesGroup.setAttribute("class", "sanborn-handles");
+          svg.appendChild(handlesGroup);
+
+          const polygons = Array.from(svg.querySelectorAll("polygon"));
+          polygons.forEach((poly) => {
+            const pts = parsePoints(poly);
+            const polyHandles = [];
+
+            poly.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              selectPolygon(poly);
+            });
+
+            pts.forEach((pt, idx) => {
+              const circle = document.createElementNS(SVG_NS, "circle");
+              circle.setAttribute("class", "sanborn-handle");
+              circle.setAttribute("cx", pt.x);
+              circle.setAttribute("cy", pt.y);
+              circle.setAttribute("r", "5.5");
+              circle.dataset.vertexIndex = String(idx);
+
+              circle.addEventListener("pointerdown", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                selectPolygon(poly);
+                circle.setPointerCapture(e.pointerId);
+                circle.classList.add("dragging");
+
+                function onMove(moveEvent) {
+                  const next = clientToSvg(svg, moveEvent.clientX, moveEvent.clientY);
+                  const currentPts = parsePoints(poly);
+                  currentPts[idx] = next;
+                  const nextStr = formatPoints(currentPts);
+                  poly.setAttribute("points", nextStr);
+                  circle.setAttribute("cx", next.x);
+                  circle.setAttribute("cy", next.y);
+                  modifiedPolygons.add(poly);
+                  updateReadout(poly);
+                }
+
+                function onUp() {
+                  circle.classList.remove("dragging");
+                  circle.removeEventListener("pointermove", onMove);
+                  circle.removeEventListener("pointerup", onUp);
+                  circle.removeEventListener("pointercancel", onUp);
+                }
+
+                circle.addEventListener("pointermove", onMove);
+                circle.addEventListener("pointerup", onUp);
+                circle.addEventListener("pointercancel", onUp);
+              });
+
+              polyHandles.push(circle);
+              handlesGroup.appendChild(circle);
+            });
+
+            // Prevent accidental link navigation while in edit mode
+            const parentLink = poly.closest("a");
+            if (parentLink) {
+              parentLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                selectPolygon(poly);
+              });
             }
-            const rect = svg.getBoundingClientRect();
-            const x = Math.round(((e.clientX - rect.left) / rect.width) * 851);
-            const y = Math.round(((e.clientY - rect.top) / rect.height) * 1010);
-            pts.push(`${x},${y}`);
-            const year = svg.getAttribute("data-map-year") || "";
-            coordsOut.textContent = `[${year}] ` + pts.join(" ");
-            console.log(`Current points (${year}):`, pts.join(" "));
           });
+        });
+
+        copyPointsBtn.addEventListener("click", () => {
+          if (!selectedPolygon) return;
+          const ptsStr = selectedPolygon.getAttribute("points") || "";
+          navigator.clipboard?.writeText(ptsStr).catch(() => {});
+        });
+
+        copyAllPolygonsBtn.addEventListener("click", () => {
+          const list = modifiedPolygons.size ? Array.from(modifiedPolygons) : (selectedPolygon ? [selectedPolygon] : []);
+          if (!list.length) return;
+          const output = list.map((p) => {
+            const titleText = (p.parentElement && p.parentElement.querySelector("title"))
+              ? p.parentElement.querySelector("title").textContent
+              : `Sheet ${p.getAttribute("data-sheet") || ""}`;
+            return `<!-- ${titleText} -->\n<polygon data-sheet="${p.getAttribute("data-sheet")}" points="${p.getAttribute("points")}"></polygon>`;
+          }).join("\n");
+          navigator.clipboard?.writeText(output).catch(() => {});
         });
       }
     })();
