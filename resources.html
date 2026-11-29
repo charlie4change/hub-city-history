@@ -175,8 +175,8 @@
       inset: 0;
       z-index: 1000;
       background: rgba(15, 22, 32, 0.92);
-      padding: 2rem 1.25rem;
-      overflow: auto;
+      padding: 1.5rem 1.25rem;
+      overflow: hidden;
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -184,23 +184,74 @@
     .lightbox.open {
       display: flex;
     }
+    .lightbox-stage {
+      width: 95vw;
+      height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
     .lightbox img {
       max-width: 95vw;
       max-height: 82vh;
       border: 2px solid #dcd5c7;
       border-radius: 4px;
       background: #ffffff;
+      transform-origin: center center;
+      cursor: zoom-in;
+      will-change: transform;
+    }
+    .lightbox img.is-zoomed {
+      cursor: grab;
+    }
+    .lightbox img.is-dragging {
+      cursor: grabbing;
     }
     .lightbox-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem 1rem;
       width: min(95vw, 1100px);
       margin-top: 0.75rem;
       color: #f7f4ee;
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.92rem;
+    }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+    .lightbox-zoom-btn {
+      background: #233042;
+      color: #f7f4ee;
+      border: 1px solid #6b7280;
+      border-radius: 4px;
+      padding: 0.42rem 0.75rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lightbox-zoom-btn:hover:not(:disabled) {
+      background: #314259;
+    }
+    .lightbox-zoom-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .lightbox-zoom-level {
+      min-width: 3.2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #dcd5c7;
     }
     .lightbox-close {
       background: var(--accent);
@@ -582,10 +633,18 @@
   </main>
 
   <div class="lightbox" id="mapLightbox" role="dialog" aria-modal="true" aria-label="Enlarged Map View">
-    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="" draggable="false" />
+    </div>
     <div class="lightbox-bar">
       <span id="lightboxCaption"></span>
-      <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomOut" aria-label="Zoom out">&minus;</button>
+        <span class="lightbox-zoom-level" id="lightboxZoomLevel">100%</span>
+        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomIn" aria-label="Zoom in">+</button>
+        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomReset" aria-label="Reset zoom">Reset</button>
+        <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+      </div>
     </div>
   </div>
 
@@ -596,12 +655,89 @@
   <script>
     (function () {
       const lightbox = document.getElementById("mapLightbox");
+      const lightboxStage = document.getElementById("lightboxStage");
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxCaption = document.getElementById("lightboxCaption");
       const lightboxClose = document.getElementById("lightboxClose");
+      const zoomInBtn = document.getElementById("lightboxZoomIn");
+      const zoomOutBtn = document.getElementById("lightboxZoomOut");
+      const zoomResetBtn = document.getElementById("lightboxZoomReset");
+      const zoomLevelLabel = document.getElementById("lightboxZoomLevel");
+
+      const MIN_ZOOM = 1;
+      const MAX_ZOOM = 4;
+      const ZOOM_STEP = 0.5;
+
+      let scale = 1;
+      let translateX = 0;
+      let translateY = 0;
+      let isDragging = false;
+      let hasDragged = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
+      function clampPan(nextX, nextY, targetScale) {
+        if (targetScale <= 1) return { x: 0, y: 0 };
+        const rect = lightboxImg.getBoundingClientRect();
+        const baseWidth = rect.width / scale;
+        const baseHeight = rect.height / scale;
+        const stageRect = lightboxStage.getBoundingClientRect();
+        const maxX = Math.max(0, (baseWidth * targetScale - stageRect.width) / 2 + 40);
+        const maxY = Math.max(0, (baseHeight * targetScale - stageRect.height) / 2 + 40);
+        return {
+          x: Math.max(-maxX, Math.min(maxX, nextX)),
+          y: Math.max(-maxY, Math.min(maxY, nextY))
+        };
+      }
+
+      function applyTransform() {
+        lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+        lightboxImg.classList.toggle("is-zoomed", scale > 1);
+        zoomLevelLabel.textContent = `${Math.round(scale * 100)}%`;
+        zoomOutBtn.disabled = scale <= MIN_ZOOM;
+        zoomInBtn.disabled = scale >= MAX_ZOOM;
+        zoomResetBtn.disabled = scale === 1 && translateX === 0 && translateY === 0;
+      }
+
+      function setZoom(nextScale, focusClientX, focusClientY) {
+        const clampedScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Math.round(nextScale * 100) / 100));
+        if (clampedScale === 1) {
+          scale = 1;
+          translateX = 0;
+          translateY = 0;
+          applyTransform();
+          return;
+        }
+
+        if (typeof focusClientX === "number" && typeof focusClientY === "number") {
+          const stageRect = lightboxStage.getBoundingClientRect();
+          const cx = focusClientX - (stageRect.left + stageRect.width / 2);
+          const cy = focusClientY - (stageRect.top + stageRect.height / 2);
+          const ratio = clampedScale / scale;
+          translateX = cx - (cx - translateX) * ratio;
+          translateY = cy - (cy - translateY) * ratio;
+        }
+
+        const clamped = clampPan(translateX, translateY, clampedScale);
+        scale = clampedScale;
+        translateX = clamped.x;
+        translateY = clamped.y;
+        applyTransform();
+      }
+
+      function resetZoom() {
+        scale = 1;
+        translateX = 0;
+        translateY = 0;
+        isDragging = false;
+        hasDragged = false;
+        lightboxImg.classList.remove("is-dragging");
+        applyTransform();
+      }
 
       document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          resetZoom();
           lightboxImg.src = btn.getAttribute("data-lightbox-src");
           lightboxImg.alt = btn.getAttribute("data-lightbox-caption") || "";
           lightboxCaption.textContent = btn.getAttribute("data-lightbox-caption") || "";
@@ -612,14 +748,78 @@
       function closeLightbox() {
         lightbox.classList.remove("open");
         lightboxImg.src = "";
+        resetZoom();
       }
+
+      zoomInBtn.addEventListener("click", () => setZoom(scale + ZOOM_STEP));
+      zoomOutBtn.addEventListener("click", () => setZoom(scale - ZOOM_STEP));
+      zoomResetBtn.addEventListener("click", resetZoom);
+
+      lightboxStage.addEventListener("wheel", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.35 : -0.35;
+        setZoom(scale + delta, e.clientX, e.clientY);
+      }, { passive: false });
+
+      lightboxImg.addEventListener("pointerdown", (e) => {
+        if (scale <= 1) return;
+        e.preventDefault();
+        isDragging = true;
+        hasDragged = false;
+        dragStartX = e.clientX - translateX;
+        dragStartY = e.clientY - translateY;
+        lightboxImg.setPointerCapture(e.pointerId);
+        lightboxImg.classList.add("is-dragging");
+      });
+
+      lightboxImg.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const nextX = e.clientX - dragStartX;
+        const nextY = e.clientY - dragStartY;
+        if (Math.abs(nextX - translateX) > 3 || Math.abs(nextY - translateY) > 3) {
+          hasDragged = true;
+        }
+        const clamped = clampPan(nextX, nextY, scale);
+        translateX = clamped.x;
+        translateY = clamped.y;
+        applyTransform();
+      });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        lightboxImg.classList.remove("is-dragging");
+        if (e && lightboxImg.hasPointerCapture(e.pointerId)) {
+          lightboxImg.releasePointerCapture(e.pointerId);
+        }
+      }
+
+      lightboxImg.addEventListener("pointerup", endDrag);
+      lightboxImg.addEventListener("pointercancel", endDrag);
+
+      lightboxImg.addEventListener("click", (e) => {
+        if (hasDragged) {
+          hasDragged = false;
+          return;
+        }
+        if (scale === 1) {
+          setZoom(2, e.clientX, e.clientY);
+        } else {
+          resetZoom();
+        }
+      });
 
       lightboxClose.addEventListener("click", closeLightbox);
       lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
+        if (e.target === lightbox || e.target === lightboxStage) closeLightbox();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "+" || e.key === "=") setZoom(scale + ZOOM_STEP);
+        else if (e.key === "-" || e.key === "_") setZoom(scale - ZOOM_STEP);
+        else if (e.key === "0") resetZoom();
       });
 
       if (new URLSearchParams(window.location.search).get("edit") === "1") {
