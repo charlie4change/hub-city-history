@@ -62,9 +62,10 @@
       border: 1px solid var(--border);
       border-radius: 4px;
       background: #efeae0;
-      cursor: zoom-in;
+      cursor: pointer;
       overflow: hidden;
       text-align: left;
+      text-decoration: none;
     }
     .map-thumb-btn img {
       display: block;
@@ -169,113 +170,6 @@
     .sanborn-editor-btn:hover {
       opacity: 0.92;
     }
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(15, 22, 32, 0.92);
-      padding: 1.5rem 1.25rem;
-      overflow: hidden;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-    }
-    .lightbox.open {
-      display: flex;
-    }
-    .lightbox-stage {
-      width: 95vw;
-      height: 82vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-      background: rgba(10, 15, 22, 0.55);
-      border: 1px solid rgba(220, 213, 199, 0.25);
-      border-radius: 4px;
-    }
-    .lightbox-stage.native-mode {
-      display: block;
-    }
-    .lightbox img {
-      max-width: 95vw;
-      max-height: 82vh;
-      width: auto;
-      height: auto;
-      border: 2px solid #dcd5c7;
-      border-radius: 4px;
-      background: #ffffff;
-      cursor: zoom-in;
-      display: block;
-      flex-shrink: 0;
-    }
-    .lightbox-stage.native-mode img {
-      max-width: none;
-      max-height: none;
-      cursor: grab;
-    }
-    .lightbox-stage.native-mode img.is-dragging {
-      cursor: grabbing;
-      user-select: none;
-    }
-    .lightbox-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1rem;
-      width: min(95vw, 1100px);
-      margin-top: 0.75rem;
-      color: #f7f4ee;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.92rem;
-    }
-    .lightbox-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-    .lightbox-zoom-btn {
-      background: #233042;
-      color: #f7f4ee;
-      border: 1px solid #6b7280;
-      border-radius: 4px;
-      padding: 0.42rem 0.75rem;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .lightbox-zoom-btn:hover:not(:disabled) {
-      background: #314259;
-    }
-    .lightbox-zoom-btn.is-active {
-      background: var(--navy);
-      border-color: #dcd5c7;
-    }
-    .lightbox-zoom-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .lightbox-zoom-level {
-      min-width: 4.5rem;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #dcd5c7;
-    }
-    .lightbox-close {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 0.45rem 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body>
@@ -354,109 +248,109 @@
     <section class="resource-section" aria-labelledby="map-middlesex-rev-war">
       <h3 id="map-middlesex-rev-war">Map of Middlesex County During The American Revolution</h3>
       <p class="resource-meta">Historical map showing Middlesex County townships, Brunswick, roads, waterways, and Revolutionary War points of interest and traveller descriptions (courtesy of Rutgers University Special Collections).</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/Middlesex-County-Revolutionary-War-Map.jpg" data-lightbox-caption="Map of Middlesex County During The American Revolution">
+      <a class="map-thumb-btn" href="/images/maps/Middlesex-County-Revolutionary-War-Map.jpg" target="_blank" rel="noopener">
         <img src="/images/maps/Middlesex-County-Revolutionary-War-Map.jpg" alt="The County of Middlesex in the Province of New Jersey during the American Revolution" />
-        <span class="map-thumb-caption">Click to enlarge Map of Middlesex County During The American Revolution</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: Map of Middlesex County During The American Revolution</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="map-nb-copper-tunnel">
       <h3 id="map-nb-copper-tunnel">Map of New Brunswick Copper Mining Tunnel</h3>
       <p class="resource-meta">Diagram drawn by Cornelia Clyne Vanzandt (Nov. 13, 1878) showing the location and profile of a tunnel constructed for copper mining about 1750 near Rutgers College in New Brunswick, N.J., along Hamilton St., Easton Ave., and College Ave.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/NB-tunnel-map.jpeg" data-lightbox-caption="Map of New Brunswick Copper Mining Tunnel">
+      <a class="map-thumb-btn" href="/images/maps/NB-tunnel-map.jpeg" target="_blank" rel="noopener">
         <img src="/images/maps/NB-tunnel-map.jpeg" alt="Map Showing Location etc. of a Tunnel Constructed for Copper Mining about 1750 near Rutgers College, New Brunswick, N.J." />
-        <span class="map-thumb-caption">Click to enlarge Map of New Brunswick Copper Mining Tunnel</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: Map of New Brunswick Copper Mining Tunnel</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="map-1800">
       <h3 id="map-1800">1800 Map of New Brunswick</h3>
       <p class="resource-meta">Early street and landmark map of New Brunswick, New Jersey from 1800, keyed to local inns, churches, civic buildings, and Queen's College.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1800-map.jpeg" data-lightbox-caption="1800 Map of New Brunswick, New Jersey">
+      <a class="map-thumb-btn" href="/images/maps/1800-map.jpeg" target="_blank" rel="noopener">
         <img src="/images/maps/1800-map.jpeg" alt="1800 Map of New Brunswick, New Jersey" />
-        <span class="map-thumb-caption">Click to enlarge 1800 Map</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: 1800 Map</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="plan-1829">
       <h3 id="plan-1829">1829 Plan of the City of New Brunswick</h3>
       <p class="resource-meta">1829 city plan by A. A. Marcellus, Terhune &amp; Letson, framed by a resident directory, historical sketches, and public places key.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1829-plan.jpeg" data-lightbox-caption="1829 Plan of the City of New Brunswick, New Jersey">
+      <a class="map-thumb-btn" href="/images/maps/1829-plan.jpeg" target="_blank" rel="noopener">
         <img src="/images/maps/1829-plan.jpeg" alt="1829 Plan of the City of New Brunswick, New Jersey" />
-        <span class="map-thumb-caption">Click to enlarge 1829 Plan of the City of New Brunswick</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: 1829 Plan of the City of New Brunswick</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="map-1847-part">
       <h3 id="map-1847-part">1847 Map of Part of New Brunswick</h3>
       <p class="resource-meta">Survey of part of New Brunswick and adjacent lands by James H. Newell (August 1847), showing blocks, lots, streets, the Delaware and Raritan Canal, and neighboring estates.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1847-map-part-of-NB.jpeg" data-lightbox-caption="1847 Map of Part of New Brunswick, New Jersey">
+      <a class="map-thumb-btn" href="/images/maps/1847-map-part-of-NB.jpeg" target="_blank" rel="noopener">
         <img src="/images/maps/1847-map-part-of-NB.jpeg" alt="1847 Map of Part of New Brunswick, New Jersey" />
-        <span class="map-thumb-caption">Click to enlarge 1847 Map of Part of New Brunswick</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: 1847 Map of Part of New Brunswick</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="map-1850">
       <h3 id="map-1850">1850 Map of New Brunswick</h3>
       <p class="resource-meta">1850 map of the City of New Brunswick from actual surveys by J. C. Sidney, C.E., published by Lloyd Van Derveer / Hazard &amp; Mitchell (1850), featuring illustrated local buildings and steamboats on the Raritan River.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1850-map-NB.jpg" data-lightbox-caption="1850 Map of New Brunswick, New Jersey">
+      <a class="map-thumb-btn" href="/images/maps/1850-map-NB.jpg" target="_blank" rel="noopener">
         <img src="/images/maps/1850-map-NB.jpg" alt="1850 Map of New Brunswick, New Jersey" />
-        <span class="map-thumb-caption">Click to enlarge 1850 Map of New Brunswick</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: 1850 Map of New Brunswick</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="map-1850-middlesex">
       <h3 id="map-1850-middlesex">1850 Map of Middlesex County</h3>
       <p class="resource-meta">1850 map of Middlesex County, New Jersey from original surveys by J. W. Otley &amp; J. Keily, published by Lloyd Van Derveer in Camden, N.J., with township boundaries, statistical tables, and an inset plan of New Brunswick.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/Middlesex-County-1850-map.jpg" data-lightbox-caption="1850 Map of Middlesex County, New Jersey">
+      <a class="map-thumb-btn" href="/images/maps/Middlesex-County-1850-map.jpg" target="_blank" rel="noopener">
         <img src="/images/maps/Middlesex-County-1850-map.jpg" alt="1850 Map of Middlesex County, New Jersey" />
-        <span class="map-thumb-caption">Click to enlarge 1850 Map of Middlesex County</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: 1850 Map of Middlesex County</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="map-1872">
       <h3 id="map-1872">1872 Map of New Brunswick</h3>
       <p class="resource-meta">Detailed street and property map of the City of New Brunswick from 1872.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/NewBrunswick1872.jpg" data-lightbox-caption="1872 Map of the City of New Brunswick, New Jersey">
+      <a class="map-thumb-btn" href="/images/maps/NewBrunswick1872.jpg" target="_blank" rel="noopener">
         <img src="/images/maps/NewBrunswick1872.jpg" alt="1872 Map of the City of New Brunswick, New Jersey" />
-        <span class="map-thumb-caption">Click to enlarge 1872 Map</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: 1872 Map</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="map-1876-wards">
       <h3 id="map-1876-wards">1876 Ward Maps of New Brunswick</h3>
       <p class="resource-meta">1876 atlas plates detailing each of New Brunswick's six municipal wards.</p>
       <div class="ward-grid">
-        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1876-ward-1.jpg" data-lightbox-caption="1876 Map — First Ward, New Brunswick">
+        <a class="map-thumb-btn" href="/images/maps/1876-ward-1.jpg" target="_blank" rel="noopener">
           <img src="/images/maps/1876-ward-1.jpg" alt="1876 Map of First Ward, New Brunswick" />
           <span class="map-thumb-caption">1st Ward (1876)</span>
-        </button>
-        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1876-ward-2.jpg" data-lightbox-caption="1876 Map — Second Ward, New Brunswick">
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/1876-ward-2.jpg" target="_blank" rel="noopener">
           <img src="/images/maps/1876-ward-2.jpg" alt="1876 Map of Second Ward, New Brunswick" />
           <span class="map-thumb-caption">2nd Ward (1876)</span>
-        </button>
-        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1876-ward-3-4.jpg" data-lightbox-caption="1876 Map — Third &amp; Fourth Wards, New Brunswick">
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/1876-ward-3-4.jpg" target="_blank" rel="noopener">
           <img src="/images/maps/1876-ward-3-4.jpg" alt="1876 Map of Third and Fourth Wards, New Brunswick" />
           <span class="map-thumb-caption">3rd &amp; 4th Wards (1876)</span>
-        </button>
-        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1876-ward-5.jpg" data-lightbox-caption="1876 Map — Fifth Ward, New Brunswick">
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/1876-ward-5.jpg" target="_blank" rel="noopener">
           <img src="/images/maps/1876-ward-5.jpg" alt="1876 Map of Fifth Ward, New Brunswick" />
           <span class="map-thumb-caption">5th Ward (1876)</span>
-        </button>
-        <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1876-ward-6.jpg" data-lightbox-caption="1876 Map — Sixth Ward, New Brunswick">
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/1876-ward-6.jpg" target="_blank" rel="noopener">
           <img src="/images/maps/1876-ward-6.jpg" alt="1876 Map of Sixth Ward, New Brunswick" />
           <span class="map-thumb-caption">6th Ward (1876)</span>
-        </button>
+        </a>
       </div>
     </section>
 
     <section class="resource-section" aria-labelledby="map-1882-county">
       <h3 id="map-1882-county">1882 Map of Middlesex County</h3>
       <p class="resource-meta">1882 county-wide map showing New Brunswick and surrounding Middlesex County municipalities.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/middlesex_county_map_1882.jpg" data-lightbox-caption="1882 Map of Middlesex County, New Jersey">
+      <a class="map-thumb-btn" href="/images/maps/middlesex_county_map_1882.jpg" target="_blank" rel="noopener">
         <img src="/images/maps/middlesex_county_map_1882.jpg" alt="1882 Map of Middlesex County, New Jersey" />
-        <span class="map-thumb-caption">Click to enlarge 1882 Middlesex County Map</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: 1882 Middlesex County Map</span>
+      </a>
     </section>
 
     <section class="resource-section" aria-labelledby="map-1886-sanborn">
@@ -639,29 +533,12 @@
     <section class="resource-section" aria-labelledby="map-1939-rutgers-nb">
       <h3 id="map-1939-rutgers-nb">1939 Map of Rutgers and New Brunswick</h3>
       <p class="resource-meta">1939 campus and city map drawn by Charles C. Storer showing Rutgers University campuses (Queen's, Bishop, Neilson, College, Jameson, Douglass, Gibbons, and River Road), New Jersey College for Women, surrounding New Brunswick streets, and building keys.</p>
-      <button type="button" class="map-thumb-btn" data-lightbox-src="/images/maps/1939-Rutgers-NB-map.jpeg" data-lightbox-caption="1939 Map of Rutgers and New Brunswick">
+      <a class="map-thumb-btn" href="/images/maps/1939-Rutgers-NB-map.jpeg" target="_blank" rel="noopener">
         <img src="/images/maps/1939-Rutgers-NB-map.jpeg" alt="1939 Map of Rutgers University and New Brunswick, New Jersey" />
-        <span class="map-thumb-caption">Click to enlarge 1939 Map of Rutgers and New Brunswick</span>
-      </button>
+        <span class="map-thumb-caption">Open in new tab: 1939 Map of Rutgers and New Brunswick</span>
+      </a>
     </section>
   </main>
-
-  <div class="lightbox" id="mapLightbox" role="dialog" aria-modal="true" aria-label="Enlarged Map View">
-    <div class="lightbox-stage native-mode" id="lightboxStage">
-      <img id="lightboxImg" src="" alt="" draggable="false" />
-    </div>
-    <div class="lightbox-bar">
-      <span id="lightboxCaption"></span>
-      <div class="lightbox-controls">
-        <button type="button" class="lightbox-zoom-btn is-active" id="lightboxActualBtn">100% Actual</button>
-        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomOut" aria-label="Smaller native size">&minus;</button>
-        <span class="lightbox-zoom-level" id="lightboxZoomLevel">100%</span>
-        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomIn" aria-label="Larger native size">+</button>
-        <button type="button" class="lightbox-zoom-btn" id="lightboxFitBtn">Fit</button>
-        <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
-      </div>
-    </div>
-  </div>
 
   <footer>
     &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
@@ -669,208 +546,6 @@
 
   <script>
     (function () {
-      const lightbox = document.getElementById("mapLightbox");
-      const lightboxStage = document.getElementById("lightboxStage");
-      const lightboxImg = document.getElementById("lightboxImg");
-      const lightboxCaption = document.getElementById("lightboxCaption");
-      const lightboxClose = document.getElementById("lightboxClose");
-      const fitBtn = document.getElementById("lightboxFitBtn");
-      const actualBtn = document.getElementById("lightboxActualBtn");
-      const zoomInBtn = document.getElementById("lightboxZoomIn");
-      const zoomOutBtn = document.getElementById("lightboxZoomOut");
-      const zoomLevelLabel = document.getElementById("lightboxZoomLevel");
-
-      const MIN_NATIVE_SCALE = 0.5;
-      const MAX_NATIVE_SCALE = 2;
-      const NATIVE_STEP = 0.25;
-
-      // Default to 100% actual pixel dimensions when opening; null = Fit to screen
-      let nativeScale = 1;
-      let isDragging = false;
-      let hasDragged = false;
-      let dragStartX = 0;
-      let dragStartY = 0;
-      let startScrollLeft = 0;
-      let startScrollTop = 0;
-
-      function applySizeMode() {
-        const isNative = typeof nativeScale === "number";
-        lightboxStage.classList.toggle("native-mode", isNative);
-        fitBtn.classList.toggle("is-active", !isNative);
-        actualBtn.classList.toggle("is-active", isNative && nativeScale === 1);
-
-        if (!isNative) {
-          lightboxImg.style.width = "";
-          lightboxImg.style.height = "";
-          zoomLevelLabel.textContent = "Fit";
-          zoomOutBtn.disabled = false;
-          zoomInBtn.disabled = false;
-          return;
-        }
-
-        if (lightboxImg.naturalWidth > 0 && lightboxImg.naturalHeight > 0) {
-          lightboxImg.style.width = `${Math.round(lightboxImg.naturalWidth * nativeScale)}px`;
-          lightboxImg.style.height = `${Math.round(lightboxImg.naturalHeight * nativeScale)}px`;
-        } else {
-          lightboxImg.style.width = "";
-          lightboxImg.style.height = "";
-        }
-        zoomLevelLabel.textContent = `${Math.round(nativeScale * 100)}%`;
-        zoomOutBtn.disabled = nativeScale <= MIN_NATIVE_SCALE;
-        zoomInBtn.disabled = nativeScale >= MAX_NATIVE_SCALE;
-      }
-
-      function setActualMode() {
-        nativeScale = 1;
-        isDragging = false;
-        hasDragged = false;
-        lightboxImg.classList.remove("is-dragging");
-        lightboxStage.scrollLeft = 0;
-        lightboxStage.scrollTop = 0;
-        applySizeMode();
-      }
-
-      function setFitMode() {
-        nativeScale = null;
-        isDragging = false;
-        hasDragged = false;
-        lightboxImg.classList.remove("is-dragging");
-        lightboxStage.scrollLeft = 0;
-        lightboxStage.scrollTop = 0;
-        applySizeMode();
-      }
-
-      function setNativeScale(nextScale, focusClientX, focusClientY) {
-        if (!lightboxImg.naturalWidth || !lightboxImg.naturalHeight) return;
-        const clamped = Math.max(MIN_NATIVE_SCALE, Math.min(MAX_NATIVE_SCALE, Math.round(nextScale * 100) / 100));
-        const prevScale = typeof nativeScale === "number" ? nativeScale : 1;
-
-        let relX = 0.5;
-        let relY = 0.5;
-        if (typeof focusClientX === "number" && typeof focusClientY === "number") {
-          const stageRect = lightboxStage.getBoundingClientRect();
-          const curW = lightboxImg.clientWidth || lightboxImg.naturalWidth * prevScale;
-          const curH = lightboxImg.clientHeight || lightboxImg.naturalHeight * prevScale;
-          const xInImg = lightboxStage.scrollLeft + (focusClientX - stageRect.left) - lightboxImg.offsetLeft;
-          const yInImg = lightboxStage.scrollTop + (focusClientY - stageRect.top) - lightboxImg.offsetTop;
-          if (curW > 0) relX = Math.max(0, Math.min(1, xInImg / curW));
-          if (curH > 0) relY = Math.max(0, Math.min(1, yInImg / curH));
-        }
-
-        nativeScale = clamped;
-        applySizeMode();
-
-        if (typeof focusClientX === "number" && typeof focusClientY === "number") {
-          const stageRect = lightboxStage.getBoundingClientRect();
-          const newW = lightboxImg.naturalWidth * nativeScale;
-          const newH = lightboxImg.naturalHeight * nativeScale;
-          const targetScrollLeft = relX * newW - (focusClientX - stageRect.left);
-          const targetScrollTop = relY * newH - (focusClientY - stageRect.top);
-          lightboxStage.scrollLeft = Math.max(0, targetScrollLeft);
-          lightboxStage.scrollTop = Math.max(0, targetScrollTop);
-        }
-      }
-
-      lightboxImg.addEventListener("load", () => {
-        if (typeof nativeScale === "number") {
-          applySizeMode();
-        }
-      });
-
-      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setActualMode();
-          lightboxImg.src = btn.getAttribute("data-lightbox-src");
-          lightboxImg.alt = btn.getAttribute("data-lightbox-caption") || "";
-          lightboxCaption.textContent = btn.getAttribute("data-lightbox-caption") || "";
-          lightbox.classList.add("open");
-        });
-      });
-
-      function closeLightbox() {
-        lightbox.classList.remove("open");
-        lightboxImg.src = "";
-        setActualMode();
-      }
-
-      fitBtn.addEventListener("click", setFitMode);
-      actualBtn.addEventListener("click", setActualMode);
-      zoomInBtn.addEventListener("click", () => {
-        const base = typeof nativeScale === "number" ? nativeScale : 1;
-        setNativeScale(base + NATIVE_STEP);
-      });
-      zoomOutBtn.addEventListener("click", () => {
-        if (nativeScale === null) {
-          setNativeScale(1);
-          return;
-        }
-        setNativeScale(nativeScale - NATIVE_STEP);
-      });
-
-      lightboxStage.addEventListener("pointerdown", (e) => {
-        if (typeof nativeScale !== "number") return;
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        isDragging = true;
-        hasDragged = false;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-        startScrollLeft = lightboxStage.scrollLeft;
-        startScrollTop = lightboxStage.scrollTop;
-        lightboxImg.setPointerCapture(e.pointerId);
-        lightboxImg.classList.add("is-dragging");
-      });
-
-      lightboxStage.addEventListener("pointermove", (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - dragStartX;
-        const dy = e.clientY - dragStartY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-          hasDragged = true;
-        }
-        lightboxStage.scrollLeft = startScrollLeft - dx;
-        lightboxStage.scrollTop = startScrollTop - dy;
-      });
-
-      function endDrag(e) {
-        if (!isDragging) return;
-        isDragging = false;
-        lightboxImg.classList.remove("is-dragging");
-        if (e && lightboxImg.hasPointerCapture(e.pointerId)) {
-          lightboxImg.releasePointerCapture(e.pointerId);
-        }
-      }
-
-      lightboxStage.addEventListener("pointerup", endDrag);
-      lightboxStage.addEventListener("pointercancel", endDrag);
-
-      lightboxImg.addEventListener("click", (e) => {
-        if (hasDragged) {
-          hasDragged = false;
-          return;
-        }
-        if (nativeScale === null) {
-          setNativeScale(1, e.clientX, e.clientY);
-        } else {
-          setFitMode();
-        }
-      });
-
-      lightboxClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (!lightbox.classList.contains("open")) return;
-        if (e.key === "Escape") closeLightbox();
-        else if (e.key === "+" || e.key === "=") {
-          const base = typeof nativeScale === "number" ? nativeScale : 1;
-          setNativeScale(base + NATIVE_STEP);
-        } else if (e.key === "-" || e.key === "_") {
-          const base = typeof nativeScale === "number" ? nativeScale : 1;
-          setNativeScale(base - NATIVE_STEP);
-        } else if (e.key === "0") setFitMode();
-      });
-
       if (new URLSearchParams(window.location.search).get("edit") === "1") {
         const SVG_NS = "http://www.w3.org/2000/svg";
         const bar = document.getElementById("sanbornEditorBar");
