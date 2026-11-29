@@ -190,25 +190,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
+      overflow: auto;
+      background: rgba(10, 15, 22, 0.55);
+      border: 1px solid rgba(220, 213, 199, 0.25);
+      border-radius: 4px;
+    }
+    .lightbox-stage.native-mode {
+      display: block;
     }
     .lightbox img {
       max-width: 95vw;
       max-height: 82vh;
+      width: auto;
+      height: auto;
       border: 2px solid #dcd5c7;
       border-radius: 4px;
       background: #ffffff;
-      transform-origin: center center;
       cursor: zoom-in;
-      will-change: transform;
+      display: block;
+      flex-shrink: 0;
     }
-    .lightbox img.is-zoomed {
+    .lightbox-stage.native-mode img {
+      max-width: none;
+      max-height: none;
       cursor: grab;
     }
-    .lightbox img.is-dragging {
+    .lightbox-stage.native-mode img.is-dragging {
       cursor: grabbing;
+      user-select: none;
     }
     .lightbox-bar {
       display: flex;
@@ -224,6 +233,7 @@
     }
     .lightbox-controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
       flex-shrink: 0;
@@ -242,12 +252,16 @@
     .lightbox-zoom-btn:hover:not(:disabled) {
       background: #314259;
     }
+    .lightbox-zoom-btn.is-active {
+      background: var(--navy);
+      border-color: #dcd5c7;
+    }
     .lightbox-zoom-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
     .lightbox-zoom-level {
-      min-width: 3.2rem;
+      min-width: 4.5rem;
       text-align: center;
       font-size: 0.85rem;
       font-weight: 600;
@@ -639,10 +653,11 @@
     <div class="lightbox-bar">
       <span id="lightboxCaption"></span>
       <div class="lightbox-controls">
-        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomOut" aria-label="Zoom out">&minus;</button>
-        <span class="lightbox-zoom-level" id="lightboxZoomLevel">100%</span>
-        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomIn" aria-label="Zoom in">+</button>
-        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomReset" aria-label="Reset zoom">Reset</button>
+        <button type="button" class="lightbox-zoom-btn" id="lightboxFitBtn">Fit</button>
+        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomOut" aria-label="Smaller native size">&minus;</button>
+        <span class="lightbox-zoom-level" id="lightboxZoomLevel">Fit</span>
+        <button type="button" class="lightbox-zoom-btn" id="lightboxZoomIn" aria-label="Larger native size">+</button>
+        <button type="button" class="lightbox-zoom-btn" id="lightboxActualBtn">100% Actual</button>
         <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
       </div>
     </div>
@@ -659,85 +674,99 @@
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxCaption = document.getElementById("lightboxCaption");
       const lightboxClose = document.getElementById("lightboxClose");
+      const fitBtn = document.getElementById("lightboxFitBtn");
+      const actualBtn = document.getElementById("lightboxActualBtn");
       const zoomInBtn = document.getElementById("lightboxZoomIn");
       const zoomOutBtn = document.getElementById("lightboxZoomOut");
-      const zoomResetBtn = document.getElementById("lightboxZoomReset");
       const zoomLevelLabel = document.getElementById("lightboxZoomLevel");
 
-      const MIN_ZOOM = 1;
-      const MAX_ZOOM = 4;
-      const ZOOM_STEP = 0.5;
+      const MIN_NATIVE_SCALE = 0.5;
+      const MAX_NATIVE_SCALE = 2;
+      const NATIVE_STEP = 0.25;
 
-      let scale = 1;
-      let translateX = 0;
-      let translateY = 0;
+      // null = Fit to screen; number = multiplier of true naturalWidth x naturalHeight
+      let nativeScale = null;
       let isDragging = false;
       let hasDragged = false;
       let dragStartX = 0;
       let dragStartY = 0;
+      let startScrollLeft = 0;
+      let startScrollTop = 0;
 
-      function clampPan(nextX, nextY, targetScale) {
-        if (targetScale <= 1) return { x: 0, y: 0 };
-        const rect = lightboxImg.getBoundingClientRect();
-        const baseWidth = rect.width / scale;
-        const baseHeight = rect.height / scale;
-        const stageRect = lightboxStage.getBoundingClientRect();
-        const maxX = Math.max(0, (baseWidth * targetScale - stageRect.width) / 2 + 40);
-        const maxY = Math.max(0, (baseHeight * targetScale - stageRect.height) / 2 + 40);
-        return {
-          x: Math.max(-maxX, Math.min(maxX, nextX)),
-          y: Math.max(-maxY, Math.min(maxY, nextY))
-        };
-      }
+      function applySizeMode() {
+        const isNative = typeof nativeScale === "number" && lightboxImg.naturalWidth > 0;
+        lightboxStage.classList.toggle("native-mode", isNative);
+        fitBtn.classList.toggle("is-active", !isNative);
+        actualBtn.classList.toggle("is-active", isNative && nativeScale === 1);
 
-      function applyTransform() {
-        lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
-        lightboxImg.classList.toggle("is-zoomed", scale > 1);
-        zoomLevelLabel.textContent = `${Math.round(scale * 100)}%`;
-        zoomOutBtn.disabled = scale <= MIN_ZOOM;
-        zoomInBtn.disabled = scale >= MAX_ZOOM;
-        zoomResetBtn.disabled = scale === 1 && translateX === 0 && translateY === 0;
-      }
-
-      function setZoom(nextScale, focusClientX, focusClientY) {
-        const clampedScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Math.round(nextScale * 100) / 100));
-        if (clampedScale === 1) {
-          scale = 1;
-          translateX = 0;
-          translateY = 0;
-          applyTransform();
+        if (!isNative) {
+          lightboxImg.style.width = "";
+          lightboxImg.style.height = "";
+          zoomLevelLabel.textContent = "Fit";
+          zoomOutBtn.disabled = false;
+          zoomInBtn.disabled = false;
           return;
         }
 
-        if (typeof focusClientX === "number" && typeof focusClientY === "number") {
-          const stageRect = lightboxStage.getBoundingClientRect();
-          const cx = focusClientX - (stageRect.left + stageRect.width / 2);
-          const cy = focusClientY - (stageRect.top + stageRect.height / 2);
-          const ratio = clampedScale / scale;
-          translateX = cx - (cx - translateX) * ratio;
-          translateY = cy - (cy - translateY) * ratio;
-        }
-
-        const clamped = clampPan(translateX, translateY, clampedScale);
-        scale = clampedScale;
-        translateX = clamped.x;
-        translateY = clamped.y;
-        applyTransform();
+        const targetW = Math.round(lightboxImg.naturalWidth * nativeScale);
+        const targetH = Math.round(lightboxImg.naturalHeight * nativeScale);
+        lightboxImg.style.width = `${targetW}px`;
+        lightboxImg.style.height = `${targetH}px`;
+        zoomLevelLabel.textContent = `${Math.round(nativeScale * 100)}%`;
+        zoomOutBtn.disabled = nativeScale <= MIN_NATIVE_SCALE;
+        zoomInBtn.disabled = nativeScale >= MAX_NATIVE_SCALE;
       }
 
-      function resetZoom() {
-        scale = 1;
-        translateX = 0;
-        translateY = 0;
+      function setFitMode() {
+        nativeScale = null;
         isDragging = false;
         hasDragged = false;
         lightboxImg.classList.remove("is-dragging");
-        applyTransform();
+        lightboxStage.scrollLeft = 0;
+        lightboxStage.scrollTop = 0;
+        applySizeMode();
       }
+
+      function setNativeScale(nextScale, focusClientX, focusClientY) {
+        if (!lightboxImg.naturalWidth || !lightboxImg.naturalHeight) return;
+        const clamped = Math.max(MIN_NATIVE_SCALE, Math.min(MAX_NATIVE_SCALE, Math.round(nextScale * 100) / 100));
+        const prevScale = typeof nativeScale === "number" ? nativeScale : 1;
+
+        let relX = 0.5;
+        let relY = 0.5;
+        if (typeof focusClientX === "number" && typeof focusClientY === "number") {
+          const stageRect = lightboxStage.getBoundingClientRect();
+          const curW = lightboxImg.clientWidth || lightboxImg.naturalWidth * prevScale;
+          const curH = lightboxImg.clientHeight || lightboxImg.naturalHeight * prevScale;
+          const xInImg = lightboxStage.scrollLeft + (focusClientX - stageRect.left) - lightboxImg.offsetLeft;
+          const yInImg = lightboxStage.scrollTop + (focusClientY - stageRect.top) - lightboxImg.offsetTop;
+          if (curW > 0) relX = Math.max(0, Math.min(1, xInImg / curW));
+          if (curH > 0) relY = Math.max(0, Math.min(1, yInImg / curH));
+        }
+
+        nativeScale = clamped;
+        applySizeMode();
+
+        if (typeof focusClientX === "number" && typeof focusClientY === "number") {
+          const stageRect = lightboxStage.getBoundingClientRect();
+          const newW = lightboxImg.naturalWidth * nativeScale;
+          const newH = lightboxImg.naturalHeight * nativeScale;
+          const targetScrollLeft = relX * newW - (focusClientX - stageRect.left);
+          const targetScrollTop = relY * newH - (focusClientY - stageRect.top);
+          lightboxStage.scrollLeft = Math.max(0, targetScrollLeft);
+          lightboxStage.scrollTop = Math.max(0, targetScrollTop);
+        }
+      }
+
+      lightboxImg.addEventListener("load", () => {
+        if (typeof nativeScale === "number") {
+          applySizeMode();
+        }
+      });
 
       document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          resetZoom();
+          setFitMode();
           lightboxImg.src = btn.getAttribute("data-lightbox-src");
           lightboxImg.alt = btn.getAttribute("data-lightbox-caption") || "";
           lightboxCaption.textContent = btn.getAttribute("data-lightbox-caption") || "";
@@ -748,42 +777,45 @@
       function closeLightbox() {
         lightbox.classList.remove("open");
         lightboxImg.src = "";
-        resetZoom();
+        setFitMode();
       }
 
-      zoomInBtn.addEventListener("click", () => setZoom(scale + ZOOM_STEP));
-      zoomOutBtn.addEventListener("click", () => setZoom(scale - ZOOM_STEP));
-      zoomResetBtn.addEventListener("click", resetZoom);
+      fitBtn.addEventListener("click", setFitMode);
+      actualBtn.addEventListener("click", () => setNativeScale(1));
+      zoomInBtn.addEventListener("click", () => {
+        const base = typeof nativeScale === "number" ? nativeScale : 1;
+        setNativeScale(base + NATIVE_STEP);
+      });
+      zoomOutBtn.addEventListener("click", () => {
+        if (nativeScale === null) {
+          setNativeScale(1);
+          return;
+        }
+        setNativeScale(nativeScale - NATIVE_STEP);
+      });
 
-      lightboxStage.addEventListener("wheel", (e) => {
-        if (!lightbox.classList.contains("open")) return;
-        e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.35 : -0.35;
-        setZoom(scale + delta, e.clientX, e.clientY);
-      }, { passive: false });
-
-      lightboxImg.addEventListener("pointerdown", (e) => {
-        if (scale <= 1) return;
-        e.preventDefault();
+      lightboxStage.addEventListener("pointerdown", (e) => {
+        if (typeof nativeScale !== "number") return;
+        if (e.button !== 0 && e.pointerType === "mouse") return;
         isDragging = true;
         hasDragged = false;
-        dragStartX = e.clientX - translateX;
-        dragStartY = e.clientY - translateY;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        startScrollLeft = lightboxStage.scrollLeft;
+        startScrollTop = lightboxStage.scrollTop;
         lightboxImg.setPointerCapture(e.pointerId);
         lightboxImg.classList.add("is-dragging");
       });
 
-      lightboxImg.addEventListener("pointermove", (e) => {
+      lightboxStage.addEventListener("pointermove", (e) => {
         if (!isDragging) return;
-        const nextX = e.clientX - dragStartX;
-        const nextY = e.clientY - dragStartY;
-        if (Math.abs(nextX - translateX) > 3 || Math.abs(nextY - translateY) > 3) {
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
           hasDragged = true;
         }
-        const clamped = clampPan(nextX, nextY, scale);
-        translateX = clamped.x;
-        translateY = clamped.y;
-        applyTransform();
+        lightboxStage.scrollLeft = startScrollLeft - dx;
+        lightboxStage.scrollTop = startScrollTop - dy;
       });
 
       function endDrag(e) {
@@ -795,31 +827,35 @@
         }
       }
 
-      lightboxImg.addEventListener("pointerup", endDrag);
-      lightboxImg.addEventListener("pointercancel", endDrag);
+      lightboxStage.addEventListener("pointerup", endDrag);
+      lightboxStage.addEventListener("pointercancel", endDrag);
 
       lightboxImg.addEventListener("click", (e) => {
         if (hasDragged) {
           hasDragged = false;
           return;
         }
-        if (scale === 1) {
-          setZoom(2, e.clientX, e.clientY);
+        if (nativeScale === null) {
+          setNativeScale(1, e.clientX, e.clientY);
         } else {
-          resetZoom();
+          setFitMode();
         }
       });
 
       lightboxClose.addEventListener("click", closeLightbox);
       lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox || e.target === lightboxStage) closeLightbox();
+        if (e.target === lightbox) closeLightbox();
       });
       document.addEventListener("keydown", (e) => {
         if (!lightbox.classList.contains("open")) return;
         if (e.key === "Escape") closeLightbox();
-        else if (e.key === "+" || e.key === "=") setZoom(scale + ZOOM_STEP);
-        else if (e.key === "-" || e.key === "_") setZoom(scale - ZOOM_STEP);
-        else if (e.key === "0") resetZoom();
+        else if (e.key === "+" || e.key === "=") {
+          const base = typeof nativeScale === "number" ? nativeScale : 1;
+          setNativeScale(base + NATIVE_STEP);
+        } else if (e.key === "-" || e.key === "_") {
+          const base = typeof nativeScale === "number" ? nativeScale : 1;
+          setNativeScale(base - NATIVE_STEP);
+        } else if (e.key === "0") setFitMode();
       });
 
       if (new URLSearchParams(window.location.search).get("edit") === "1") {
