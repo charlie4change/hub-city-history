@@ -647,17 +647,17 @@
   </main>
 
   <div class="lightbox" id="mapLightbox" role="dialog" aria-modal="true" aria-label="Enlarged Map View">
-    <div class="lightbox-stage" id="lightboxStage">
+    <div class="lightbox-stage native-mode" id="lightboxStage">
       <img id="lightboxImg" src="" alt="" draggable="false" />
     </div>
     <div class="lightbox-bar">
       <span id="lightboxCaption"></span>
       <div class="lightbox-controls">
-        <button type="button" class="lightbox-zoom-btn" id="lightboxFitBtn">Fit</button>
+        <button type="button" class="lightbox-zoom-btn is-active" id="lightboxActualBtn">100% Actual</button>
         <button type="button" class="lightbox-zoom-btn" id="lightboxZoomOut" aria-label="Smaller native size">&minus;</button>
-        <span class="lightbox-zoom-level" id="lightboxZoomLevel">Fit</span>
+        <span class="lightbox-zoom-level" id="lightboxZoomLevel">100%</span>
         <button type="button" class="lightbox-zoom-btn" id="lightboxZoomIn" aria-label="Larger native size">+</button>
-        <button type="button" class="lightbox-zoom-btn" id="lightboxActualBtn">100% Actual</button>
+        <button type="button" class="lightbox-zoom-btn" id="lightboxFitBtn">Fit</button>
         <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
       </div>
     </div>
@@ -684,8 +684,8 @@
       const MAX_NATIVE_SCALE = 2;
       const NATIVE_STEP = 0.25;
 
-      // null = Fit to screen; number = multiplier of true naturalWidth x naturalHeight
-      let nativeScale = null;
+      // Default to 100% actual pixel dimensions when opening; null = Fit to screen
+      let nativeScale = 1;
       let isDragging = false;
       let hasDragged = false;
       let dragStartX = 0;
@@ -694,7 +694,7 @@
       let startScrollTop = 0;
 
       function applySizeMode() {
-        const isNative = typeof nativeScale === "number" && lightboxImg.naturalWidth > 0;
+        const isNative = typeof nativeScale === "number";
         lightboxStage.classList.toggle("native-mode", isNative);
         fitBtn.classList.toggle("is-active", !isNative);
         actualBtn.classList.toggle("is-active", isNative && nativeScale === 1);
@@ -708,13 +708,26 @@
           return;
         }
 
-        const targetW = Math.round(lightboxImg.naturalWidth * nativeScale);
-        const targetH = Math.round(lightboxImg.naturalHeight * nativeScale);
-        lightboxImg.style.width = `${targetW}px`;
-        lightboxImg.style.height = `${targetH}px`;
+        if (lightboxImg.naturalWidth > 0 && lightboxImg.naturalHeight > 0) {
+          lightboxImg.style.width = `${Math.round(lightboxImg.naturalWidth * nativeScale)}px`;
+          lightboxImg.style.height = `${Math.round(lightboxImg.naturalHeight * nativeScale)}px`;
+        } else {
+          lightboxImg.style.width = "";
+          lightboxImg.style.height = "";
+        }
         zoomLevelLabel.textContent = `${Math.round(nativeScale * 100)}%`;
         zoomOutBtn.disabled = nativeScale <= MIN_NATIVE_SCALE;
         zoomInBtn.disabled = nativeScale >= MAX_NATIVE_SCALE;
+      }
+
+      function setActualMode() {
+        nativeScale = 1;
+        isDragging = false;
+        hasDragged = false;
+        lightboxImg.classList.remove("is-dragging");
+        lightboxStage.scrollLeft = 0;
+        lightboxStage.scrollTop = 0;
+        applySizeMode();
       }
 
       function setFitMode() {
@@ -766,7 +779,7 @@
 
       document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          setFitMode();
+          setActualMode();
           lightboxImg.src = btn.getAttribute("data-lightbox-src");
           lightboxImg.alt = btn.getAttribute("data-lightbox-caption") || "";
           lightboxCaption.textContent = btn.getAttribute("data-lightbox-caption") || "";
@@ -777,11 +790,11 @@
       function closeLightbox() {
         lightbox.classList.remove("open");
         lightboxImg.src = "";
-        setFitMode();
+        setActualMode();
       }
 
       fitBtn.addEventListener("click", setFitMode);
-      actualBtn.addEventListener("click", () => setNativeScale(1));
+      actualBtn.addEventListener("click", setActualMode);
       zoomInBtn.addEventListener("click", () => {
         const base = typeof nativeScale === "number" ? nativeScale : 1;
         setNativeScale(base + NATIVE_STEP);
