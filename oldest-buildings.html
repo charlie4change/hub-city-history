@@ -92,6 +92,34 @@
       color: var(--navy);
       line-height: 1.35;
     }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      margin-left: 0.35rem;
+      vertical-align: -0.18em;
+      color: var(--accent);
+      background: #efeae0;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .map-link:hover,
+    .map-link:focus-visible {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      outline: none;
+    }
+    .map-link svg {
+      width: 0.85rem;
+      height: 0.85rem;
+      display: block;
+      fill: currentColor;
+    }
     .building-year {
       display: block;
       margin: 0.1rem 0 0;
@@ -277,7 +305,7 @@
           </li>
 
           <li class="building-item">
-            <p class="building-address">43 Huntington Street (formerly 41 Huntington Street)</p>
+            <p class="building-address">43 Huntington Street</p>
             <span class="building-year">c. 1822</span>
           </li>
 
@@ -2567,5 +2595,36 @@
   <footer>
     &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
   </footer>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      document.querySelectorAll(".building-address").forEach((el) => {
+        const rawText = el.textContent.trim();
+        if (!rawText) return;
+        const cleanAddress = rawText.replace(/\s*\([^)]*\)\s*/g, " ").trim();
+        const query = encodeURIComponent(`${cleanAddress}, New Brunswick, NJ`);
+
+        const link = document.createElement("a");
+        link.className = "map-link";
+        link.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = `Open ${cleanAddress}, New Brunswick, NJ in Google Maps`;
+        link.setAttribute("aria-label", `Open ${cleanAddress}, New Brunswick, NJ in Google Maps`);
+
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("d", "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z");
+
+        svg.appendChild(path);
+        link.appendChild(svg);
+        el.appendChild(link);
+      });
+    })();
+  </script>
 </body>
 </html>
