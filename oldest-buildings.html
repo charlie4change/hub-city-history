@@ -127,6 +127,28 @@
       font-weight: 600;
       color: var(--accent);
     }
+    .more-info-btn {
+      display: inline-block;
+      margin-left: 0.5rem;
+      padding: 0.12rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--navy);
+      background: #efeae0;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      text-decoration: none;
+      vertical-align: middle;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .more-info-btn:hover,
+    .more-info-btn:focus-visible {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      outline: none;
+    }
     .building-notes {
       margin: 0.4rem 0 0;
       font-size: 0.96rem;
@@ -177,8 +199,8 @@
             <div class="building-info">
               <h3 class="building-name">Buccleuch Mansion</h3>
               <p class="building-address">321 Easton Avenue (Buccleuch Park)</p>
-              <span class="building-year">c. 1734–1739</span>
-              <p class="building-notes">Buccleuch Mansion is the city's oldest building and one of two that pre-date the American Revolution. After being passed down for many generations, the mansion and surrounding estate were given to the city for use as a public park in 1911. More history is available at <a href="https://www.jerseybluedar.org/history.html" target="_blank" rel="noopener noreferrer">Jersey Blue Chapter, DAR — History</a>.</p>
+              <span class="building-year">c. 1734–1739 <a class="more-info-btn" href="https://www.jerseybluedar.org/history.html" target="_blank" rel="noopener noreferrer">More Info</a></span>
+              <p class="building-notes">Buccleuch Mansion is the city's oldest building and one of two that pre-date the American Revolution. After being passed down for many generations, the mansion and surrounding estate were given to the city for use as a public park in 1911.</p>
             </div>
           </li>
 
@@ -191,14 +213,14 @@
             <div class="building-info">
               <h3 class="building-name">Henry Guest House</h3>
               <p class="building-address">58 Livingston Avenue</p>
-              <span class="building-year">c. 1760</span>
+              <span class="building-year">c. 1760 <a class="more-info-btn" href="https://www.nbfpl.org/local-history/henry-guest-house" target="_blank" rel="noopener noreferrer">More Info</a></span>
             </div>
           </li>
 
           <li class="building-item">
             <h3 class="building-name">Zeta Beta Tau Fraternity House</h3>
             <p class="building-address">106 College Avenue</p>
-            <span class="building-year">c. 1772</span>
+            <span class="building-year">c. 1772 <a class="more-info-btn" href="https://zbtrutgers.com/our-home.html" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -219,7 +241,7 @@
           <li class="building-item">
             <h3 class="building-name">Christ Church Steeple</h3>
             <p class="building-address">5 Paterson Street</p>
-            <span class="building-year">c. 1773</span>
+            <span class="building-year">c. 1773 <a class="more-info-btn" href="https://www.christchurchnewbrunswick.org/history-of-the-parish" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -243,7 +265,7 @@
             <div class="building-info">
               <h3 class="building-name">Old Queens</h3>
               <p class="building-address">83 Somerset Street</p>
-              <span class="building-year">c. 1809–1825</span>
+              <span class="building-year">c. 1809–1825 <a class="more-info-btn" href="https://ipo.rutgers.edu/preservation/queens-campus/old-queens" target="_blank" rel="noopener noreferrer">More Info</a></span>
             </div>
           </li>
         </ul>
@@ -263,7 +285,7 @@
             <div class="building-info">
               <h3 class="building-name">First Reformed Church</h3>
               <p class="building-address">9 Bayard Street</p>
-              <span class="building-year">c. 1812</span>
+              <span class="building-year">c. 1812 <a class="more-info-btn" href="https://www.firstreformedchurch.net/history" target="_blank" rel="noopener noreferrer">More Info</a></span>
             </div>
           </li>
 
@@ -342,13 +364,13 @@
           <li class="building-item">
             <h3 class="building-name">Alexander Johnston Hall</h3>
             <p class="building-address">101 Somerset Street</p>
-            <span class="building-year">c. 1830</span>
+            <span class="building-year">c. 1830 <a class="more-info-btn" href="https://www.hmdb.org/m.asp?m=62727" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
             <h3 class="building-name">Wood Lawn Mansion</h3>
             <p class="building-address">191 Ryders Lane</p>
-            <span class="building-year">c. 1830</span>
+            <span class="building-year">c. 1830 <a class="more-info-btn" href="https://eagleton.rutgers.edu/eagleton-institute-history/" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -382,7 +404,7 @@
             <div class="building-info">
               <h3 class="building-name">St. Peter’s Church Rectory</h3>
               <p class="building-address">94 Somerset Street</p>
-              <span class="building-year">c. 1840</span>
+              <span class="building-year">c. 1840 <a class="more-info-btn" href="https://stpeternewbrunswick.org/parish-history" target="_blank" rel="noopener noreferrer">More Info</a></span>
             </div>
           </li>
 
@@ -420,7 +442,7 @@
           <li class="building-item">
             <h3 class="building-name">Van Nest Hall</h3>
             <p class="building-address">19 College Avenue</p>
-            <span class="building-year">c. 1847</span>
+            <span class="building-year">c. 1847 <a class="more-info-btn" href="https://ipo.rutgers.edu/preservation/queens-campus/van-nest-hall" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -586,7 +608,7 @@
           <li class="building-item">
             <h3 class="building-name">St. Peter’s R.C. Church</h3>
             <p class="building-address">94 Somerset Street</p>
-            <span class="building-year">c. 1865</span>
+            <span class="building-year">c. 1865 <a class="more-info-btn" href="https://stpeternewbrunswick.org/parish-history" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -602,7 +624,7 @@
           <li class="building-item">
             <h3 class="building-name">Daniel S. Schanck Observatory</h3>
             <p class="building-address">498 George Street</p>
-            <span class="building-year">c. 1866</span>
+            <span class="building-year">c. 1866 <a class="more-info-btn" href="https://www.hmdb.org/m.asp?m=10068" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item has-photo">
@@ -614,7 +636,7 @@
             <div class="building-info">
               <h3 class="building-name">New Brunswick Water Treatment Plant</h3>
               <p class="building-address">1 Comstock Street</p>
-              <span class="building-year">c. 1867</span>
+              <span class="building-year">c. 1867 <a class="more-info-btn" href="http://www.waterworkshistory.us/NJ/New_Brunswick/" target="_blank" rel="noopener noreferrer">More Info</a></span>
             </div>
           </li>
 
@@ -777,19 +799,19 @@
           <li class="building-item">
             <h3 class="building-name">Geological Hall</h3>
             <p class="building-address">85 Somerset Street</p>
-            <span class="building-year">c. 1871–1872</span>
+            <span class="building-year">c. 1871–1872 <a class="more-info-btn" href="https://ipo.rutgers.edu/preservation/queens-campus/geology-hall" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
             <h3 class="building-name">Kirkpatrick Chapel</h3>
             <p class="building-address">81 Somerset Street</p>
-            <span class="building-year">c. 1871–1873</span>
+            <span class="building-year">c. 1871–1873 <a class="more-info-btn" href="https://kirkpatrickchapel.rutgers.edu/" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
             <h3 class="building-name">Chi Psi Lodge</h3>
             <p class="building-address">114 College Avenue</p>
-            <span class="building-year">c. 1872</span>
+            <span class="building-year">c. 1872 <a class="more-info-btn" href="https://www.alpharhoalumniassociation.com/history" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -1282,7 +1304,7 @@
           <li class="building-item">
             <h3 class="building-name">Gardner Sage Library</h3>
             <p class="building-address">21 Seminary Place</p>
-            <span class="building-year">c. 1873–1875</span>
+            <span class="building-year">c. 1873–1875 <a class="more-info-btn" href="https://nbts.edu/sage-library/" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -1294,7 +1316,7 @@
           <li class="building-item">
             <h3 class="building-name">Home News Print Shop</h3>
             <p class="building-address">29 Dennis Street</p>
-            <span class="building-year">c. 1876</span>
+            <span class="building-year">c. 1876 <a class="more-info-btn" href="https://frogandpeach.com/about-us/" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -1306,7 +1328,7 @@
           <li class="building-item">
             <h3 class="building-name">United Methodist Church</h3>
             <p class="building-address">323 George Street</p>
-            <span class="building-year">c. 1876–1896</span>
+            <span class="building-year">c. 1876–1896 <a class="more-info-btn" href="https://www.umcnb.org/our-history" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -1627,7 +1649,7 @@
           <li class="building-item">
             <h3 class="building-name">First Reformed Church School Building</h3>
             <p class="building-address">9 Bayard Street</p>
-            <span class="building-year">c. 1885</span>
+            <span class="building-year">c. 1885 <a class="more-info-btn" href="https://www.firstreformedchurch.net/history" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -1639,7 +1661,7 @@
           <li class="building-item">
             <h3 class="building-name">United Methodist Church Education Building</h3>
             <p class="building-address">323 George Street</p>
-            <span class="building-year">c. 1885</span>
+            <span class="building-year">c. 1885 <a class="more-info-btn" href="https://www.umcnb.org/our-history" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -1666,13 +1688,13 @@
           <li class="building-item">
             <h3 class="building-name">Raritan Engine Company</h3>
             <p class="building-address">81 Remsen Avenue</p>
-            <span class="building-year">c. 1886</span>
+            <span class="building-year">c. 1886 <a class="more-info-btn" href="https://ccdom.org/usq" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
             <h3 class="building-name">Sacred Heart Church</h3>
             <p class="building-address">56 Throop Avenue</p>
-            <span class="building-year">c. 1886</span>
+            <span class="building-year">c. 1886 <a class="more-info-btn" href="https://www.holyfamilyforall.org/about/history/" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -1797,7 +1819,7 @@
           <li class="building-item">
             <h3 class="building-name">Winants Hall</h3>
             <p class="building-address">7 College Avenue</p>
-            <span class="building-year">c. 1890</span>
+            <span class="building-year">c. 1890 <a class="more-info-btn" href="https://ipo.rutgers.edu/preservation/queens-campus/winants-hall" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -1943,7 +1965,7 @@
           <li class="building-item">
             <h3 class="building-name">Delta Phi Fraternity House</h3>
             <p class="building-address">21 Union Street</p>
-            <span class="building-year">c. 1892</span>
+            <span class="building-year">c. 1892 <a class="more-info-btn" href="https://deltaphirutgers.weebly.com/" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -2286,7 +2308,7 @@
           <li class="building-item">
             <h3 class="building-name">Nativity of the Blessed Virgin Mary Church</h3>
             <p class="building-address">80 Livingston Avenue</p>
-            <span class="building-year">c. 1894</span>
+            <span class="building-year">c. 1894 <a class="more-info-btn" href="https://nbvmchurch.com/history-of-our-parish/" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
@@ -2592,7 +2614,7 @@
           <li class="building-item">
             <h3 class="building-name">National Musical String Company</h3>
             <p class="building-address">120 Georges Road</p>
-            <span class="building-year">c. 1898</span>
+            <span class="building-year">c. 1898 <a class="more-info-btn" href="https://exhibits.libraries.rutgers.edu/music-on-the-banks/national-musical-string-company" target="_blank" rel="noopener noreferrer">More Info</a></span>
           </li>
 
           <li class="building-item">
