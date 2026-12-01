@@ -3,6 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub City History — New Brunswick, New Jersey</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .card-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><a href="/">Hub City History</a></h1>
+      <p>The Rich History of the City of New Brunswick, New Jersey</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="/oldest-buildings.html">Oldest Buildings</a>
+      <a href="/significant-events.html">Significant Events</a>
+      <a href="/local-government.html">Local Government</a>
+      <a href="/school-system.html">School System</a>
+      <a href="/parking-authority.html">Parking Authority</a>
+      <a href="/housing-authority.html">Housing Authority</a>
+      <a href="/rutgers-university.html">Rutgers University</a>
+      <a href="/resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Welcome to Hub City History</h2>
+      <p>We strive to put all of the best information about our city's history in one place.</p>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/buildings/buccleuch-mansion.jpg"
+          alt="Buccleuch Mansion at 321 Easton Avenue in New Brunswick, New Jersey"
+        />
+        <h3><a href="/oldest-buildings.html">Oldest Buildings</a></h3>
+        <p>Standing structures built prior to 1890, organized chronologically by era and decade.</p>
+      </article>
+
+      <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/john-neilson-statute.jpg"
+          alt="Statue of Colonel John Neilson in New Brunswick, New Jersey"
+        />
+        <h3><a href="/significant-events.html">Significant Events</a></h3>
+        <p>Key milestones, turning points, and historical events in New Brunswick's story.</p>
+      </article>
+
+      <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/city-hall.jpg"
+          alt="New Brunswick City Hall at 78 Bayard Street in New Brunswick, New Jersey"
+        />
+        <h3><a href="/local-government.html">Local Government</a></h3>
+        <p>Charters, forms of government, mayors, and local election results.</p>
+      </article>
+
+      <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/lincoln-school.jpg"
+          alt="Lincoln Elementary School in New Brunswick, New Jersey"
+        />
+        <h3><a href="/school-system.html">School System</a></h3>
+        <p>Superintendents of schools in New Brunswick over time.</p>
+      </article>
+
+      <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/nbpa-history.jpg"
+          alt="New Brunswick Parking Authority sign"
+        />
+        <h3><a href="/parking-authority.html">Parking Authority</a></h3>
+        <p>Executive directors and leadership history of the New Brunswick Parking Authority.</p>
+      </article>
+
+      <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/nbha-history.jpg"
+          alt="New Brunswick Housing Authority residential buildings"
+        />
+        <h3><a href="/housing-authority.html">Housing Authority</a></h3>
+        <p>Executive directors and leadership history of the New Brunswick Housing Authority.</p>
+      </article>
+
+      <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/old-queens.jpg"
+          alt="Old Queens at 83 Somerset Street on the Rutgers University campus in New Brunswick, New Jersey"
+        />
+        <h3><a href="/rutgers-university.html">Rutgers University</a></h3>
+        <p>The history of Queen's College and Rutgers in New Brunswick.</p>
+      </article>
+
+      <article class="card">
+        <img
+          class="card-thumb"
+          src="/images/maps/1850-map-NB.jpg"
+          alt="1850 Map of the City of New Brunswick, New Jersey"
+        />
+        <h3><a href="/resources.html">Resources</a></h3>
+        <p>Books, historical maps, and reference materials for researching New Brunswick.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
+  </footer>
+</body>
+</html>
+```
+
+---
+
+### 5. Updated `local-government.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Local Government — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
@@ -144,6 +286,9 @@
       <a href="/oldest-buildings.html">Oldest Buildings</a>
       <a href="/significant-events.html">Significant Events</a>
       <a class="active" href="/local-government.html">Local Government</a>
+      <a href="/school-system.html">School System</a>
+      <a href="/parking-authority.html">Parking Authority</a>
+      <a href="/housing-authority.html">Housing Authority</a>
       <a href="/rutgers-university.html">Rutgers University</a>
       <a href="/resources.html">Resources</a>
     </div>
@@ -162,7 +307,7 @@
     </section>
 
     <section class="gov-section" aria-labelledby="city-leaders">
-      <h3 id="city-leaders">City Leaders</h3>
+      <h3 id="city-leaders">Mayors</h3>
 
       <details class="era-group" open>
         <summary>Colonial Mayors (1730–1784)</summary>
@@ -918,273 +1063,6 @@
                 <span class="leader-years">1991–present</span>
                 <p class="leader-notes">Elected in November 1990, Cahill was re-elected in 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, and 2026. Cahill ran as a Democrat each time. Cousin of former mayor John A. Lynch Jr. Currently in his tenth term as mayor, he is the longest-serving mayor in New Brunswick's history.</p>
               </div>
-            </li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="era-group" open>
-        <summary>Superintendents of Schools</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Henry B. Pierce</h4>
-              <span class="leader-years">1865–1885</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Charles Jacobus</h4>
-              <span class="leader-years">1885–1890</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ellis A. Apgar</h4>
-              <span class="leader-years">1880–1891</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">George B. Ryan</h4>
-              <span class="leader-years">1891–1899</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Wm. G. Armstrong</h4>
-              <span class="leader-years">1899–1910</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">George H. Eckels</h4>
-              <span class="leader-years">1910–1917</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ira T. Chapman</h4>
-              <span class="leader-years">1917–1923</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Frederick J. Sickles</h4>
-              <span class="leader-years">1923–1949</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Maurice W. Rowland</h4>
-              <span class="leader-years">July 1, 1950–June 30, 1964</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Morris F. Epps</h4>
-              <span class="leader-years">July 1, 1964–December 12, 1971</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Francis G. Reen*</h4>
-              <span class="leader-years">December 13, 1971–September 30, 1972</span>
-              <p class="leader-notes">*Acting Superintendent</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Charles H. Durant III</h4>
-              <span class="leader-years">Oct. 1, 1972–September 15, 1975</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Francis G. Reen</h4>
-              <span class="leader-years">September 16, 1975–June 30, 1979</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">William Hall</h4>
-              <span class="leader-years">July 1, 1979–March 6, 1980</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Vacant</h4>
-              <span class="leader-years">March 7, 1980–July 7, 1980</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ronald Larkin</h4>
-              <span class="leader-years">July 8, 1980–June 30, 2004</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Richard Kaplan</h4>
-              <span class="leader-years">July 1, 2004–June 30, 2015</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Aubrey Johnson</h4>
-              <span class="leader-years">July 1, 2015–present</span>
-            </li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="era-group" open>
-        <summary>New Brunswick Housing Authority Leaders</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item">
-              <h4 class="leader-name">Joseph Hertz</h4>
-              <span class="leader-years">July 1948–May 1958</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Joseph McHenry</h4>
-              <span class="leader-years">June 1958–1967</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Richard Keefe</h4>
-              <span class="leader-years">1967–Sept. 1989</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Ron Jampel</h4>
-              <span class="leader-years">Sept. 1989–mid-1990</span>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/jim-zullo.jpg"
-                alt="Portrait of James M. Zullo, Executive Director of New Brunswick Housing Authority (May 1990–July 1993)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">James M. Zullo</h4>
-                <span class="leader-years">May 1990–July 1993</span>
-              </div>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">David Williams</h4>
-              <span class="leader-years">July 1993–April 1997</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Clarke*</h4>
-              <span class="leader-years">April 1997–mid-1998</span>
-              <p class="leader-notes">*Acting/Interim Executive Director</p>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Kevin Quince</h4>
-              <span class="leader-years">mid-1998–March 2002</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">John Clarke</h4>
-              <span class="leader-years">March 2002–August 2023</span>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Dan Toto</h4>
-              <span class="leader-years">September 2023–present</span>
-            </li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="era-group" open>
-        <summary>New Brunswick Parking Authority Leaders</summary>
-        <div class="era-content">
-          <ul class="leader-list">
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/john-j-deiner-sr.jpeg"
-                alt="Portrait of John J. Deiner, Sr., Executive Director of New Brunswick Parking Authority (–1971)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">John J. Deiner, Sr.</h4>
-                <span class="leader-years">–1971</span>
-              </div>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Fred R. Burke</h4>
-              <span class="leader-years">1971–1976</span>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/antoinette-manley.jpeg"
-                alt="Portrait of Antoinette &quot;Toni&quot; Manley, Acting/Interim Executive Director of New Brunswick Parking Authority (1976–1977)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">Antoinette "Toni" Manley*</h4>
-                <span class="leader-years">1976–1977</span>
-                <p class="leader-notes">*Acting/Interim Executive Director</p>
-              </div>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Fred R. Burke</h4>
-              <span class="leader-years">1977–1980</span>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/James-Kopencey.jpg"
-                alt="Portrait of James J. Kopencey, Executive Director of New Brunswick Parking Authority (1980–1986)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">James J. Kopencey</h4>
-                <span class="leader-years">1980–1986</span>
-              </div>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Francis J. Del Monaco Jr.</h4>
-              <span class="leader-years">1986–1989</span>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/leonard-bier.jpg"
-                alt="Portrait of Leonard Bier, Acting/Interim Executive Director of New Brunswick Parking Authority (1989–1990)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">Leonard Bier*</h4>
-                <span class="leader-years">1989–1990</span>
-                <p class="leader-notes">*Acting/Interim Executive Director</p>
-              </div>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Victor Bullen</h4>
-              <span class="leader-years">1990</span>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/thomas-loughlin-iii.jpg"
-                alt="Portrait of Thomas A. Loughlin III, Executive Director of New Brunswick Parking Authority (1990–1993)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">Thomas A. Loughlin III</h4>
-                <span class="leader-years">1990–1993</span>
-              </div>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/jim-zullo.jpg"
-                alt="Portrait of James M. Zullo, Executive Director of New Brunswick Parking Authority (1993–2000)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">James M. Zullo</h4>
-                <span class="leader-years">1993–2000</span>
-              </div>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/interim-ed-mitch-karon.jpg"
-                alt="Portrait of Mitch Karon, Executive Director of New Brunswick Parking Authority (2000–2021)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">Mitch Karon</h4>
-                <span class="leader-years">2000–2021</span>
-              </div>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/matthew-kennedy.jpg"
-                alt="Portrait of Matthew Kennedy, Executive Director of New Brunswick Parking Authority (July 2021–June 2023)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">Matthew Kennedy</h4>
-                <span class="leader-years">July 2021–June 2023</span>
-              </div>
-            </li>
-            <li class="leader-item has-photo">
-              <img
-                class="leader-photo"
-                src="/images/nbpa/interim-ed-mitch-karon.jpg"
-                alt="Portrait of Mitch Karon, Acting/Interim Executive Director of New Brunswick Parking Authority (June 2023–November 2026)"
-              />
-              <div class="leader-info">
-                <h4 class="leader-name">Mitch Karon*</h4>
-                <span class="leader-years">June 2023–November 2026</span>
-                <p class="leader-notes">*Acting/Interim Executive Director</p>
-              </div>
-            </li>
-            <li class="leader-item">
-              <h4 class="leader-name">Kevin Livingston</h4>
-              <span class="leader-years">November 2026–present</span>
             </li>
           </ul>
         </div>
