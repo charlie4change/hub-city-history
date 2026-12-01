@@ -29,6 +29,68 @@
     .rutgers-section p:last-child {
       margin-bottom: 0;
     }
+    .leader-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .leader-item {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .leader-item:first-child {
+      padding-top: 0;
+    }
+    .leader-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .leader-item.has-photo {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .leader-photo {
+      width: 150px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+    .leader-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .leader-name {
+      margin: 0 0 0.15rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .leader-years {
+      display: block;
+      margin: 0 0 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .leader-notes {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    @media (max-width: 640px) {
+      .leader-item.has-photo {
+        flex-direction: column;
+      }
+      .leader-photo {
+        width: 180px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -58,6 +120,129 @@
     <section class="rutgers-section" aria-labelledby="rutgers-history">
       <h3 id="rutgers-history">Founding and Early History</h3>
       <p>Rutgers University started right here in New Brunswick, but it wasn't always based out of the Hub City. On November 10, 1766, Governor William Franklin signed the charter to create Queen's College. But classes wouldn't start until five years later. On May 7, 1771 the new college's Board of Trustees choose New Brunswick over Hackensack in a 10-7 vote held in Hackensack. On October 5, 1771, the Trustees met again, Chaired by Governor Franklin, and they unanimously selected Frederick Frelinghuysen to be the first and at that time only “tutor” or professor at the school. On November 12, 1771, Queen's College opens in a tavern called the Sign of the Red Lion… a building built by Dirk Schuyler on land leased from Phillip French, one of the members of the Board of Trustees. French acquired the full rights to the property on December 13 and sold it to the Trustees.</p>
+    </section>
+
+    <section class="rutgers-section" aria-labelledby="rutgers-presidents">
+      <h3 id="rutgers-presidents">Presidents of the College / University</h3>
+      <ul class="leader-list">
+        <li class="leader-item has-photo">
+          <img
+            class="leader-photo"
+            src="/images/presidents/jacob-rutsen-hardenbergh.jpg"
+            alt="Portrait of Jacob Rutsen Hardenbergh, First President of Rutgers"
+          />
+          <div class="leader-info">
+            <h4 class="leader-name">Jacob Rutsen Hardenbergh</h4>
+            <span class="leader-years">1786 to 1790</span>
+            <p class="leader-notes">Rutgers' 1st President</p>
+          </div>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">William Linn</h4>
+          <span class="leader-years">1791 to 1795</span>
+          <p class="leader-notes">Rutgers' 2nd President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Ira Condict</h4>
+          <span class="leader-years">1795 to 1810</span>
+          <p class="leader-notes">Rutgers' 3rd President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">John Henry Livingston</h4>
+          <span class="leader-years">1810 to 1825</span>
+          <p class="leader-notes">Rutgers' 4th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Philip Milledoler</h4>
+          <span class="leader-years">1825 to 1840</span>
+          <p class="leader-notes">Rutgers' 5th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Abraham Bruyn Hasbrouck</h4>
+          <span class="leader-years">1840 to 1850</span>
+          <p class="leader-notes">Rutgers' 6th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Theodore Frelinghuysen</h4>
+          <span class="leader-years">1850 to 1862</span>
+          <p class="leader-notes">Rutgers' 7th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">William Henry Campbell</h4>
+          <span class="leader-years">1862 to 1882</span>
+          <p class="leader-notes">Rutgers' 8th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Merrill Edward Gates</h4>
+          <span class="leader-years">1882 to 1890</span>
+          <p class="leader-notes">Rutgers' 9th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Austin Scott</h4>
+          <span class="leader-years">1891 to 1906</span>
+          <p class="leader-notes">Rutgers' 10th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">William Henry Steele Demarest</h4>
+          <span class="leader-years">1906 to 1924</span>
+          <p class="leader-notes">Rutgers' 11th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">John Martin Thomas</h4>
+          <span class="leader-years">1925 to 1930</span>
+          <p class="leader-notes">Rutgers' 12th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Philip M. Brett</h4>
+          <span class="leader-years">1930 to 1931</span>
+          <p class="leader-notes">Rutgers' 13th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Robert C. Clothier</h4>
+          <span class="leader-years">1932 to 1951</span>
+          <p class="leader-notes">Rutgers' 14th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Lewis Webster Jones</h4>
+          <span class="leader-years">1951 to 1958</span>
+          <p class="leader-notes">Rutgers' 15th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Mason W. Gross</h4>
+          <span class="leader-years">1959 to 1971</span>
+          <p class="leader-notes">Rutgers' 16th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Edward J. Bloustein</h4>
+          <span class="leader-years">1971 to 1989</span>
+          <p class="leader-notes">Rutgers' 17th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Francis L. Lawrence</h4>
+          <span class="leader-years">1990 to 2002</span>
+          <p class="leader-notes">Rutgers' 18th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Richard L. McCormick</h4>
+          <span class="leader-years">2002 to 2012</span>
+          <p class="leader-notes">Rutgers' 19th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Robert L. Barchi</h4>
+          <span class="leader-years">2012 to 2020</span>
+          <p class="leader-notes">Rutgers' 20th President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">Jonathan Holloway</h4>
+          <span class="leader-years">2020 to 2025</span>
+          <p class="leader-notes">Rutgers' 21st President</p>
+        </li>
+        <li class="leader-item">
+          <h4 class="leader-name">William F. Tate IV</h4>
+          <span class="leader-years">2025–present</span>
+          <p class="leader-notes">Rutgers' 22nd President</p>
+        </li>
+      </ul>
     </section>
   </main>
 
