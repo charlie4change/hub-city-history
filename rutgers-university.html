@@ -83,6 +83,39 @@
       color: var(--ink);
       line-height: 1.6;
     }
+    .ward-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .map-thumb-btn {
+      display: block;
+      width: 100%;
+      max-width: 1024px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #efeae0;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      text-decoration: none;
+    }
+    .map-thumb-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .map-thumb-caption {
+      display: block;
+      padding: 0.65rem 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #efeae0;
+      border-top: 1px solid var(--border);
+    }
     @media (max-width: 640px) {
       .leader-item.has-photo {
         flex-direction: column;
@@ -243,6 +276,60 @@
           <p class="leader-notes">Rutgers' 22nd President</p>
         </li>
       </ul>
+    </section>
+
+    <section class="rutgers-section" aria-labelledby="maps-rutgers-campuses">
+      <h3 id="maps-rutgers-campuses">Maps of Rutgers Campuses</h3>
+      <div class="ward-grid">
+        <a class="map-thumb-btn" href="/images/maps/ag-college-farm-map.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/ag-college-farm-map.jpeg" alt="Ag. College Farm, New Brunswick, N.J., Area 92 1/2 Acres Map" />
+          <span class="map-thumb-caption">Ag. College Farm Map (92 1/2 Acres)</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/1910-map-of-rutgers-college.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/1910-map-of-rutgers-college.jpeg" alt="Map of Property of Rutgers College, New Brunswick, N.J., Jan. 1, 1910" />
+          <span class="map-thumb-caption">1910 Map of Rutgers College</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/rutgers-college-map.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/rutgers-college-map.jpeg" alt="Map of Rutgers College, New Brunswick, New Jersey" />
+          <span class="map-thumb-caption">Map of Rutgers College</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/rutgers-college-map-with-ford-hall.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/rutgers-college-map-with-ford-hall.jpeg" alt="Map of Rutgers College showing Ford Dormitory, New Brunswick, New Jersey" />
+          <span class="map-thumb-caption">Map of Rutgers College with Ford Hall</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/rutgers-map-with-building-drawings.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/rutgers-map-with-building-drawings.jpeg" alt="Illustrated Map of Rutgers University, New Brunswick, New Jersey" />
+          <span class="map-thumb-caption">Map of Rutgers University with Building Drawings</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/1939-Rutgers-NB-map.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/1939-Rutgers-NB-map.jpeg" alt="1939 Map of Rutgers University and New Brunswick, New Jersey" />
+          <span class="map-thumb-caption">1939 Map of Rutgers and New Brunswick</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/njcollegeforwomen1939.jpg" target="_blank" rel="noopener">
+          <img src="/images/maps/njcollegeforwomen1939.jpg" alt="1939 Map of the Campus of New Jersey College for Women, Rutgers University" />
+          <span class="map-thumb-caption">1939 Map of NJ College for Women Campus</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/map-routes-to-rutgers-stadium-.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/map-routes-to-rutgers-stadium-.jpeg" alt="Location Map of Rutgers University showing New Brunswick and routes to Rutgers Stadium" />
+          <span class="map-thumb-caption">Map of Routes to Rutgers Stadium</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/college-av-campus-map-class-of-1949.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/college-av-campus-map-class-of-1949.jpeg" alt="Rutgers University College Avenue Campus Map, Class of 1949" />
+          <span class="map-thumb-caption">Map of College Avenue Campus c. 1949</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/1954-college-ave-campus-map.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/1954-college-ave-campus-map.jpeg" alt="1954 College Avenue Campus Map, Rutgers University, New Brunswick, N.J." />
+          <span class="map-thumb-caption">1954 Map of College Avenue Campus</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/college-ave-map-with-river-dorms.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/college-ave-map-with-river-dorms.jpeg" alt="Rutgers, The State University College Avenue Campus Map with River Dorms" />
+          <span class="map-thumb-caption">Map of College Avenue Campus c. 1950's</span>
+        </a>
+        <a class="map-thumb-btn" href="/images/maps/cook-doug-master-plan.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/cook-doug-master-plan.jpeg" alt="25 Year Master Plan for Rutgers - The State University, Douglass College and College of Agriculture and Environmental Sciences" />
+          <span class="map-thumb-caption">25 Year Master Plan: Douglass &amp; College of Agriculture</span>
+        </a>
+      </div>
     </section>
   </main>
 
