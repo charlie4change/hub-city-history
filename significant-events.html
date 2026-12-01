@@ -6,10 +6,64 @@
   <title>Significant Events — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
+    .century-section {
+      margin-bottom: 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.35);
+      overflow: hidden;
+    }
+    .century-section:last-of-type {
+      margin-bottom: 0;
+    }
+    .century-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.35rem;
+      background: var(--card);
+      border-bottom: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      user-select: none;
+    }
+    .century-summary::-webkit-details-marker {
+      display: none;
+    }
+    .century-section[open] > .century-summary {
+      border-bottom-color: var(--border);
+    }
+    .century-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .century-title::before {
+      content: "▸";
+      display: inline-block;
+      font-size: 1rem;
+      color: var(--accent);
+      transition: transform 0.18s ease;
+    }
+    .century-section[open] .century-title::before {
+      transform: rotate(90deg);
+    }
+    .century-meta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      opacity: 0.78;
+      white-space: nowrap;
+    }
     .event-list {
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 1.25rem;
     }
     .event-item {
       background: var(--card);
@@ -71,6 +125,22 @@
     .item-delete-btn:hover {
       background: #991b1b;
     }
+    .section-add-bar {
+      padding: 0 1.25rem 1.25rem;
+    }
+    .section-add-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .section-add-btn:hover {
+      background: #0369a1;
+    }
     #edit-toolbar {
       position: fixed;
       bottom: 0;
@@ -104,13 +174,6 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-    }
-    #btn-add-event {
-      background: #0284c7;
-      color: #ffffff;
-    }
-    #btn-add-event:hover {
-      background: #0369a1;
     }
     #btn-copy-list {
       background: #16a34a;
@@ -152,780 +215,250 @@
   <main class="container">
     <h2>Significant Events</h2>
 
-    <ul class="event-list">
-      <li class="event-item">
-        <h3 class="event-date">December 30, 1730</h3>
-        <p class="event-description">New Brunswick receives its first royal charter from King George II through Governor John Montgomerie, appointing Thomas Farmar as first mayor and establishing city offices and ordinances.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 26–27, 1739</h3>
-        <p class="event-description">Great Awakening evangelist George Whitefield returned to preach at Rev. Gilbert Tennent’s Presbyterian Meeting House and drew massive crowds—roughly 2,000 people on Saturday evening, April 26, and 7,000 to 8,000 people on Sunday, April 27.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 17, 1758</h3>
-        <p class="event-description">The New Jersey Legislature passes an act to erect Colonial Barracks in New Brunswick (on land given by Philip French on Paterson Street), which housed British regiments (1767–1771), Continental troops, and later served as the Middlesex County Courthouse and jail (1783–1794).</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 12, 1763</h3>
-        <p class="event-description">New Brunswick receives a second royal charter under Governor Josiah Hardy, establishing the North and South wards and naming William Ouke mayor.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 10, 1766</h3>
-        <p class="event-description">Governor William Franklin signs the royal charter establishing Queen's College. Five years later, it is decided the college will be established in New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 23, 1769</h3>
-        <p class="event-description">British Commander-in-Chief General Thomas Gage visited New Brunswick to formally review the 26th Regiment (Cameronians), which was garrisoned at the local barracks.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 12, 1771</h3>
-        <p class="event-description">Queen's College opens for instruction in New Brunswick, with Frederick Frelinghuysen as its first tutor.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 1, 1774</h3>
-        <p class="event-description">A General Committee of Correspondence meets in New Brunswick to express sympathy with Boston over port closures and request a session of the Colonial Assembly.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 24, 1775</h3>
-        <p class="event-description">News of the Battles of Lexington and Concord reaches New Brunswick at 2:00 a.m. by express rider and is forwarded toward Princeton.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">January 31, 1776</h3>
-        <p class="event-description">The New Jersey Provincial Congress meets in Myndert Voorhees’ large room at White Hall Tavern, and the sessions continue into March, before adjourning and returning to meet again in July.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">July 9, 1776</h3>
-        <p class="event-description">John Neilson stood on a table in front of the White Hall Tavern on Albany Street, and read the Declaration of Independence aloud in public. The audience included "Patriots" supportive of American independence who cheered at the conclusion of the reading, though several "Loyalists" who opposed independence also were present.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 1, 1776</h3>
-        <p class="event-description">George Washington and the Continental Army retreat through New Brunswick as British forces under Cornwallis and Howe enter the town, beginning a period of British and Hessian occupation of New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 18, 1777</h3>
-        <p class="event-description">Col. John Neilson and Capt. Farmar lead a surprise pre-dawn raid on the British outpost at Bennet’s Island (near Weston’s Mills), capturing Major Richard V. Stockton and all 63 men of the Sixth Battalion, New Jersey Loyalists.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 22, 1777</h3>
-        <p class="event-description">British forces evacuate New Brunswick and retire toward Perth Amboy as American troops advance into the city.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">July 4, 1778</h3>
-        <p class="event-description">George Washington orders a celebration along the Raritan River in New Brunswick and Piscataway that is widely considered the first Independence Day.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">July 4, 1778</h3>
-        <p class="event-description">The court-martial of Major General Charles Lee following the Battle of Monmouth opens in New Brunswick at Voorhees’ tavern (White Hall), presided over by Lord Stirling.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">October 25–26, 1779</h3>
-        <p class="event-description">British Lt. Col. John Graves Simcoe leads a raid through Somerset and Middlesex counties toward Millstone and Raritan Landing before being wounded and captured near New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">August 29, 1781</h3>
-        <p class="event-description">General George Washington issues orders from New Brunswick to geographer Simeon De Witt ahead of the southern campaign toward Yorktown.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">October 26, 1781</h3>
-        <p class="event-description">News of Lord Cornwallis' surrender at Yorktown reaches New Brunswick, sparking celebrations in town and on the following day.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 1, 1784</h3>
-        <p class="event-description">New Brunswick is incorporated as a city under its post-Revolutionary state charter, with Azariah Dunham named first President of Common Council.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 11, 1793</h3>
-        <p class="event-description">New Brunswick wins referendum vote on becoming the county seat of Middlesex County.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 2, 1795</h3>
-        <p class="event-description">The first toll bridge over the Raritan River at the foot of Albany Street opens to carriage traffic, replacing John Inian’s century-old ferry.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">January 15, 1796</h3>
-        <p class="event-description">Thirteen citizens organize the Union Library Company at the New Coffee House, founding New Brunswick’s first subscription library (forerunner of the Free Public Library).</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">January 16, 1796</h3>
-        <p class="event-description">The new Middlesex County Courthouse at the corner of Bayard and Neilson streets, built on land donated by John Dennis, holds its first official meeting.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 8, 1797</h3>
-        <p class="event-description">President John Adams (accompanied by First Lady Abigail Adams) stops in New Brunswick, staying at the Indian Queen Hotel and attending a 50-guest civic dinner at White Hall Tavern.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 14, 1804</h3>
-        <p class="event-description">The Trenton and New Brunswick Turnpike is chartered (opening in 1805 along Albany Street, George Street, and Livingston Avenue), dramatically cutting stage travel time between the two cities.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 4, 1807</h3>
-        <p class="event-description">The Bank of New Brunswick ("Hardenbergh’s Bank") is incorporated as the city’s first bank.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">January 28, 1812</h3>
-        <p class="event-description">The Bank of New Jersey is incorporated here.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 27, 1812</h3>
-        <p class="event-description">The First Reformed Church on Bayard Street is completed and dedicated, replacing its 1767 stone sanctuary.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 9–10, 1812</h3>
-        <p class="event-description">Upon hearing news of Captain Stephen Decatur’s victory over the British frigate <em>Macedonian</em>, New Brunswick’s Artillery Band serenaded the town on December 9 and assembled at 6:00 a.m. the next morning to salute 70 officers and sailors of the <em>U.S.S. Wasp</em> passing through on their way to Washington.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 29, 1813</h3>
-        <p class="event-description">Common Council authorizes the city to borrow money at interest for the first time.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">July 4, 1813</h3>
-        <p class="event-description">The Washington Benevolent Society dedicated its new hall on Albany Street with a grand Fourth of July parade and civic banquet.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 1, 1814</h3>
-        <p class="event-description">The Lancasterian School opens in the former Queen’s College building (moved to the corner of Schureman and George streets) to educate poor children under the William Hall bequest, operating until about 1879.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 15, 1815</h3>
-        <p class="event-description">The New Brunswick Steamboat Ferry Company is incorporated, launching regular local steamboat line service between New Brunswick and New York.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 6, 1822</h3>
-        <p class="event-description">Common Council purchases the Fire Department’s first ladder wagon (for $32.50), ending the era when crews had to carry ladders to fires on foot.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 17, 1824 (<em>Gibbons v. Ogden</em>)</h3>
-        <p class="event-description">Chief Justice John Marshall and the U.S. Supreme Court strike down New York’s steamboat monopoly in a landmark Commerce Clause ruling arising out of Thomas Gibbons and Captain Cornelius Vanderbilt running the steamboat <em>Bellona</em> between New Brunswick and New York in defiance of Aaron Ogden’s exclusive license.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 24, 1824</h3>
-        <p class="event-description">General the Marquis de Lafayette visits New Brunswick during his American tour, greeted by an 8,000-person crowd, a 69-gun cannon salute, a parade in a four-horse coach supplied by Capt. Cornelius Vanderbilt, a reception at the Courthouse, and a banquet at Follett’s City Hotel.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">August 8, 1828</h3>
-        <p class="event-description">George German is publicly executed near where the railroad crosses Bayard Street, the first execution recorded in Wall's account of the death penalty in New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 20, 1829</h3>
-        <p class="event-description">Common Council divides the City of New Brunswick into six wards.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 4, 1830</h3>
-        <p class="event-description">The New Jersey Legislature passes an act incorporating the Delaware and Raritan Canal Company after earlier 1804 and 1824 charter attempts stalled over Pennsylvania’s refusal to allow water diversion from the Delaware River. It is eventually consolidated with the Camden and Amboy Railroad and Transportation Company.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 18, 1831</h3>
-        <p class="event-description">The Church of Saints Peter and Paul on Bayard Street, New Brunswick’s first Roman Catholic church, is blessed by Rev. Joseph A. Schneller.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 19, 1835</h3>
-        <p class="event-description">A destructive tornado sweeps through New Brunswick from Middlebush toward the river, damaging or destroying roughly 200 buildings and killing three people.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">January 2, 1836</h3>
-        <p class="event-description">The locomotive <em>New Brunswick</em> pulls a decorated train of thirteen cars from Newark to the Raritan River, where guests are escorted across the Albany Street bridge into New Brunswick. Within a year, the city's first railroad bridge opens.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 15, 1836</h3>
-        <p class="event-description">The First Presbyterian Church’s new sanctuary on George Street is dedicated, replacing the "Old Yellow Church."</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 15, 1838</h3>
-        <p class="event-description">The First Baptist Church opens its house of worship at George and Bayard (then Prince) streets after selling its original Somerset Street lot to the New Jersey Railroad for a depot.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 3, 1840</h3>
-        <p class="event-description">Bank president Abraham Suydam is murdered by carpenter Peter Robinson in a crime that some believe was inspiration for Edgar Allan Poe's "The Tell-Tale Heart."</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 9, 1841</h3>
-        <p class="event-description">The new Middlesex County Courthouse (on the Bayard/Paterson/George block, designed by Nicholas Wyckoff and architect Mr. LeFevre) formally opens for business, with Peter Robinson’s murder trial among its first cases.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 16, 1841</h3>
-        <p class="event-description">Peter Robinson is executed for the murder of Abraham Suydam.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 25, 1848</h3>
-        <p class="event-description">Through rail service opens between Camden and Jersey City via New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">January 15, 1853</h3>
-        <p class="event-description">The Bayard Street School opens as New Brunswick's first free public school building.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 10, 1853</h3>
-        <p class="event-description">Gas was used for the first time to light the stores and dwellings and a few of the street lamps as part of a demonstration by the gas company.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">January 22, 1855</h3>
-        <p class="event-description">New Brunswick’s first public school for Black children opens in a newly built schoolhouse on French Street, and the city’s first public evening school opens the same night.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 29, 1859</h3>
-        <p class="event-description">New Brunswick celebrates the completion of the New Jersey Railroad’s double track from Jersey City to New Brunswick with an excursion train and banquet at Stelle’s Hotel.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 28, 1860</h3>
-        <p class="event-description">The New Jersey Legislature passes an act setting off New Brunswick (and East Brunswick) from North Brunswick Township.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 21, 1861</h3>
-        <p class="event-description">President-elect Abraham Lincoln stops in New Brunswick around 11:00 a.m. en route to Washington, speaking briefly from the rear of his train near George Street.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 6, 1863</h3>
-        <p class="event-description">The eight-room school on Carman Street opens to relieve severe overcrowding at the Bayard Street School.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 19, 1863</h3>
-        <p class="event-description">In a special municipal election, New Brunswick voters approve authorizing the city to subscribe $50,000 in stock toward the New Brunswick Water Company to establish a public water system.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 4, 1864</h3>
-        <p class="event-description">The New Jersey Legislature designates the Rutgers Scientific School as New Jersey's land-grant college under the Morrill Act of 1862, laying the foundation for the university's modern public research mission.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 12, 1864</h3>
-        <p class="event-description">Captain Jacob D. Wyckoff of New Brunswick's Co. G is killed at the Battle of Spotsylvania Court House, Virginia.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 5, 1865</h3>
-        <p class="event-description">Brevet Brig. Gen. Hugh H. Janeway of New Brunswick is killed at the Battle of Jetersville, Virginia, at age 23.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 10, 1865</h3>
-        <p class="event-description">News of General Robert E. Lee's surrender sparks widespread celebrations across New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">August 30, 1867</h3>
-        <p class="event-description">Bridget Dergan is hanged at the Middlesex County jail for the murder of the wife of Dr. William Wallace Coriell in New Market, becoming the last woman executed in New Jersey.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 27, 1868</h3>
-        <p class="event-description">Water was turned on through the main line in George Street. The water works, first built by an independent company, called the New Brunswick Water Company.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 17, 1869</h3>
-        <p class="event-description">Scarlet is officially adopted as the college color of Rutgers (prior to the inaugural Rutgers–Princeton football game that November).</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 29, 1869</h3>
-        <p class="event-description">New Brunswick establishes its first regular uniformed police patrol.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 6, 1869</h3>
-        <p class="event-description">Rutgers and Princeton play the first intercollegiate football game in history.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 26, 1870</h3>
-        <p class="event-description">Black residents of New Brunswick and surrounding areas hold a major parade and celebration marking the passage of the Fifteenth Amendment.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 30, 1873</h3>
-        <p class="event-description">The water company was purchased by the City for $303,000 and since then has been operated by the city.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 23, 1874</h3>
-        <p class="event-description">The first passenger train runs from Trenton to New Brunswick over the Millstone extension connecting to the Belvidere Railroad (a route later abandoned in the early 1880s).</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 10, 1875</h3>
-        <p class="event-description">Amid fierce opposition from Livingston Avenue property owners, voters turn out in record numbers (2,375 ballots in seven hours) and endorse the Board of Education 3-to-1 to build the new Livingston Avenue school.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">July 3, 1875</h3>
-        <p class="event-description">Middlesex County purchases the toll rights to the Albany Street bridge for $58,000, making it a free bridge.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 4, 1876</h3>
-        <p class="event-description">The new Livingston Avenue High School is formally dedicated on the block between Redmond and Welton Streets.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 10, 1880</h3>
-        <p class="event-description">The New Jersey Agricultural Experiment Station begins formal operations at Rutgers in New Brunswick following its legislative establishment earlier that year.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 24, 1882</h3>
-        <p class="event-description">A major Raritan River flood rises 12 feet at New Brunswick, submerging lower streets in downtown.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 23, 1883</h3>
-        <p class="event-description">New Brunswick's Free Circulating Library opens, marking the first free book circulation in New Jersey.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 1, 1884</h3>
-        <p class="event-description">New Brunswick celebrates the centennial of its 1784 state charter with a large parade, thousands of visitors, and ceremonies.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 8, 1884</h3>
-        <p class="event-description">Following the sudden deaths of both its cashier and president and a two-day run in which depositors withdraw $240,000, the Bank of New Jersey (then the city’s sole bank) closes for 16 days before reorganizing and reopening on September 24.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 4, 1886</h3>
-        <p class="event-description">New Brunswick’s first electric light is turned on, furnished by the Edison Electric Illuminating Company.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">October 14, 1886</h3>
-        <p class="event-description">The New Brunswick City Railroad horse-car line opens for public travel, running along city streets toward Elmwood Cemetery and the riverfront.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">October 1, 1887</h3>
-        <p class="event-description">Brothers Robert Wood Johnson, James Wood Johnson, and Edward Mead Johnson incorporate Johnson &amp; Johnson in New Brunswick after establishing their surgical dressings manufacturing operations in a former wallpaper factory on George Street the previous year.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 11–14, 1888</h3>
-        <p class="event-description">The Blizzard of 1888 strikes with hurricane-force winds and heavy snow, paralyzing rail, telegraph, and street travel for days.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">October 21, 1892</h3>
-        <p class="event-description">New Brunswick celebrated the 400th anniversary of Columbus’s landing with a large civic, military, fraternal, and school parade featuring the Revolutionary War coach in which George Washington rode with Dr. Moses Scott.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 21, 1895</h3>
-        <p class="event-description">The first electric trolley car runs over New Brunswick's street railway line.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 21, 1896</h3>
-        <p class="event-description">Fire destroys Masonic Hall at the corner of George and Albany streets.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 13–14, 1899</h3>
-        <p class="event-description">Crowds waited through the night in a blinding blizzard for the 3:15 a.m. arrival of Company D, 3rd New Jersey Volunteer Infantry (announced across town by Johnson &amp; Johnson factory whistle blasts because the fire alarm was out of order), followed by a banquet at Zimmerman’s Hall and a grand welcome celebration at Columbia Hall on February 14.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 29–31, 1899</h3>
-        <p class="event-description">Parishioners and citizens held a three-day citywide celebration for the 25th anniversary of Monsignor O’Grady’s ordination, opening with a children’s carnival and closing with a civic banquet.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 25, 1902</h3>
-        <p class="event-description">Crews move the Pennsylvania Railroad's 900-foot six-span steel truss bridge 14.5 feet south in one minute and 45 seconds (10.5 minutes total from cut-loose to train readiness) during track elevation work.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 11, 1903</h3>
-        <p class="event-description">The first train runs over the elevated Pennsylvania Railroad tracks and new stone bridge in New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">October 1, 1903</h3>
-        <p class="event-description">The post office moves into the new federal building (begun in 1901).</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 16, 1903</h3>
-        <p class="event-description">The Free Public Library moves into its new Carnegie Library building at Livingston Avenue and Morris Street, funded by a $50,000 gift from Andrew Carnegie.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 23, 1909</h3>
-        <p class="event-description">Frederick Lang is hanged at the Middlesex County jail for the murder of Katie Gordon at Piscatawaytown—the last hanging in New Jersey before the state adopted electrocution.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 13, 1910</h3>
-        <p class="event-description">The first aeroplane flight over New Brunswick was made by Charles K. Hamilton.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 27, 1911</h3>
-        <p class="event-description">New Brunswick voters decisively defeat the Walsh Act commission government proposal, by a 2-to-1 margin (1,295 to 2,521).</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 18, 1911</h3>
-        <p class="event-description">Anthony J. Dey deeds his 88-acre estate and historic mansion, Buccleuch, to the City of New Brunswick in perpetuity as a public park in memory of his grandfather, Col. Joseph Warren Scott.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 29, 1913</h3>
-        <p class="event-description">Voters again defeat the Walsh Act proposal, by just 57 votes (1,880 to 1,927).</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">July 1, 1914</h3>
-        <p class="event-description">New Brunswick’s volunteer fire department disbands and a full-time paid Fire Department takes over.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 2, 1915</h3>
-        <p class="event-description">Voters approve the Walsh Act by an 818-vote margin.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 6, 1915</h3>
-        <p class="event-description">In New Brunswick’s first Commission Government election, the "politicians’ ticket" sweeps all five commissioner seats in a major upset over the Good Government League reformers who had campaigned for the new charter, with sitting Mayor Austin Scott finishing seventh and losing his seat.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 20, 1915</h3>
-        <p class="event-description">New Jersey Supreme Court Justice James J. Bergen dismisses a legal challenge to New Brunswick’s first Commission Government election, upholding the constitutionality of New Jersey’s preferential ballot system.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 6, 1917</h3>
-        <p class="event-description">Company H of the 2nd New Jersey Infantry departs New Brunswick for active service as the U.S. enters World War I, while the Naval Radio Station on Easton Avenue comes under Navy control on April 7, 1917.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 15, 1917</h3>
-        <p class="event-description">Governor Walter E. Edge signs legislation designating the Rutgers Scientific School as the State University of New Jersey.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 12, 1918</h3>
-        <p class="event-description">The Rutgers Trustees establish the New Jersey College for Women (now Douglass Residential College), which opens in September 1918 with 54 students.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 21, 1918</h3>
-        <p class="event-description">The City Commission votes unanimously to draft an ordinance prohibiting the sale of German-language newspapers and periodicals within New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 7 &amp; November 11, 1918</h3>
-        <p class="event-description">Premature armistice celebrations erupt on November 7, followed by official Armistice Day celebrations on November 11, 1918, after news arrives at 2:05 a.m.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 28, 1919</h3>
-        <p class="event-description">New Brunswick welcomed home its local National Guard unit, Company H of the 113th Infantry, upon their return from the Argonne Forest campaign in France.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 28, 1919</h3>
-        <p class="event-description">New Brunswick holds its Welcome Home parade for returning World War I service members, led on foot by Maj. Gen. William Weigel.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 5–6, 1920</h3>
-        <p class="event-description">A severe Raritan River freshet floods lower Burnet Street to 7 feet 9 inches and causes over $250,000 in damage.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 26, 1921</h3>
-        <p class="event-description">Designed by theater architect Thomas W. Lamb, Reade's State Theatre opens on Livingston Avenue as a vaudeville and silent-film palace with five vaudeville acts and a matinee screening of the silent western <em>White Oak</em>.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 14, 1922</h3>
-        <p class="event-description">Rev. Edward Wheeler Hall, rector of New Brunswick's Church of St. John the Evangelist, and church choir member Eleanor Reinhardt Mills are murdered on De Russey's Lane just across the Franklin Township line, sparking the sensational Hall–Mills murder investigation.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 13, 1923</h3>
-        <p class="event-description">Future Olympic champion and English Channel swimmer Gertrude Ederle broke the world's half-mile swimming record in New Brunswick during a major local swimming meet.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 20, 1930</h3>
-        <p class="event-description">Anshe Emeth Memorial Temple is dedicated on Livingston Avenue, succeeding the congregation's earlier Albany Street synagogue.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">October 12–15, 1930</h3>
-        <p class="event-description">New Brunswick celebrates the 250th anniversary of its settlement and 200th anniversary of its royal charter with church services, concerts, a civic parade, the pageant <em>The Drama on the Highway</em>, and the unveiling of eight historic bronze tablets.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 11, 1930</h3>
-        <p class="event-description">New Brunswick's World War Memorial is dedicated on the highway south of the new Raritan River bridge.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">October 30, 1943</h3>
-        <p class="event-description">Rutgers alumnus Paul Robeson (Class of 1919) is awarded an honorary Doctor of Humane Letters degree during a wartime convocation at Kirkpatrick Chapel in New Brunswick.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 5, 1951</h3>
-        <p class="event-description">The initial section of the New Jersey Turnpike opens to traffic up to Exit 10, establishing a major highway connection at the city's edge.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 1, 1956</h3>
-        <p class="event-description">Governor Robert B. Meyner signs the Rutgers Act of 1956, reorganizing the university's governance and formally establishing the entire institution as the State University of New Jersey.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">November 3, 1970</h3>
-        <p class="event-description">New Brunswick voters pass a municipal referendum replacing the 1915 Walsh Act commission form of government with a mayor-council system, electing Patricia Q. Sheehan as the city's first directly elected female mayor.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 2, 1973</h3>
-        <p class="event-description">A midnight traffic stop on the New Jersey Turnpike near Exit 9 escalates into a shootout between New Jersey State Troopers and Black Liberation Army members, leaving Trooper Werner Foerster (stationed at Troop D in New Brunswick) and Zayd Malik Shakur dead, and Trooper James Harper wounded.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">February 20, 1974</h3>
-        <p class="event-description">Following Mayor Patricia Q. Sheehan's resignation to join Governor Brendan Byrne's cabinet, Aldrage B. Cooper II is appointed mayor to complete her term, becoming New Brunswick's first African American mayor.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 20, 1974</h3>
-        <p class="event-description">Founded by former Rutgers faculty member Eric Krebs in a converted building on George Street, George Street Playhouse opens its first full season with a production of George Bernard Shaw's <em>Arms and the Man</em>.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 25, 1977</h3>
-        <p class="event-description">Following a high-profile trial at the Middlesex County Courthouse in New Brunswick, Black Liberation Army member Assata Shakur (JoAnne Chesimard) is convicted of first-degree murder and assault charges in the 1973 New Jersey Turnpike shooting death of Trooper Werner Foerster.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">December 21, 1982</h3>
-        <p class="event-description">The Hyatt Regency New Brunswick opens at Two Albany Street, marking the first major flagship hotel completed under the downtown revitalization partnership led by DEVCO and Johnson &amp; Johnson.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">May 19, 1983</h3>
-        <p class="event-description">Johnson &amp; Johnson formally dedicates its new 16-story, I. M. Pei–designed worldwide headquarters tower at One Johnson &amp; Johnson Plaza, cementing the company's decision to remain in New Brunswick rather than relocate to the suburbs.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 24, 1988</h3>
-        <p class="event-description">Following a seven-month restoration by Middlesex County, the historic State Theatre on Livingston Avenue officially reopens as a performing arts venue anchoring the downtown cultural district.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">June 6, 1999</h3>
-        <p class="event-description">New Brunswick's Crossroads Theatre Company is honored with the Tony Award for Outstanding Regional Theatre at the 53rd Annual Tony Awards.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">August 18, 2001</h3>
-        <p class="event-description">Three nine-story buildings of the New Brunswick Memorial Homes public housing complex along Route 18 (between New and Oliver streets) are demolished by controlled implosion to make way for new housing redevelopment.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 2, 2007</h3>
-        <p class="event-description">The Heldrich, a $120 million luxury hotel, conference center, and mixed-use development built by the New Brunswick Development Corporation (DEVCO) at Livingston Avenue and George Street, officially opens its doors.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 23, 2007</h3>
-        <p class="event-description">Following a nationally watched trial at the Middlesex County Courthouse in New Brunswick, a jury finds Melanie McGuire guilty of first-degree murder in the 2004 shooting and dismemberment of her husband, William McGuire, whose remains were found in three suitcases in Chesapeake Bay.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">March 16, 2012</h3>
-        <p class="event-description">A jury at the Middlesex County Courthouse in New Brunswick finds former Rutgers student Dharun Ravi guilty on 15 criminal counts, including invasion of privacy and bias intimidation, in the 2010 webcam spying case involving his roommate, Tyler Clementi.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">April 16, 2019</h3>
-        <p class="event-description">Rutgers dedicates Paul Robeson Plaza on the Voorhees Mall on the College Avenue Campus, featuring a bronze plaque and black granite monument honoring the Class of 1919 scholar, All-American athlete, and civil rights activist.</p>
-      </li>
-
-      <li class="event-item">
-        <h3 class="event-date">September 4, 2019</h3>
-        <p class="event-description">The 23-story, $172 million New Brunswick Performing Arts Center (NBPAC) officially opens at 11 Livingston Avenue, providing a shared home for George Street Playhouse, Crossroads Theatre Company, American Repertory Ballet, and Rutgers' Mason Gross School of the Arts.</p>
-      </li>
-    </ul>
-  </main>
-
-  <footer>
-    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
-  </footer>
-
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('edit') !== '1') return;
-
-      document.body.classList.add('edit-mode');
-      const list = document.querySelector('.event-list');
-
-      function enhanceItem(item) {
-        if (item.dataset.editReady) return;
-        item.dataset.editReady = '1';
-
-        const dateEl = item.querySelector('.event-date');
-        const descEl = item.querySelector('.event-description');
-        if (dateEl) dateEl.setAttribute('contenteditable', 'true');
-        if (descEl) descEl.setAttribute('contenteditable', 'true');
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'item-delete-btn';
-        delBtn.textContent = 'Remove';
-        delBtn.addEventListener('click', function () {
-          const label = dateEl ? dateEl.textContent.trim() : 'this item';
-          if (confirm('Remove "' + label + '"?')) {
-            item.remove();
-            updateCount();
-          }
-        });
-        item.appendChild(delBtn);
-      }
-
-      document.querySelectorAll('.event-item').forEach(enhanceItem);
-
-      const toolbar = document.createElement('div');
-      toolbar.id = 'edit-toolbar';
-      toolbar.innerHTML =
-        '<div class="toolbar-status">Edit Mode Active (<span id="event-count"></span> items) &mdash; Click any date or description to edit</div>' +
-        '<div class="toolbar-actions">' +
-          '<button type="button" id="btn-add-event">+ Add Event</button>' +
-          '<button type="button" id="btn-copy-list">Copy Updated HTML</button>' +
-          '<button type="button" id="btn-download-html">Download Updated HTML</button>' +
-        '</div>';
-      document.body.appendChild(toolbar);
-
-      function updateCount() {
-        const countEl = document.getElementById('event-count');
-        if (countEl) countEl.textContent = list.querySelectorAll('.event-item').length;
-      }
-      updateCount();
-
-      function buildCleanHtml() {
-        const clone = document.documentElement.cloneNode(true);
-        const cloneBody = clone.querySelector('body');
-        cloneBody.classList.remove('edit-mode');
-
-        const cloneToolbar = clone.querySelector('#edit-toolbar');
-        if (cloneToolbar) cloneToolbar.remove();
-
-        clone.querySelectorAll('.item-delete-btn').forEach(function (btn) {
-          btn.remove();
-        });
-
-        clone.querySelectorAll('.event-item').forEach(function (item) {
-          item.removeAttribute('data-edit-ready');
-        });
-
-        clone.querySelectorAll('[contenteditable]').forEach(function (el) {
-          el.removeAttribute('contenteditable');
-        });
-
-        return '<!DOCTYPE html>\n' + clone.outerHTML;
-      }
-
-      document.getElementById('btn-add-event').addEventListener('click', function () {
-        const li = document.createElement('li');
-        li.className = 'event-item';
-        li.innerHTML =
-          '<h3 class="event-date">Month Day, Year</h3>' +
-          '<p class="event-description">Enter event description here.</p>';
-        list.appendChild(li);
-        enhanceItem(li);
-        updateCount();
-        li.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        li.querySelector('.event-date').focus();
-      });
-
-      document.getElementById('btn-copy-list').addEventListener('click', async function () {
-        const cleanDoc = buildCleanHtml();
-        const btn = this;
-        try {
-          await navigator.clipboard.writeText(cleanDoc);
-          const orig = btn.textContent;
-          btn.textContent = 'Copied Full HTML!';
-          setTimeout(function () { btn.textContent = orig; }, 2000);
-        } catch (err) {
-          prompt('Copy the updated HTML below:', cleanDoc);
-        }
-      });
-
-      document.getElementById('btn-download-html').addEventListener('click', function () {
-        const cleanDoc = buildCleanHtml();
-        const blob = new Blob([cleanDoc], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'significant-events.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      });
-    })();
-  </script>
-</body>
-</html>
+    <details class="century-section" open>
+      <summary class="century-summary">
+        <h3 class="century-title">18th Century (1701–1800)</h3>
+        <span class="century-meta">23 Events</span>
+      </summary>
+      <ul class="event-list">
+        <li class="event-item">
+          <h4 class="event-date">December 30, 1730</h4>
+          <p class="event-description">New Brunswick receives its first royal charter from King George II through Governor John Montgomerie, appointing Thomas Farmar as first mayor and establishing city offices and ordinances.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">April 17, 1758</h4>
+          <p class="event-description">The New Jersey Legislature passes an act to erect Colonial Barracks in New Brunswick and three other cities.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">February 12, 1763</h4>
+          <p class="event-description">New Brunswick receives a second royal charter under Governor Josiah Hardy, establishing the North and South wards and naming William Ouke mayor.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">November 10, 1766</h4>
+          <p class="event-description">Governor William Franklin signs the royal charter establishing Queen's College. Five years later, it is decided the college will be established in New Brunswick.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">June 23, 1769</h4>
+          <p class="event-description">British Commander-in-Chief General Thomas Gage visited New Brunswick to formally review the 26th Regiment, which was garrisoned at the local barracks.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">November 12, 1771</h4>
+          <p class="event-description">Queen's College opens for instruction in New Brunswick, with Frederick Frelinghuysen as its first tutor.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">June 1, 1774</h4>
+          <p class="event-description">A General Committee of Correspondence meets in New Brunswick to express sympathy with Boston over port closures and request a session of the Colonial Assembly.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">January 31, 1776</h4>
+          <p class="event-description">The New Jersey Provincial Congress meets in Myndert Voorhees’ large room at White Hall Tavern on Albany Street, and the sessions continue into March, before adjourning and returning to meet again in July.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">July 9, 1776</h4>
+          <p class="event-description">John Neilson stands on a table in front of the White Hall Tavern, and reads the Declaration of Independence aloud in public, in a moment memorialized by a statue unveiled 241 years later.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">December 1, 1776</h4>
+          <p class="event-description">George Washington and the Continental Army retreat through New Brunswick as British forces under Cornwallis and Howe enter the town, beginning a period of British and Hessian occupation of New Brunswick.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">February 18, 1777</h4>
+          <p class="event-description">Col. John Neilson and Capt. Farmar lead a surprise pre-dawn raid on the British outpost at Bennet’s Island (near Weston’s Mills), capturing Major Richard V. Stockton and all 63 men of the Sixth Battalion, New Jersey Loyalists.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">June 22, 1777</h4>
+          <p class="event-description">British forces evacuate New Brunswick and retire toward Perth Amboy as American troops advance into the city.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">July 4, 1778</h4>
+          <p class="event-description">George Washington orders a celebration along the Raritan River in New Brunswick and Piscataway that is widely considered the first Independence Day.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">July 4, 1778</h4>
+          <p class="event-description">The court-martial of Major General Charles Lee following the Battle of Monmouth opens in New Brunswick at White Hall Tavern, presided over by Lord Stirling.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">October 25–26, 1779</h4>
+          <p class="event-description">British Lt. Col. John Graves Simcoe leads a raid through Somerset and Middlesex counties toward Millstone and Raritan Landing before being wounded and captured near New Brunswick.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">August 29, 1781</h4>
+          <p class="event-description">General George Washington issues orders from New Brunswick to geographer Simeon De Witt ahead of the southern campaign toward Yorktown.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">October 26, 1781</h4>
+          <p class="event-description">News of Lord Cornwallis' surrender at Yorktown reaches New Brunswick, sparking celebrations in town and on the following day.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">September 1, 1784</h4>
+          <p class="event-description">New Brunswick is incorporated as a city under its post-Revolutionary state charter, with Azariah Dunham named first President of Common Council.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">March 11, 1793</h4>
+          <p class="event-description">New Brunswick wins referendum vote on becoming the county seat of Middlesex County, defeating Perth Amboy.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">November 2, 1795</h4>
+          <p class="event-description">The first toll bridge over the Raritan River at the foot of Albany Street opens to carriage traffic.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">January 15, 1796</h4>
+          <p class="event-description">Thirteen citizens organize the Union Library Company at the New Coffee House, founding New Brunswick’s first subscription library, a forerunner of the Free Public Library.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">January 16, 1796</h4>
+          <p class="event-description">The new Middlesex County Courthouse at the corner of Bayard and Neilson streets, built on land donated by John Dennis, holds its first official meeting.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">November 8, 1797</h4>
+          <p class="event-description">President John Adams and First Lady Abigail Adams stop in New Brunswick, staying at the Indian Queen Hotel and attending a 50-guest civic dinner at White Hall Tavern.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details class="century-section" open>
+      <summary class="century-summary">
+        <h3 class="century-title">19th Century (1801–1900)</h3>
+        <span class="century-meta">56 Events</span>
+      </summary>
+      <ul class="event-list">
+        <li class="event-item">
+          <h4 class="event-date">November 14, 1804</h4>
+          <p class="event-description">The Trenton and New Brunswick Turnpike is chartered, opening in 1805 along Albany Street, George Street, and Livingston Avenue, dramatically cutting stage travel time between the two cities.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">December 4, 1807</h4>
+          <p class="event-description">The Bank of New Brunswick ("Hardenbergh’s Bank") is incorporated as the city’s first bank.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">January 28, 1812</h4>
+          <p class="event-description">The Bank of New Jersey is incorporated here.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">September 27, 1812</h4>
+          <p class="event-description">The First Reformed Church on Bayard Street is completed and dedicated, replacing its 1767 stone sanctuary.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">March 29, 1813</h4>
+          <p class="event-description">Common Council authorizes the city to borrow money at interest for the first time.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">July 4, 1813</h4>
+          <p class="event-description">The Washington Benevolent Society dedicated its new hall on Albany Street with a grand Fourth of July parade and civic banquet.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">June 1, 1814</h4>
+          <p class="event-description">The Lancasterian School opens in the former Queen’s College building to educate poor children under the William Hall bequest.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">February 15, 1815</h4>
+          <p class="event-description">The New Brunswick Steamboat Ferry Company is incorporated, launching regular local steamboat line service between New Brunswick and New York.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">February 17, 1824</h4>
+          <p class="event-description">The U.S. Supreme Court strikes down New York’s steamboat monopoly in a landmark Commerce Clause ruling, <em>Gibbons v. Ogden</em>, arising out of Thomas Gibbons and Captain Cornelius Vanderbilt running the steamboat <em>Bellona</em> between New Brunswick and New York in defiance of Aaron Ogden’s exclusive license.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">September 24, 1824</h4>
+          <p class="event-description">General the Marquis de Lafayette visits New Brunswick during his American tour, greeted by an 8,000-person crowd, a 69-gun cannon salute, a parade in a four-horse coach, a reception at the Courthouse, and a banquet at Follett’s City Hotel.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">August 8, 1828</h4>
+          <p class="event-description">George German is publicly executed near where the railroad crosses Bayard Street.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">March 20, 1829</h4>
+          <p class="event-description">The Common Council divides the City of New Brunswick into six wards.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">February 4, 1830</h4>
+          <p class="event-description">The New Jersey Legislature passes an act incorporating the Delaware and Raritan Canal Company after earlier attempts stalled. It is eventually consolidated with the Camden and Amboy Railroad and Transportation Company.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">December 18, 1831</h4>
+          <p class="event-description">The Church of Saints Peter and Paul on Bayard Street, New Brunswick’s first Roman Catholic church, is blessed by Rev. Joseph A. Schneller.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">June 19, 1835</h4>
+          <p class="event-description">A destructive tornado sweeps through New Brunswick from Middlebush toward the river, damaging or destroying roughly 200 buildings and killing three people.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">January 2, 1836</h4>
+          <p class="event-description">The locomotive <em>New Brunswick</em> pulls a decorated train of thirteen cars from Newark to the Raritan River, where guests are escorted across the Albany Street bridge into New Brunswick.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">December 15, 1836</h4>
+          <p class="event-description">The First Presbyterian Church’s new sanctuary on George Street is dedicated, replacing the "Old Yellow Church."</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">February 15, 1838</h4>
+          <p class="event-description">The First Baptist Church opens its house of worship at George and Bayard (then Prince) streets after selling its original Somerset Street lot to the New Jersey Railroad for a depot.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">December 3, 1840</h4>
+          <p class="event-description">Bank president Abraham Suydam is murdered by carpenter Peter Robinson in a crime that some believe was inspiration for Edgar Allan Poe's "The Tell-Tale Heart."</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">March 9, 1841</h4>
+          <p class="event-description">The new Middlesex County Courthouse formally opens for business, with Peter Robinson’s murder trial among its first cases.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">April 16, 1841</h4>
+          <p class="event-description">Peter Robinson is executed for the murder of Abraham Suydam.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">September 25, 1848</h4>
+          <p class="event-description">Through rail service opens between Camden and Jersey City via New Brunswick.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">January 15, 1853</h4>
+          <p class="event-description">The Bayard Street School opens as New Brunswick's first free public school building.</p>
+        </li>
+
+        <li class="event-item">
+          <h4 class="event-date">June 10, 1853</h4>
+          <p class="event-description">Gas was used
