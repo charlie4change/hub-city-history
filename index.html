@@ -6,6 +6,30 @@
   <title>Hub City History — New Brunswick, New Jersey</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
+    .card-link {
+      display: flex;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card-link .card {
+      width: 100%;
+      justify-content: flex-start;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card-link:hover .card,
+    .card-link:focus-visible .card {
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(27, 36, 48, 0.08);
+      transform: translateY(-2px);
+    }
+    .card-link:hover .card h3,
+    .card-link:focus-visible .card h3 {
+      text-decoration: underline;
+    }
+    .card-link .card h3 {
+      margin-bottom: 0;
+      color: var(--navy);
+    }
     .card-thumb {
       display: block;
       width: 100%;
@@ -46,85 +70,93 @@
     </section>
 
     <div class="grid">
-      <article class="card">
-        <img
-          class="card-thumb"
-          src="/images/buildings/buccleuch-mansion.jpg"
-          alt="Buccleuch Mansion at 321 Easton Avenue in New Brunswick, New Jersey"
-        />
-        <h3><a href="/oldest-buildings.html">Oldest Buildings</a></h3>
-        <p>Standing structures built prior to 1890, organized chronologically by era and decade.</p>
-      </article>
+      <a class="card-link" href="/oldest-buildings.html">
+        <article class="card">
+          <img
+            class="card-thumb"
+            src="/images/buildings/buccleuch-mansion.jpg"
+            alt="Buccleuch Mansion at 321 Easton Avenue in New Brunswick, New Jersey"
+          />
+          <h3>Oldest Buildings</h3>
+        </article>
+      </a>
 
-      <article class="card">
-        <img
-          class="card-thumb"
-          src="/images/john-neilson-statute.jpg"
-          alt="Statue of Colonel John Neilson in New Brunswick, New Jersey"
-        />
-        <h3><a href="/significant-events.html">Significant Events</a></h3>
-        <p>Key milestones, turning points, and historical events in New Brunswick's story.</p>
-      </article>
+      <a class="card-link" href="/significant-events.html">
+        <article class="card">
+          <img
+            class="card-thumb"
+            src="/images/john-neilson-statute.jpg"
+            alt="Statue of Colonel John Neilson in New Brunswick, New Jersey"
+          />
+          <h3>Significant Events</h3>
+        </article>
+      </a>
 
-      <article class="card">
-        <img
-          class="card-thumb"
-          src="/images/city-hall.jpg"
-          alt="New Brunswick City Hall at 78 Bayard Street in New Brunswick, New Jersey"
-        />
-        <h3><a href="/local-government.html">Local Government</a></h3>
-        <p>Charters, forms of government, mayors, and local election results.</p>
-      </article>
+      <a class="card-link" href="/local-government.html">
+        <article class="card">
+          <img
+            class="card-thumb"
+            src="/images/city-hall.jpg"
+            alt="New Brunswick City Hall at 78 Bayard Street in New Brunswick, New Jersey"
+          />
+          <h3>Local Government</h3>
+        </article>
+      </a>
 
-      <article class="card">
-        <img
-          class="card-thumb"
-          src="/images/lincoln-school.jpg"
-          alt="Lincoln Elementary School in New Brunswick, New Jersey"
-        />
-        <h3><a href="/school-system.html">School System</a></h3>
-        <p>Superintendents of schools in New Brunswick over time.</p>
-      </article>
+      <a class="card-link" href="/school-system.html">
+        <article class="card">
+          <img
+            class="card-thumb"
+            src="/images/lincoln-school.jpg"
+            alt="Lincoln Elementary School in New Brunswick, New Jersey"
+          />
+          <h3>School System</h3>
+        </article>
+      </a>
 
-      <article class="card">
-        <img
-          class="card-thumb"
-          src="/images/nbpa-history.jpg"
-          alt="New Brunswick Parking Authority sign"
-        />
-        <h3><a href="/parking-authority.html">Parking Authority</a></h3>
-        <p>Executive directors and leadership history of the New Brunswick Parking Authority.</p>
-      </article>
+      <a class="card-link" href="/parking-authority.html">
+        <article class="card">
+          <img
+            class="card-thumb"
+            src="/images/nbpa-history.jpg"
+            alt="New Brunswick Parking Authority sign"
+          />
+          <h3>Parking Authority</h3>
+        </article>
+      </a>
 
-      <article class="card">
-        <img
-          class="card-thumb"
-          src="/images/nbha-history.jpg"
-          alt="New Brunswick Housing Authority residential buildings"
-        />
-        <h3><a href="/housing-authority.html">Housing Authority</a></h3>
-        <p>Executive directors and leadership history of the New Brunswick Housing Authority.</p>
-      </article>
+      <a class="card-link" href="/housing-authority.html">
+        <article class="card">
+          <img
+            class="card-thumb"
+            src="/images/nbha-history.jpg"
+            alt="New Brunswick Housing Authority residential buildings"
+          />
+          <h3>Housing Authority</h3>
+        </article>
+      </a>
 
-      <article class="card">
-        <img
-          class="card-thumb"
-          src="/images/old-queens.jpg"
-          alt="Old Queens at 83 Somerset Street on the Rutgers University campus in New Brunswick, New Jersey"
-        />
-        <h3><a href="/rutgers-university.html">Rutgers University</a></h3>
-        <p>The history of Queen's College and Rutgers in New Brunswick.</p>
-      </article>
+      <a class="card-link" href="/rutgers-university.html">
+        <article class="card">
+          <img
+            class="card-thumb"
+            src="/images/old-queens.jpg"
+            alt="Old Queens at 83 Somerset Street on the Rutgers University campus in New Brunswick, New Jersey"
+          />
+          <h3>Rutgers University</h3>
+        </article>
+      </a>
 
-      <article class="card">
-        <img
-          class="card-thumb"
-          src="/images/maps/1850-map-NB.jpg"
-          alt="1850 Map of the City of New Brunswick, New Jersey"
-        />
-        <h3><a href="/resources.html">Resources</a></h3>
-        <p>Books, historical maps, and reference materials for researching New Brunswick.</p>
-      </article>
+      <a class="card-link" href="/resources.html">
+        <article class="card">
+          <img
+            class="card-thumb"
+            src="/images/maps/1850-map-NB.jpg"
+            alt="1850 Map of the City of New Brunswick, New Jersey"
+          />
+          <h3>Resources</h3>
+        </article>
+      </a>
     </div>
   </main>
 
