@@ -18,6 +18,7 @@
       border-radius: 4px;
       padding: 1.35rem 1.5rem;
       margin-bottom: 1.25rem;
+      position: relative;
     }
     .event-item:last-child {
       margin-bottom: 0;
@@ -33,6 +34,97 @@
       font-size: 0.98rem;
       color: var(--ink);
       line-height: 1.65;
+    }
+
+    /* Edit Mode Styles (?edit=1) */
+    body.edit-mode {
+      padding-bottom: 5.5rem;
+    }
+    body.edit-mode .event-item {
+      padding-right: 6.5rem;
+      border-style: dashed;
+    }
+    body.edit-mode [contenteditable="true"] {
+      outline: 1px dashed rgba(0, 0, 0, 0.25);
+      border-radius: 3px;
+      padding: 0.15rem 0.35rem;
+      background: rgba(255, 255, 255, 0.75);
+      transition: outline-color 0.15s, background 0.15s;
+    }
+    body.edit-mode [contenteditable="true"]:focus {
+      outline: 2px solid var(--accent);
+      background: #ffffff;
+    }
+    .item-delete-btn {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      background: #b91c1c;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .item-delete-btn:hover {
+      background: #991b1b;
+    }
+    #edit-toolbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+    }
+    #edit-toolbar .toolbar-status {
+      font-weight: 600;
+    }
+    #edit-toolbar .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    #edit-toolbar button {
+      border: none;
+      border-radius: 4px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #btn-add-event {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    #btn-add-event:hover {
+      background: #0369a1;
+    }
+    #btn-copy-list {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    #btn-copy-list:hover {
+      background: #15803d;
+    }
+    #btn-download-html {
+      background: #f59e0b;
+      color: #111827;
+    }
+    #btn-download-html:hover {
+      background: #d97706;
     }
   </style>
 </head>
@@ -721,5 +813,119 @@
   <footer>
     &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
   </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('edit') !== '1') return;
+
+      document.body.classList.add('edit-mode');
+      const list = document.querySelector('.event-list');
+
+      function enhanceItem(item) {
+        if (item.dataset.editReady) return;
+        item.dataset.editReady = '1';
+
+        const dateEl = item.querySelector('.event-date');
+        const descEl = item.querySelector('.event-description');
+        if (dateEl) dateEl.setAttribute('contenteditable', 'true');
+        if (descEl) descEl.setAttribute('contenteditable', 'true');
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'item-delete-btn';
+        delBtn.textContent = 'Remove';
+        delBtn.addEventListener('click', function () {
+          const label = dateEl ? dateEl.textContent.trim() : 'this item';
+          if (confirm('Remove "' + label + '"?')) {
+            item.remove();
+            updateCount();
+          }
+        });
+        item.appendChild(delBtn);
+      }
+
+      document.querySelectorAll('.event-item').forEach(enhanceItem);
+
+      const toolbar = document.createElement('div');
+      toolbar.id = 'edit-toolbar';
+      toolbar.innerHTML =
+        '<div class="toolbar-status">Edit Mode Active (<span id="event-count"></span> items) &mdash; Click any date or description to edit</div>' +
+        '<div class="toolbar-actions">' +
+          '<button type="button" id="btn-add-event">+ Add Event</button>' +
+          '<button type="button" id="btn-copy-list">Copy Updated HTML</button>' +
+          '<button type="button" id="btn-download-html">Download Updated HTML</button>' +
+        '</div>';
+      document.body.appendChild(toolbar);
+
+      function updateCount() {
+        const countEl = document.getElementById('event-count');
+        if (countEl) countEl.textContent = list.querySelectorAll('.event-item').length;
+      }
+      updateCount();
+
+      function buildCleanHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        const cloneBody = clone.querySelector('body');
+        cloneBody.classList.remove('edit-mode');
+
+        const cloneToolbar = clone.querySelector('#edit-toolbar');
+        if (cloneToolbar) cloneToolbar.remove();
+
+        clone.querySelectorAll('.item-delete-btn').forEach(function (btn) {
+          btn.remove();
+        });
+
+        clone.querySelectorAll('.event-item').forEach(function (item) {
+          item.removeAttribute('data-edit-ready');
+        });
+
+        clone.querySelectorAll('[contenteditable]').forEach(function (el) {
+          el.removeAttribute('contenteditable');
+        });
+
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      document.getElementById('btn-add-event').addEventListener('click', function () {
+        const li = document.createElement('li');
+        li.className = 'event-item';
+        li.innerHTML =
+          '<h3 class="event-date">Month Day, Year</h3>' +
+          '<p class="event-description">Enter event description here.</p>';
+        list.appendChild(li);
+        enhanceItem(li);
+        updateCount();
+        li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        li.querySelector('.event-date').focus();
+      });
+
+      document.getElementById('btn-copy-list').addEventListener('click', async function () {
+        const cleanDoc = buildCleanHtml();
+        const btn = this;
+        try {
+          await navigator.clipboard.writeText(cleanDoc);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied Full HTML!';
+          setTimeout(function () { btn.textContent = orig; }, 2000);
+        } catch (err) {
+          prompt('Copy the updated HTML below:', cleanDoc);
+        }
+      });
+
+      document.getElementById('btn-download-html').addEventListener('click', function () {
+        const cleanDoc = buildCleanHtml();
+        const blob = new Blob([cleanDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'significant-events.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
 </body>
 </html>
