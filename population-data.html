@@ -110,7 +110,7 @@
       background: #fff;
       color: var(--ink);
       font-size: 0.92rem;
-      min-width: 220px;
+      min-width: 240px;
     }
     .data-btn {
       background: var(--navy);
@@ -165,6 +165,14 @@
     table.pop-table tbody tr:hover td {
       background: #f8f5ef;
     }
+    table.pop-table tfoot td,
+    table.pop-table tfoot td:first-child {
+      background: #efeae0;
+      font-weight: 700;
+      color: var(--navy);
+      border-top: 2px solid var(--border);
+      border-bottom: none;
+    }
   </style>
 </head>
 <body>
@@ -190,7 +198,7 @@
 
   <main class="container">
     <h2>Population Data</h2>
-    <p class="lead">Historical population figures for New Brunswick and North Brunswick Township across census and state enumeration years.</p>
+    <p class="lead">Historical population and demographic figures for New Brunswick, North Brunswick Township, and Middlesex County municipalities.</p>
 
     <section class="data-section" aria-labelledby="population-over-time">
       <h3 id="population-over-time">Population Over Time</h3>
@@ -222,7 +230,7 @@
           placeholder="Filter by year (e.g. 1860, 1920, 2020)..."
           aria-label="Filter by year"
         />
-        <button type="button" id="exportCsvBtn" class="data-btn">Download CSV</button>
+        <button type="button" id="exportPopCsvBtn" class="data-btn">Download CSV</button>
       </div>
 
       <div class="table-wrap">
@@ -263,6 +271,73 @@
             <tr><td>2010</td><td>55181</td><td>40742</td></tr>
             <tr><td>2020</td><td>55266</td><td>43905</td></tr>
           </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="data-section" aria-labelledby="demo-1905-middlesex">
+      <h3 id="demo-1905-middlesex">1905 Demographic Data for Middlesex County</h3>
+      <p class="data-meta">Dwellings, families, and population by race and sex across Middlesex County municipalities in 1905[cite: 3].</p>
+
+      <div class="data-toolbar">
+        <input
+          type="search"
+          id="demo1905Search"
+          class="data-search"
+          placeholder="Filter municipality..."
+          aria-label="Filter municipality"
+        />
+        <button type="button" id="exportDemo1905CsvBtn" class="data-btn">Download CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pop-table" id="demo1905Table">
+          <thead>
+            <tr>
+              <th data-col="0">Municipality</th>
+              <th data-col="1">Dwellings</th>
+              <th data-col="2">Families</th>
+              <th data-col="3">Total Pop.</th>
+              <th data-col="4">White_Male</th>
+              <th data-col="5">White_Female</th>
+              <th data-col="6">Black_Male</th>
+              <th data-col="7">Black_Female</th>
+            </tr>
+          </thead>
+          <tbody id="demo1905Body">
+            <tr><td>Cranbury Township</td><td>336</td><td>355</td><td>1465</td><td>658</td><td>671</td><td>75</td><td>61</td></tr>
+            <tr><td>Dunellen Borough</td><td>342</td><td>357</td><td>1517</td><td>765</td><td>732</td><td>11</td><td>9</td></tr>
+            <tr><td>East Brunswick Township</td><td>428</td><td>438</td><td>2025</td><td>1064</td><td>927</td><td>14</td><td>20</td></tr>
+            <tr><td>Helmetta Borough</td><td>90</td><td>110</td><td>575</td><td>308</td><td>264</td><td>1</td><td>2</td></tr>
+            <tr><td>Highland Park Borough</td><td>147</td><td>161</td><td>714</td><td>340</td><td>365</td><td>5</td><td>4</td></tr>
+            <tr><td>Jamesburg Borough</td><td>302</td><td>322</td><td>1350</td><td>640</td><td>701</td><td>0</td><td>9</td></tr>
+            <tr><td>Madison Township</td><td>332</td><td>341</td><td>1582</td><td>870</td><td>687</td><td>18</td><td>7</td></tr>
+            <tr><td>Metuchen Borough</td><td>408</td><td>421</td><td>1907</td><td>877</td><td>936</td><td>47</td><td>47</td></tr>
+            <tr><td>Milltown Borough</td><td>219</td><td>250</td><td>1210</td><td>593</td><td>615</td><td>0</td><td>2</td></tr>
+            <tr><td>Monroe Township</td><td>347</td><td>347</td><td>2023</td><td>1132</td><td>726</td><td>140</td><td>25</td></tr>
+            <tr><td>New Brunswick City</td><td>3611</td><td>4782</td><td>23183</td><td>10548</td><td>11851</td><td>387</td><td>397</td></tr>
+            <tr><td>North Brunswick Township</td><td>207</td><td>216</td><td>929</td><td>488</td><td>430</td><td>5</td><td>6</td></tr>
+            <tr><td>Perth Amboy City</td><td>3275</td><td>4739</td><td>25895</td><td>14319</td><td>11502</td><td>33</td><td>41</td></tr>
+            <tr><td>Piscataway Township</td><td>538</td><td>519</td><td>2767</td><td>1398</td><td>1306</td><td>37</td><td>26</td></tr>
+            <tr><td>Raritan Township</td><td>482</td><td>520</td><td>2612</td><td>1439</td><td>1143</td><td>22</td><td>8</td></tr>
+            <tr><td>Sayreville Township</td><td>804</td><td>814</td><td>4779</td><td>2802</td><td>1967</td><td>7</td><td>3</td></tr>
+            <tr><td>South Amboy Borough</td><td>1289</td><td>1359</td><td>6258</td><td>3171</td><td>3085</td><td>1</td><td>1</td></tr>
+            <tr><td>South Brunswick Township</td><td>535</td><td>558</td><td>2489</td><td>1236</td><td>1094</td><td>104</td><td>55</td></tr>
+            <tr><td>South River Borough</td><td>599</td><td>661</td><td>3585</td><td>2120</td><td>1426</td><td>18</td><td>21</td></tr>
+            <tr><td>Woodbridge Township</td><td>1762</td><td>2159</td><td>10221</td><td>5917</td><td>4241</td><td>31</td><td>32</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td>16053</td>
+              <td>19429</td>
+              <td>97086</td>
+              <td>50685</td>
+              <td>44669</td>
+              <td>956</td>
+              <td>776</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     </section>
@@ -506,73 +581,104 @@
         });
       }
 
-      const table = document.getElementById("popOverTimeTable");
-      const tbody = document.getElementById("popOverTimeBody");
-      const searchInput = document.getElementById("popSearch");
-      const exportBtn = document.getElementById("exportCsvBtn");
-      if (!table || !tbody) return;
+      function wireSortableTable(tableId, tbodyId, searchId, exportId, filename, missingDashAsEmpty) {
+        const table = document.getElementById(tableId);
+        const tbody = document.getElementById(tbodyId);
+        const searchInput = document.getElementById(searchId);
+        const exportBtn = document.getElementById(exportId);
+        if (!table || !tbody) return;
 
-      let sortCol = null;
-      let sortAsc = true;
+        let sortCol = null;
+        let sortAsc = true;
 
-      table.querySelectorAll("thead th").forEach((th) => {
-        th.addEventListener("click", () => {
-          const colIdx = Number(th.getAttribute("data-col"));
-          sortAsc = sortCol === colIdx ? !sortAsc : true;
-          sortCol = colIdx;
+        table.querySelectorAll("thead th").forEach((th) => {
+          th.addEventListener("click", () => {
+            const colIdx = Number(th.getAttribute("data-col"));
+            sortAsc = sortCol === colIdx ? !sortAsc : colIdx === 0;
+            sortCol = colIdx;
 
-          const rows = Array.from(tbody.querySelectorAll("tr"));
-          rows.sort((a, b) => {
-            const aRaw = a.cells[colIdx].textContent.trim();
-            const bRaw = b.cells[colIdx].textContent.trim();
-            const aNum = Number(aRaw.replace(/[^0-9.-]/g, ""));
-            const bNum = Number(bRaw.replace(/[^0-9.-]/g, ""));
-            const aMissing = aRaw === "—" || aRaw === "" || Number.isNaN(aNum);
-            const bMissing = bRaw === "—" || bRaw === "" || Number.isNaN(bNum);
-            if (aMissing && bMissing) return 0;
-            if (aMissing) return sortAsc ? 1 : -1;
-            if (bMissing) return sortAsc ? -1 : 1;
-            return sortAsc ? aNum - bNum : bNum - aNum;
-          });
-          rows.forEach((r) => tbody.appendChild(r));
-        });
-      });
-
-      if (searchInput) {
-        searchInput.addEventListener("input", () => {
-          const q = searchInput.value.trim().toLowerCase();
-          Array.from(tbody.querySelectorAll("tr")).forEach((tr) => {
-            const yearText = tr.cells[0].textContent.trim().toLowerCase();
-            tr.style.display = !q || yearText.includes(q) ? "" : "none";
+            const rows = Array.from(tbody.querySelectorAll("tr"));
+            rows.sort((a, b) => {
+              const aRaw = a.cells[colIdx].textContent.trim();
+              const bRaw = b.cells[colIdx].textContent.trim();
+              if (colIdx === 0 && tableId === "demo1905Table") {
+                return sortAsc ? aRaw.localeCompare(bRaw) : bRaw.localeCompare(aRaw);
+              }
+              const aNum = Number(aRaw.replace(/[^0-9.-]/g, ""));
+              const bNum = Number(bRaw.replace(/[^0-9.-]/g, ""));
+              const aMissing = aRaw === "—" || aRaw === "" || Number.isNaN(aNum);
+              const bMissing = bRaw === "—" || bRaw === "" || Number.isNaN(bNum);
+              if (aMissing && bMissing) return 0;
+              if (aMissing) return sortAsc ? 1 : -1;
+              if (bMissing) return sortAsc ? -1 : 1;
+              return sortAsc ? aNum - bNum : bNum - aNum;
+            });
+            rows.forEach((r) => tbody.appendChild(r));
           });
         });
+
+        if (searchInput) {
+          searchInput.addEventListener("input", () => {
+            const q = searchInput.value.trim().toLowerCase();
+            Array.from(tbody.querySelectorAll("tr")).forEach((tr) => {
+              const firstCol = tr.cells[0].textContent.trim().toLowerCase();
+              tr.style.display = !q || firstCol.includes(q) ? "" : "none";
+            });
+          });
+        }
+
+        if (exportBtn) {
+          exportBtn.addEventListener("click", () => {
+            const headers = Array.from(table.querySelectorAll("thead th")).map((th) =>
+              `"${th.textContent.trim().replace(/"/g, '""')}"`
+            );
+            const allRows = [
+              ...Array.from(tbody.querySelectorAll("tr")),
+              ...Array.from(table.querySelectorAll("tfoot tr"))
+            ];
+            const csvLines = [
+              headers.join(","),
+              ...allRows.map((tr) =>
+                Array.from(tr.cells)
+                  .map((td, idx) => {
+                    const val = td.textContent.trim();
+                    if (missingDashAsEmpty && val === "—") return "";
+                    if (idx === 0 && tableId === "demo1905Table") {
+                      return `"${val.replace(/"/g, '""')}"`;
+                    }
+                    return val.replace(/,/g, "");
+                  })
+                  .join(",")
+              )
+            ];
+            const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+          });
+        }
       }
 
-      if (exportBtn) {
-        exportBtn.addEventListener("click", () => {
-          const headers = Array.from(table.querySelectorAll("thead th")).map((th) =>
-            `"${th.textContent.trim().replace(/"/g, '""')}"`
-          );
-          const csvLines = [
-            headers.join(","),
-            ...Array.from(tbody.querySelectorAll("tr")).map((tr) =>
-              Array.from(tr.cells)
-                .map((td) => {
-                  const val = td.textContent.trim();
-                  return val === "—" ? "" : val.replace(/,/g, "");
-                })
-                .join(",")
-            )
-          ];
-          const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "population-over-time-new-brunswick-north-brunswick.csv";
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-      }
+      wireSortableTable(
+        "popOverTimeTable",
+        "popOverTimeBody",
+        "popSearch",
+        "exportPopCsvBtn",
+        "population-over-time-new-brunswick-north-brunswick.csv",
+        true
+      );
+
+      wireSortableTable(
+        "demo1905Table",
+        "demo1905Body",
+        "demo1905Search",
+        "exportDemo1905CsvBtn",
+        "middlesex-county-1905-demographics.csv",
+        false
+      );
     })();
   </script>
 </body>
