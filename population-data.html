@@ -26,6 +26,75 @@
       color: var(--ink);
       line-height: 1.6;
     }
+    .chart-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem 1rem 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .chart-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.5rem;
+    }
+    .chart-title {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #6b7280;
+      text-align: center;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+      color: #374151;
+    }
+    .chart-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .chart-swatch {
+      width: 14px;
+      height: 5px;
+      border-radius: 1px;
+      display: inline-block;
+    }
+    .chart-swatch-nb {
+      background: #ea4335;
+    }
+    .chart-swatch-nob {
+      background: #4285f4;
+    }
+    .pop-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .chart-tooltip {
+      position: absolute;
+      display: none;
+      pointer-events: none;
+      background: rgba(17, 24, 39, 0.94);
+      color: #ffffff;
+      padding: 0.45rem 0.65rem;
+      border-radius: 4px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      z-index: 5;
+      white-space: nowrap;
+    }
     .data-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -127,6 +196,24 @@
       <h3 id="population-over-time">Population Over Time</h3>
       <p class="data-meta">New Brunswick was once considered a part of North Brunswick Township until 1860, when the census numbers begin to show separate figures for New Brunswick.</p>
 
+      <div class="chart-card" id="popChartCard">
+        <div class="chart-header">
+          <h4 class="chart-title">New Brunswick/North Brunswick Population Over Time</h4>
+          <div class="chart-legend" aria-hidden="true">
+            <span class="chart-legend-item"><span class="chart-swatch chart-swatch-nob"></span>North Brunswick</span>
+            <span class="chart-legend-item"><span class="chart-swatch chart-swatch-nb"></span>New Brunswick</span>
+          </div>
+        </div>
+        <svg
+          id="popOverTimeChart"
+          class="pop-chart-svg"
+          viewBox="0 0 880 420"
+          role="img"
+          aria-label="Line graph showing New Brunswick and North Brunswick population over time from 1790 to 2020"
+        ></svg>
+        <div class="chart-tooltip" id="popChartTooltip"></div>
+      </div>
+
       <div class="data-toolbar">
         <input
           type="search"
@@ -187,6 +274,238 @@
 
   <script>
     (function () {
+      const popSeries = [
+        { year: 1790, nb: null, nob: 2312 },
+        { year: 1810, nb: null, nob: 3980 },
+        { year: 1820, nb: null, nob: 4275 },
+        { year: 1830, nb: null, nob: 5274 },
+        { year: 1840, nb: null, nob: 5866 },
+        { year: 1850, nb: null, nob: 10019 },
+        { year: 1860, nb: 11256, nob: 1045 },
+        { year: 1870, nb: 15058, nob: 1124 },
+        { year: 1875, nb: 16660, nob: 1155 },
+        { year: 1880, nb: 17166, nob: 1251 },
+        { year: 1885, nb: 18258, nob: 1272 },
+        { year: 1890, nb: 18603, nob: 1288 },
+        { year: 1895, nb: 19910, nob: 1394 },
+        { year: 1900, nb: 20006, nob: 847 },
+        { year: 1905, nb: 23133, nob: 929 },
+        { year: 1910, nb: 23388, nob: 990 },
+        { year: 1920, nb: 32779, nob: 1399 },
+        { year: 1930, nb: 34555, nob: 3622 },
+        { year: 1940, nb: 33180, nob: 4562 },
+        { year: 1950, nb: 38811, nob: 6450 },
+        { year: 1960, nb: 40139, nob: 10099 },
+        { year: 1970, nb: 41885, nob: 16691 },
+        { year: 1980, nb: 41442, nob: 22220 },
+        { year: 1990, nb: 41711, nob: 31287 },
+        { year: 2000, nb: 48573, nob: 36287 },
+        { year: 2010, nb: 55181, nob: 40742 },
+        { year: 2020, nb: 55266, nob: 43905 }
+      ];
+
+      const svg = document.getElementById("popOverTimeChart");
+      const tooltip = document.getElementById("popChartTooltip");
+      const chartCard = document.getElementById("popChartCard");
+
+      if (svg) {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const width = 880;
+        const height = 420;
+        const margin = { top: 18, right: 16, bottom: 44, left: 76 };
+        const plotW = width - margin.left - margin.right;
+        const plotH = height - margin.top - margin.bottom;
+
+        const minYear = 1785;
+        const maxYear = 2025;
+        const maxPop = 60000;
+
+        function xForYear(year) {
+          return margin.left + ((year - minYear) / (maxYear - minYear)) * plotW;
+        }
+
+        function yForPop(pop) {
+          return margin.top + plotH - (pop / maxPop) * plotH;
+        }
+
+        function createEl(tag, attrs = {}) {
+          const el = document.createElementNS(SVG_NS, tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+          }
+          return el;
+        }
+
+        [0, 20000, 40000, 60000].forEach((val) => {
+          const y = yForPop(val);
+          const isZero = val === 0;
+          svg.appendChild(createEl("line", {
+            x1: margin.left,
+            y1: y,
+            x2: width - margin.right,
+            y2: y,
+            stroke: isZero ? "#374151" : "#d1d5db",
+            "stroke-width": isZero ? "1.5" : "1"
+          }));
+
+          const label = createEl("text", {
+            x: margin.left - 10,
+            y: y + 4,
+            "text-anchor": "end",
+            "font-family": "system-ui, -apple-system, sans-serif",
+            "font-size": "13",
+            fill: "#1f2937"
+          });
+          label.textContent = String(val);
+          svg.appendChild(label);
+        });
+
+        [1800, 1850, 1900, 1950, 2000].forEach((yr) => {
+          const x = xForYear(yr);
+          svg.appendChild(createEl("line", {
+            x1: x,
+            y1: margin.top,
+            x2: x,
+            y2: margin.top + plotH,
+            stroke: "#d1d5db",
+            "stroke-width": "1"
+          }));
+
+          const label = createEl("text", {
+            x: x,
+            y: margin.top + plotH + 24,
+            "text-anchor": "middle",
+            "font-family": "system-ui, -apple-system, sans-serif",
+            "font-size": "13",
+            fill: "#1f2937"
+          });
+          label.textContent = String(yr);
+          svg.appendChild(label);
+        });
+
+        const nobPoints = popSeries
+          .filter((d) => d.nob !== null)
+          .map((d) => `${xForYear(d.year).toFixed(1)},${yForPop(d.nob).toFixed(1)}`)
+          .join(" ");
+
+        svg.appendChild(createEl("polyline", {
+          fill: "none",
+          stroke: "#4285f4",
+          "stroke-width": "3",
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round",
+          points: nobPoints
+        }));
+
+        const nbPoints = popSeries
+          .filter((d) => d.nb !== null)
+          .map((d) => `${xForYear(d.year).toFixed(1)},${yForPop(d.nb).toFixed(1)}`)
+          .join(" ");
+
+        svg.appendChild(createEl("polyline", {
+          fill: "none",
+          stroke: "#ea4335",
+          "stroke-width": "3",
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round",
+          points: nbPoints
+        }));
+
+        const hoverGuide = createEl("line", {
+          y1: margin.top,
+          y2: margin.top + plotH,
+          stroke: "#6b7280",
+          "stroke-width": "1",
+          "stroke-dasharray": "4 4",
+          visibility: "hidden"
+        });
+        svg.appendChild(hoverGuide);
+
+        const nbDot = createEl("circle", {
+          r: "4.5",
+          fill: "#ea4335",
+          stroke: "#ffffff",
+          "stroke-width": "1.5",
+          visibility: "hidden"
+        });
+        const nobDot = createEl("circle", {
+          r: "4.5",
+          fill: "#4285f4",
+          stroke: "#ffffff",
+          "stroke-width": "1.5",
+          visibility: "hidden"
+        });
+        svg.appendChild(nobDot);
+        svg.appendChild(nbDot);
+
+        const hitOverlay = createEl("rect", {
+          x: margin.left,
+          y: margin.top,
+          width: plotW,
+          height: plotH,
+          fill: "transparent",
+          cursor: "crosshair"
+        });
+        svg.appendChild(hitOverlay);
+
+        hitOverlay.addEventListener("pointermove", (e) => {
+          const rect = svg.getBoundingClientRect();
+          const svgX = ((e.clientX - rect.left) / rect.width) * width;
+          const hoverYear = minYear + ((svgX - margin.left) / plotW) * (maxYear - minYear);
+
+          let nearest = popSeries[0];
+          let minDist = Math.abs(popSeries[0].year - hoverYear);
+          for (const d of popSeries) {
+            const dist = Math.abs(d.year - hoverYear);
+            if (dist < minDist) {
+              minDist = dist;
+              nearest = d;
+            }
+          }
+
+          const nx = xForYear(nearest.year);
+          hoverGuide.setAttribute("x1", nx);
+          hoverGuide.setAttribute("x2", nx);
+          hoverGuide.setAttribute("visibility", "visible");
+
+          if (nearest.nb !== null) {
+            nbDot.setAttribute("cx", nx);
+            nbDot.setAttribute("cy", yForPop(nearest.nb));
+            nbDot.setAttribute("visibility", "visible");
+          } else {
+            nbDot.setAttribute("visibility", "hidden");
+          }
+
+          if (nearest.nob !== null) {
+            nobDot.setAttribute("cx", nx);
+            nobDot.setAttribute("cy", yForPop(nearest.nob));
+            nobDot.setAttribute("visibility", "visible");
+          } else {
+            nobDot.setAttribute("visibility", "hidden");
+          }
+
+          if (tooltip && chartCard) {
+            const cardRect = chartCard.getBoundingClientRect();
+            const leftPx = e.clientX - cardRect.left + 12;
+            const topPx = e.clientY - cardRect.top - 10;
+            tooltip.innerHTML =
+              `<strong>${nearest.year}</strong><br>` +
+              `New Brunswick: ${nearest.nb !== null ? nearest.nb.toLocaleString() : "—"}<br>` +
+              `North Brunswick: ${nearest.nob !== null ? nearest.nob.toLocaleString() : "—"}`;
+            tooltip.style.display = "block";
+            tooltip.style.left = `${Math.min(leftPx, chartCard.clientWidth - 170)}px`;
+            tooltip.style.top = `${Math.max(8, topPx)}px`;
+          }
+        });
+
+        hitOverlay.addEventListener("pointerleave", () => {
+          hoverGuide.setAttribute("visibility", "hidden");
+          nbDot.setAttribute("visibility", "hidden");
+          nobDot.setAttribute("visibility", "hidden");
+          if (tooltip) tooltip.style.display = "none";
+        });
+      }
+
       const table = document.getElementById("popOverTimeTable");
       const tbody = document.getElementById("popOverTimeBody");
       const searchInput = document.getElementById("popSearch");
