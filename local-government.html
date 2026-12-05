@@ -169,56 +169,6 @@
         width: 180px;
       }
     }
-    .subpage-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-    .subpage-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .subpage-card:hover,
-    .subpage-card:focus-visible {
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      transform: translateY(-2px);
-      outline: none;
-    }
-    .subpage-card-img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      border-bottom: 1px solid var(--border);
-    }
-    .subpage-card-body {
-      padding: 1.15rem 1.25rem;
-    }
-    .subpage-card-title {
-      margin: 0 0 0.35rem;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .subpage-card:hover .subpage-card-title {
-      color: var(--accent);
-    }
-    .subpage-card-desc {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--ink);
-      line-height: 1.5;
-    }
   </style>
 </head>
 <body>
@@ -246,32 +196,6 @@
   <main class="container">
     <h2>Local Government</h2>
 
-    <div class="subpage-grid">
-      <a class="subpage-card" href="/city-leaders.html">
-        <img
-          class="subpage-card-img"
-          src="/images/mayor-cahill-speaking.jpg"
-          alt="Mayor James M. Cahill speaking at a podium"
-        />
-        <div class="subpage-card-body">
-          <h3 class="subpage-card-title">City Leaders</h3>
-          <p class="subpage-card-desc">Explore New Brunswick's Colonial Mayors, Common Council Presidents, and Mayors from 1730 to the present.</p>
-        </div>
-      </a>
-
-      <a class="subpage-card" href="/election-results.html">
-        <img
-          class="subpage-card-img"
-          src="/images/vote-results.png"
-          alt="Historical newspaper tally of New Brunswick Commission election results"
-        />
-        <div class="subpage-card-body">
-          <h3 class="subpage-card-title">Election Results</h3>
-          <p class="subpage-card-desc">Browse historical vote totals, margins, and primary and general election results from 1873 through 2026.</p>
-        </div>
-      </a>
-    </div>
-
 <section class="gov-section" aria-labelledby="forms-of-government">
       <h3 id="forms-of-government">Forms of Government</h3>
       <p>The leaders of New Brunswick have not always been elected. In the early years of the city, its leaders were selected by the British monarchy.</p>
@@ -287,3 +211,4 @@
   </footer>
 </body>
 </html>
+```[cite: 12]
