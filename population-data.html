@@ -86,6 +86,7 @@
     }
     .chart-card {
       position: relative;
+      max-width: 1024px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -192,6 +193,12 @@
       border-radius: 4px;
       background: #fff;
     }
+    .table-wrap-1024 {
+      max-width: 1024px;
+    }
+    .table-wrap-500 {
+      max-width: 500px;
+    }
     table.pop-table {
       width: 100%;
       border-collapse: collapse;
@@ -270,7 +277,7 @@
 
       <div class="chart-card" id="popChartCard">
         <div class="chart-header">
-          <h4 class="chart-title">New Brunswick/North Brunswick Population Over Time</h4>
+          <h4 class="chart-title">New Brunswick, North Brunswick &amp; Franklin Population Over Time</h4>
           <div class="chart-legend" aria-hidden="true">
             <span class="chart-legend-item"><span class="chart-swatch chart-swatch-nb"></span>New Brunswick</span>
             <span class="chart-legend-item"><span class="chart-swatch chart-swatch-nob"></span>North Brunswick</span>
@@ -298,7 +305,7 @@
         <button type="button" id="exportPopCsvBtn" class="data-btn">Download CSV</button>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap table-wrap-1024">
         <table class="pop-table" id="popOverTimeTable">
           <thead>
             <tr>
@@ -326,18 +333,18 @@
             <tr><td>1895</td><td>19,910</td><td>1,394</td><td>2,378</td></tr>
             <tr><td>1900</td><td>20,006</td><td>847</td><td>2,398</td></tr>
             <tr><td>1905</td><td>23,133</td><td>929</td><td>2,305</td></tr>
-            <tr><td>1910</td><td>23,388</td><td>990</td><td>—</td></tr>
-            <tr><td>1920</td><td>32,779</td><td>1,399</td><td>—</td></tr>
-            <tr><td>1930</td><td>34,555</td><td>3,622</td><td>—</td></tr>
-            <tr><td>1940</td><td>33,180</td><td>4,562</td><td>—</td></tr>
-            <tr><td>1950</td><td>38,811</td><td>6,450</td><td>—</td></tr>
-            <tr><td>1960</td><td>40,139</td><td>10,099</td><td>—</td></tr>
-            <tr><td>1970</td><td>41,885</td><td>16,691</td><td>—</td></tr>
-            <tr><td>1980</td><td>41,442</td><td>22,220</td><td>—</td></tr>
-            <tr><td>1990</td><td>41,711</td><td>31,287</td><td>—</td></tr>
-            <tr><td>2000</td><td>48,573</td><td>36,287</td><td>—</td></tr>
-            <tr><td>2010</td><td>55,181</td><td>40,742</td><td>—</td></tr>
-            <tr><td>2020</td><td>55,266</td><td>43,905</td><td>—</td></tr>
+            <tr><td>1910</td><td>23,388</td><td>990</td><td>2,395</td></tr>
+            <tr><td>1920</td><td>32,779</td><td>1,399</td><td>2,955</td></tr>
+            <tr><td>1930</td><td>34,555</td><td>3,622</td><td>5,675</td></tr>
+            <tr><td>1940</td><td>33,180</td><td>4,562</td><td>5,912</td></tr>
+            <tr><td>1950</td><td>38,811</td><td>6,450</td><td>9,601</td></tr>
+            <tr><td>1960</td><td>40,139</td><td>10,099</td><td>19,858</td></tr>
+            <tr><td>1970</td><td>41,885</td><td>16,691</td><td>30,389</td></tr>
+            <tr><td>1980</td><td>41,442</td><td>22,220</td><td>31,358</td></tr>
+            <tr><td>1990</td><td>41,711</td><td>31,287</td><td>42,780</td></tr>
+            <tr><td>2000</td><td>48,573</td><td>36,287</td><td>50,903</td></tr>
+            <tr><td>2010</td><td>55,181</td><td>40,742</td><td>62,300</td></tr>
+            <tr><td>2020</td><td>55,266</td><td>43,905</td><td>68,364</td></tr>
           </tbody>
         </table>
       </div>
@@ -527,7 +534,7 @@
         <button type="button" id="exportCensus1919CsvBtn" class="data-btn">Download CSV</button>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap table-wrap-500">
         <table class="pop-table" id="census1919Table">
           <thead>
             <tr>
@@ -681,18 +688,18 @@
         { year: 1895, nb: 19910, nob: 1394, franklin: 2378 },
         { year: 1900, nb: 20006, nob: 847, franklin: 2398 },
         { year: 1905, nb: 23133, nob: 929, franklin: 2305 },
-        { year: 1910, nb: 23388, nob: 990, franklin: null },
-        { year: 1920, nb: 32779, nob: 1399, franklin: null },
-        { year: 1930, nb: 34555, nob: 3622, franklin: null },
-        { year: 1940, nb: 33180, nob: 4562, franklin: null },
-        { year: 1950, nb: 38811, nob: 6450, franklin: null },
-        { year: 1960, nb: 40139, nob: 10099, franklin: null },
-        { year: 1970, nb: 41885, nob: 16691, franklin: null },
-        { year: 1980, nb: 41442, nob: 22220, franklin: null },
-        { year: 1990, nb: 41711, nob: 31287, franklin: null },
-        { year: 2000, nb: 48573, nob: 36287, franklin: null },
-        { year: 2010, nb: 55181, nob: 40742, franklin: null },
-        { year: 2020, nb: 55266, nob: 43905, franklin: null }
+        { year: 1910, nb: 23388, nob: 990, franklin: 2395 },
+        { year: 1920, nb: 32779, nob: 1399, franklin: 2955 },
+        { year: 1930, nb: 34555, nob: 3622, franklin: 5675 },
+        { year: 1940, nb: 33180, nob: 4562, franklin: 5912 },
+        { year: 1950, nb: 38811, nob: 6450, franklin: 9601 },
+        { year: 1960, nb: 40139, nob: 10099, franklin: 19858 },
+        { year: 1970, nb: 41885, nob: 16691, franklin: 30389 },
+        { year: 1980, nb: 41442, nob: 22220, franklin: 31358 },
+        { year: 1990, nb: 41711, nob: 31287, franklin: 42780 },
+        { year: 2000, nb: 48573, nob: 36287, franklin: 50903 },
+        { year: 2010, nb: 55181, nob: 40742, franklin: 62300 },
+        { year: 2020, nb: 55266, nob: 43905, franklin: 68364 }
       ];
 
       const svg = document.getElementById("popOverTimeChart");
@@ -709,7 +716,7 @@
 
         const minYear = 1785;
         const maxYear = 2025;
-        const maxPop = 60000;
+        const maxPop = 80000;
 
         function xForYear(year) {
           return margin.left + ((year - minYear) / (maxYear - minYear)) * plotW;
@@ -727,7 +734,7 @@
           return el;
         }
 
-        [0, 20000, 40000, 60000].forEach((val) => {
+        [0, 20000, 40000, 60000, 80000].forEach((val) => {
           const y = yForPop(val);
           const isZero = val === 0;
           svg.appendChild(createEl("line", {
@@ -1043,4 +1050,4 @@
   </script>
 </body>
 </html>
-```[cite: 9, 10]
+```[cite: 8]
