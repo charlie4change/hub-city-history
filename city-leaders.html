@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Leaders — Hub City History</title>
+  <link rel="stylesheet" href="/styles.css" />
+<style>
+    .gov-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .gov-section > h3 {
+      margin: 0 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--navy);
+      font-size: 1.45rem;
+    }
+    .era-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 0.9rem;
+      overflow: hidden;
+    }
+    .era-group:last-child {
+      margin-bottom: 0;
+    }
+    .era-group summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.95rem 1.25rem;
+      background: #efeae0;
+      color: var(--navy);
+      font-size: 1.18rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+      user-select: none;
+    }
+    .era-group summary::-webkit-details-marker {
+      display: none;
+    }
+    .era-group summary::after {
+      content: "+";
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .era-group[open] summary {
+      border-bottom-color: var(--border);
+    }
+    .era-group[open] summary::after {
+      content: "−";
+    }
+    .era-group summary:hover {
+      background: #e7e0d2;
+    }
+    .era-content {
+      padding: 1.15rem 1.25rem;
+    }
+    .leader-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .leader-item {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .leader-item:first-child {
+      padding-top: 0;
+    }
+    .leader-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .leader-item.has-photo {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .leader-photo {
+      width: 150px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+    .leader-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .leader-name {
+      margin: 0 0 0.15rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .leader-years {
+      display: block;
+      margin: 0 0 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .leader-notes {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .election-table-wrap {
+      max-width: 750px;
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ffffff;
+    }
+    table.election-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    table.election-table th,
+    table.election-table td {
+      padding: 0.45rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    table.election-table th {
+      background: #efeae0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    table.election-table th:first-child,
+    table.election-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    table.election-table tbody tr.elected td {
+      background: #f4f7f2;
+      font-weight: 700;
+    }
+    table.election-table tbody tr:hover td {
+      background: #f8f5ef;
+    }
+    @media (max-width: 640px) {
+      .leader-item.has-photo {
+        flex-direction: column;
+      }
+      .leader-photo {
+        width: 180px;
+      }
+    }
+    .leader-item[id] {
+      scroll-margin-top: 1.25rem;
+    }
+    .leader-item[id]:target {
+      background: #faf6ed;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+      border-radius: 4px;
+    }
+    .leader-notes a,
+    table.election-table td a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 2px;
+    }
+    .leader-notes a:hover,
+    table.election-table td a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+<header>
+    <div class="container">
+      <h1><a href="/">Hub City History</a></h1>
+      <p>The Rich History of the City of New Brunswick, New Jersey</p>
+    </div>
+  </header>
+
+<nav>
+    <div class="container">
+      <a href="/oldest-buildings.html">Oldest Buildings</a>
+      <a href="/significant-events.html">Significant Events</a>
+      <a class="active" href="/local-government.html">Local Government</a>
+      <a href="/school-system.html">School System</a>
+      <a href="/parking-authority.html">Parking Authority</a>
+      <a href="/housing-authority.html">Housing Authority</a>
+      <a href="/rutgers-university.html">Rutgers University</a>
+      <a href="/population-data.html">Population Data</a>
+      <a href="/resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h2>City Leaders</h2>
+    <p class="lead"><a href="/local-government.html">&larr; Back to Local Government</a></p>
+
+<section class="gov-section" aria-labelledby="city-leaders">
+      <h3 id="city-leaders">Mayors</h3>
+
+      <details class="era-group" open>
+        <summary>Colonial Mayors (1730–1784)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="thomas-farmer" class="leader-item">
+              <h4 class="leader-name">Thomas Farmer</h4>
+              <span class="leader-years">1730–1747</span>
+              <p class="leader-notes">Thomas Farmer was the first mayor of New Brunswick, appointed under the royal charter granted December 30, 1730 by Colonel John Montgomerie, the colonial governor of New York and New Jersey. Farmer served for over 16 years, until mid-1747.</p>
+            </li>
+            <li id="james-hude" class="leader-item">
+              <h4 class="leader-name">James Hude</h4>
+              <span class="leader-years">1747–1762</span>
+              <p class="leader-notes">After more than 16 years as the city's recorder, James Hude was appointed the mayor by order of the colonial governor of New Jersey, Jonathan Belcher, in August 1747. He died in office in November 1762.</p>
+            </li>
+            <li id="william-ouke" class="leader-item">
+              <h4 class="leader-name">William Ouke</h4>
+              <span class="leader-years">1762–1778</span>
+              <p class="leader-notes">As the city's recorder, Ouke took over as mayor after the death of James Hude, and was installed as mayor under the city's second royal charter, which was dated February 12, 1763. Ouke died in office after a combined 42 years as alderman, recorder, or mayor.</p>
+            </li>
+            <li id="william-harrison" class="leader-item">
+              <h4 class="leader-name">William Harrison</h4>
+              <span class="leader-years">1778–1784</span>
+              <p class="leader-notes">Harrison took over as mayor after the death of William Ouke, and was the last colonial mayor of New Brunswick. His term ended when New Jersey granted New Brunswick's state charter on September 30, 1784.</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>Common Council Presidents (1784–1801)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="azariah-dunham" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Azariah_Dunham.jpg"
+                alt="Portrait of Azariah Dunham, President of New Brunswick Common Council (1784–1790)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Azariah Dunham</h4>
+                <span class="leader-years">1784–1790</span>
+                <p class="leader-notes">Formerly a member of the Continental Congress and the General Assembly, Dunham became the first president of New Brunswick Common Council under the state charter. Died in office January 22, 1790.</p>
+              </div>
+            </li>
+            <li id="john-schureman" class="leader-item">
+              <h4 class="leader-name">John Schureman</h4>
+              <span class="leader-years">1790–1793</span>
+              <p class="leader-notes">Chosen to replace Azariah Dunham as President of the New Brunswick Common Council after his death.</p>
+            </li>
+            <li id="lewis-ford-dunham" class="leader-item">
+              <h4 class="leader-name">Lewis Ford Dunham</h4>
+              <span class="leader-years">1793–1794</span>
+              <p class="leader-notes">The son of former mayor Azariah Dunham, Dr. Lewis Ford Dunham was a surgeon in the American Army and went on to be lead the State Medical Society from 1791-1816.</p>
+            </li>
+            <li id="john-bubenheim-bayard" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_Bayard.jpg"
+                alt="Portrait of John Bubenheim Bayard, President of New Brunswick Common Council (1794–1796)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John Bubenheim Bayard</h4>
+                <span class="leader-years">1794–1796</span>
+                <p class="leader-notes">Served as a Colonel in Continental Army during the Revolutionary War. Bayard was also a member of the Continental Congress and Speaker of the Pennsylvania Assembly before relocating to New Brunswick in 1788. In 1794, he was chosen to replace Lewis Dunham as the president of New Brunswick Common Council. He went on to become a judge in the Court of Common Pleas.</p>
+              </div>
+            </li>
+            <li id="abraham-schuyler" class="leader-item">
+              <h4 class="leader-name">Abraham Schuyler</h4>
+              <span class="leader-years">1796–1801</span>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>Five-Year Term Mayors (1801–1838)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="james-schureman" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/James_Schureman.jpg"
+                alt="Portrait of James Schureman, Mayor of New Brunswick (1801–1813)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">James Schureman</h4>
+                <span class="leader-years">1801–1813</span>
+                <p class="leader-notes">Son of former council president of New Brunswick John Schureman, James Schureman was born in the city. A second Lt. in the Revolutionary War, James Schureman became a merchant and trustee of his alma mater Queen’s College (today known as Rutgers University). He was a member of the Provincial Congress of New Jersey in 1786, a member of the Continental Congress from 1786-88. He also served as one of the city's first representatives in the United States Congress from 1789-1791, and again from 1797-1799, before becoming US Senator in 1799. James Schureman was appointed to serve as mayor by the New Jersey Legislature under the 1801 charter. He resigned on November 12, 1813 and once again returned to the House of Representatives. He would again return to the mayor role from 1821-1824.</p>
+              </div>
+            </li>
+            <li id="james-bennett" class="leader-item">
+              <h4 class="leader-name">James Bennett</h4>
+              <span class="leader-years">1813–1821</span>
+              <p class="leader-notes">James Bennett had a tavern on Queen Street, and was appointed to replace James Schureman after his resignation. Bennett died in office on January 21, 1821.</p>
+            </li>
+            <li id="james-schureman-1821" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/James_Schureman.jpg"
+                alt="Portrait of James Schureman, Mayor of New Brunswick (1821–1824)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">James Schureman</h4>
+                <span class="leader-years">1821–1824</span>
+                <p class="leader-notes">Schureman was appointed mayor for the second time following the death of James Bennett. Previously served as mayor from 1801-1813. Schureman died in office on January 22, 1824.</p>
+              </div>
+            </li>
+            <li id="augustus-r-taylor" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Augustus_R_Taylor.jpg"
+                alt="Portrait of Augustus R. Taylor, Mayor of New Brunswick (1824–1829)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Augustus R. Taylor</h4>
+                <span class="leader-years">1824–1829</span>
+                <p class="leader-notes">Born in New Brunswick, Taylor attended Queen’s College (now known as Rutgers University), and studied medicine at the University of Pennsylvania. He was twice Mayor, but did not live to complete his second tenure of office. Taylor was a physician who took over as acting mayor after the death of James Schureman. He was officially appointed on November 19, 1824.</p>
+              </div>
+            </li>
+            <li id="cornelius-low-hardenbergh" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Cornelius_Low_Hardenbergh.jpg"
+                alt="Portrait of Cornelius Low Hardenbergh, Mayor of New Brunswick (1829–1838)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Cornelius Low Hardenbergh</h4>
+                <span class="leader-years">1829–1838</span>
+                <p class="leader-notes">A lawyer, professor, and President of the Bank of New Brunswick, Low Hardenbergh also served as a Trustee at his alma mater, Rutgers College, from 1815-60, and in the NJ State Assembly during 1835.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>One-Year Term Mayors (1838–1863)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="augustus-r-taylor-1838" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Augustus_R_Taylor.jpg"
+                alt="Portrait of Augustus R. Taylor, Mayor of New Brunswick (1838–1840)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Augustus R. Taylor</h4>
+                <span class="leader-years">1838–1840</span>
+                <p class="leader-notes">Elected in 1838 and re-elected in 1839. Previously served as Mayor from 1824 to 1829. He was the first mayor to serve after the term was changed from five years to one year.</p>
+              </div>
+            </li>
+            <li id="david-w-vail" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/David_W_Vail.jpg"
+                alt="Portrait of David W. Vail, Mayor of New Brunswick (1840–1841)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">David W. Vail</h4>
+                <span class="leader-years">1840–1841</span>
+                <p class="leader-notes">Elected in 1840.</p>
+              </div>
+            </li>
+            <li id="littleton-kirkpatrick" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Lyttleton_Kirkpatrick.jpg"
+                alt="Portrait of Littleton Kirkpatrick, Mayor of New Brunswick (1841–1842)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Littleton Kirkpatrick</h4>
+                <span class="leader-years">1841–1842</span>
+                <p class="leader-notes">Elected in 1841. A former surrogate Middlesex County, Kirkpatrick defeated incumbent Mayor David W. Vail at the annual town meeting by a vote of 358-304. Kirkpatrick was the grandson of John Bubenheim Bayard, former president of New Brunswick, and went on to be elected to the US Congress, where he served from 1843-1845. His brother John Bayard Kirkpatrick would serve as mayor from 1857-1858.</p>
+              </div>
+            </li>
+            <li id="fitz-randolph-smith" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Dr_Fitz_Randolph_Smith.jpg"
+                alt="Portrait of Fitz-Randolph Smith, Mayor of New Brunswick (1842–1843)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Fitz-Randolph Smith</h4>
+                <span class="leader-years">1842–1843</span>
+                <p class="leader-notes">Elected in 1842.</p>
+              </div>
+            </li>
+            <li id="john-acken" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_Acken.jpg"
+                alt="Portrait of John Acken, Mayor of New Brunswick (1843–1845)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John Acken</h4>
+                <span class="leader-years">1843–1845</span>
+                <p class="leader-notes">Elected in 1843 and re-elected in 1844.</p>
+              </div>
+            </li>
+            <li id="william-h-leupp" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/William_H_Leupp.jpg"
+                alt="Portrait of William H. Leupp, Mayor of New Brunswick (1845–1846)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">William H. Leupp</h4>
+                <span class="leader-years">1845–1846</span>
+                <p class="leader-notes">Elected in 1845 and re-elected in 1846.</p>
+              </div>
+            </li>
+            <li id="john-van-dyke" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_Van_Dyke.jpg"
+                alt="Portrait of John Van Dyke, Mayor of New Brunswick (1846–1847)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John Van Dyke</h4>
+                <span class="leader-years">1846–1847</span>
+                <p class="leader-notes">Elected in 1846. He returned for another term in 1852-1853.</p>
+              </div>
+            </li>
+            <li id="martin-a-howell" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Martin_A_Howell.jpg"
+                alt="Portrait of Martin A. Howell, Mayor of New Brunswick (1847–1848)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Martin A. Howell</h4>
+                <span class="leader-years">1847–1848</span>
+                <p class="leader-notes">Elected in 1847.</p>
+              </div>
+            </li>
+            <li id="augustus-f-taylor" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Dr_Augustus_Fitz_Randolph_Taylor.jpg"
+                alt="Portrait of Augustus F. Taylor, Mayor of New Brunswick (1848–1849)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Augustus F. Taylor</h4>
+                <span class="leader-years">1848–1849</span>
+                <p class="leader-notes">Elected in 1848. He was a physician, and son of previous Mayor Augustus R. Taylor.</p>
+              </div>
+            </li>
+            <li id="david-fitz-randolph" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/David_Fitz_Randolph.jpg"
+                alt="Portrait of David Fitz Randolph, Mayor of New Brunswick (1849–1851)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">David Fitz Randolph</h4>
+                <span class="leader-years">1849–1851</span>
+                <p class="leader-notes">Elected in 1849 and re-elected in 1850.</p>
+              </div>
+            </li>
+            <li id="peter-n-wyckoff" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Peter_N_Wycoff.jpg"
+                alt="Portrait of Peter N. Wyckoff, Mayor of New Brunswick (1851–1852)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Peter N. Wyckoff</h4>
+                <span class="leader-years">1851–1852</span>
+                <p class="leader-notes">Elected in 1851.</p>
+              </div>
+            </li>
+            <li id="john-van-dyke-1852" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_Van_Dyke.jpg"
+                alt="Portrait of John Van Dyke, Mayor of New Brunswick (1852–1853)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John Van Dyke</h4>
+                <span class="leader-years">1852–1853</span>
+                <p class="leader-notes">Elected in 1852. Previously served as Mayor 1846–1847.</p>
+              </div>
+            </li>
+            <li id="john-b-hill" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_B_Hill.jpg"
+                alt="Portrait of John B. Hill, Mayor of New Brunswick (1853–1855)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John B. Hill</h4>
+                <span class="leader-years">1853–1855</span>
+                <p class="leader-notes">Elected in 1853 and re-elected in 1854.</p>
+              </div>
+            </li>
+            <li id="abraham-v-schenck" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Abraham_Voorhees_Schenck.jpg"
+                alt="Portrait of Abraham V. Schenck, Mayor of New Brunswick (1855–1856)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Abraham V. Schenck</h4>
+                <span class="leader-years">1855–1856</span>
+                <p class="leader-notes">Elected in 1855. Schenck went on to serve as State Senator, where he was Senate President in 1885.</p>
+              </div>
+            </li>
+            <li id="lyle-van-nuis" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Lyle_Van_Nus.jpg"
+                alt="Portrait of Lyle van Nuis, Mayor of New Brunswick (1856–1857)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Lyle van Nuis</h4>
+                <span class="leader-years">1856–1857</span>
+                <p class="leader-notes">Elected in 1856. Returned as mayor for two more non-consecutive terms, from 1861-1863 and 1877-1879.</p>
+              </div>
+            </li>
+            <li id="john-bayard-kirkpatrick" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_Bayard_Kirkpatrick.jpg"
+                alt="Portrait of John Bayard Kirkpatrick, Mayor of New Brunswick (1857–1858)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John Bayard Kirkpatrick</h4>
+                <span class="leader-years">1857–1858</span>
+                <p class="leader-notes">Elected in 1857. Brother of former New Brunswick Mayor Littleton Kirkpatrick and grandson of former New Brunswick President John Bubenheim Bayard. Resigned from office November 29, 1858.</p>
+              </div>
+            </li>
+            <li id="tunis-van-doren-hoagland" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Tunis_V_D_Hoagland.jpg"
+                alt="Portrait of Tunis Van Doren Hoagland, Mayor of New Brunswick (1858–1859)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Tunis Van Doren Hoagland</h4>
+                <span class="leader-years">1858–1859</span>
+                <p class="leader-notes">Hoagland was elected to fill vacancy created by John Bayard Kirkpatrick's resignation.</p>
+              </div>
+            </li>
+            <li id="peter-conover-onderdonk" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Peter_C_Onderdonk.jpg"
+                alt="Portrait of Peter Conover Onderdonk, Mayor of New Brunswick (1859–1860)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Peter Conover Onderdonk</h4>
+                <span class="leader-years">1859–1860</span>
+                <p class="leader-notes">Elected in 1859.</p>
+              </div>
+            </li>
+            <li id="ezekiel-m-patterson" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Ezekiel_M_Paterson.jpg"
+                alt="Portrait of Ezekiel M. Patterson, Mayor of New Brunswick (1860–1861)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Ezekiel M. Patterson</h4>
+                <span class="leader-years">1860–1861</span>
+                <p class="leader-notes">Elected in 1860.</p>
+              </div>
+            </li>
+            <li id="lyle-van-nuis-1861" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Lyle_Van_Nus.jpg"
+                alt="Portrait of Lyle van Nuis, Mayor of New Brunswick (1861–1863)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Lyle van Nuis</h4>
+                <span class="leader-years">1861–1863</span>
+                <p class="leader-notes">Elected in 1861 and re-elected in 1862. Previously served as mayor 1856-1857. Would go on to serve as mayor again from 1877-1879.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>Two-Year Term Mayors (1863–1915)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="richard-mcdonald" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Richard_McDonald.jpg"
+                alt="Portrait of Richard McDonald, Mayor of New Brunswick (1863–1865)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Richard McDonald</h4>
+                <span class="leader-years">1863–1865</span>
+                <p class="leader-notes">He was the first mayor to serve under the charter of 1863, which extended the mayoral term of office from one year to two years.</p>
+              </div>
+            </li>
+            <li id="augustus-t-stout" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Augustus_T_Stout.jpg"
+                alt="Portrait of Augustus T. Stout, Mayor of New Brunswick (1865)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Augustus T. Stout</h4>
+                <span class="leader-years">1865</span>
+                <p class="leader-notes">Elected in 1865. He died in office shortly after being elected.</p>
+              </div>
+            </li>
+            <li id="john-t-jenkins" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_T_Jenkins.jpg"
+                alt="Portrait of John T. Jenkins, Mayor of New Brunswick (1865–1867)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John T. Jenkins</h4>
+                <span class="leader-years">1865–1867</span>
+                <p class="leader-notes">He resigned from office.</p>
+              </div>
+            </li>
+            <li id="miles-ross" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Miles_Ross.jpg"
+                alt="Portrait of Miles Ross, Mayor of New Brunswick (1867–1869)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Miles Ross</h4>
+                <span class="leader-years">1867–1869</span>
+                <p class="leader-notes">Elected in 1867.</p>
+              </div>
+            </li>
+            <li id="george-j-janeway" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Dr_George_L_Janeway.jpg"
+                alt="Portrait of George J. Janeway, Mayor of New Brunswick (1869–1871)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">George J. Janeway</h4>
+                <span class="leader-years">1869–1871</span>
+                <p class="leader-notes">Elected in 1869.</p>
+              </div>
+            </li>
+            <li id="garret-conover" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Garret_Conover.jpg"
+                alt="Portrait of Garret Conover, Mayor of New Brunswick (1871–1873)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Garret Conover</h4>
+                <span class="leader-years">1871–1873</span>
+                <p class="leader-notes">Elected in 1871.</p>
+              </div>
+            </li>
+            <li id="thomas-m-derussy" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Thomas_M_De_Rusey.jpg"
+                alt="Portrait of Thomas M. DeRussy, Mayor of New Brunswick (1873–1875)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Thomas M. DeRussy</h4>
+                <span class="leader-years">1873–1875</span>
+                <p class="leader-notes">Elected in April 1873. DeRussy ran as a Democrat, and defeated a Republican named Cook.</p>
+              </div>
+            </li>
+            <li id="isaiah-rolfe" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Isaiah_Rolfe.jpg"
+                alt="Portrait of Isaiah Rolfe, Mayor of New Brunswick (1875–1877)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Isaiah Rolfe</h4>
+                <span class="leader-years">1875–1877</span>
+                <p class="leader-notes">Elected in April 1875. Rolfe ran as a Republican, and defeated a Democrat named Conover.</p>
+              </div>
+            </li>
+            <li id="lyle-van-nuis-1877" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Lyle_Van_Nus.jpg"
+                alt="Portrait of Lyle Van Nuis, Mayor of New Brunswick (1877–1879)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Lyle Van Nuis</h4>
+                <span class="leader-years">1877–1879</span>
+                <p class="leader-notes">Elected in April 1877. Van Nuis ran as a Democrat, and defeated a Republican named Williamson. Van Nuis previously served as mayor from 1856-1857 and 1861-1863.</p>
+              </div>
+            </li>
+            <li id="dewitt-ten-broeck-reilly" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Dr_DeWitt_Ten_Broeck_Reilly.jpg"
+                alt="Portrait of DeWitt Ten Broeck Reilly, Mayor of New Brunswick (1879–1881)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">DeWitt Ten Broeck Reilly</h4>
+                <span class="leader-years">1879–1881</span>
+                <p class="leader-notes">Elected in April 1879. Reilly ran as a Republican, narrowly defeating a Democrat named Waker.</p>
+              </div>
+            </li>
+            <li id="william-s-strong" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/William_S_Strong.jpg"
+                alt="Portrait of William S. Strong, Mayor of New Brunswick (1881–1889)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">William S. Strong</h4>
+                <span class="leader-years">1881–1889</span>
+                <p class="leader-notes">Elected in April 1881, re-elected in 1883, 1885, and 1887. Strong ran as a Democrat each time, defeating Republicans named McIntosh (1881), Resnick (1883), and Morris (1885), and a Progressive candidate named Janeway (1887).</p>
+              </div>
+            </li>
+            <li id="james-h-van-cleef" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/James_H_Van_Cleef.jpg"
+                alt="Portrait of James H. Van Cleef, Mayor of New Brunswick (1889–1895)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">James H. Van Cleef</h4>
+                <span class="leader-years">1889–1895</span>
+                <p class="leader-notes">Elected in April 1889, and re-elected in 1891 and 1893. Van Cleef ran as a Democrat each time, defeating a Republican named Fisher in 1889. He ran unopposed for re-election in 1891 and 1893.</p>
+              </div>
+            </li>
+            <li id="nicholas-williamson" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Dr_Nicholas_Williamson.jpg"
+                alt="Portrait of Nicholas Williamson, Mayor of New Brunswick (1895–1901)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Nicholas Williamson</h4>
+                <span class="leader-years">1895–1901</span>
+                <p class="leader-notes">Elected in April 1895, and re-elected in 1897 and 1899. Williamson ran as a Republican each time, defeating Democrats named Atkinson (1895) and Hoagland (1897). He ran unopposed for re-election in 1899 and his final term was extended until December 31, 1901 by a state law that moved local elections from April to November. In 1901, Williamson lost his re-election bid.</p>
+              </div>
+            </li>
+            <li id="george-a-viehmann" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/George_A_Viehman.jpg"
+                alt="Portrait of George A. Viehmann, Mayor of New Brunswick (1902–1903)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">George A. Viehmann</h4>
+                <span class="leader-years">1902–1903</span>
+                <p class="leader-notes">Elected in November 1901 after a state law abolished spring municipal elections. Viehmann ran as a Democrat and defeated the incumbent mayor, Republican Nicholas Williamson, in a close race.</p>
+              </div>
+            </li>
+            <li id="william-s-meyers" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Dr_William_S_Meyers.jpg"
+                alt="Portrait of William S. Meyers, Mayor of New Brunswick (1904–1905)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">William S. Meyers</h4>
+                <span class="leader-years">1904–1905</span>
+                <p class="leader-notes">Elected in November 1903. Meyers ran as a Republican and defeated Democrat Charles Deshler in a close race.</p>
+              </div>
+            </li>
+            <li id="drury-w-cooper" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Drury_W_Cooper.jpg"
+                alt="Portrait of Drury W. Cooper, Mayor of New Brunswick (1906–1907)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Drury W. Cooper</h4>
+                <span class="leader-years">1906–1907</span>
+                <p class="leader-notes">Elected in November 1905. Cooper, an attorney, ran as a Republican and defeated Democrat John Lawrence.</p>
+              </div>
+            </li>
+            <li id="w-edwin-florance" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/William_Edwin_Florance.jpg"
+                alt="Portrait of W. Edwin Florance, Mayor of New Brunswick (1908–1909)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">W. Edwin Florance</h4>
+                <span class="leader-years">1908–1909</span>
+                <p class="leader-notes">Elected in November 1907, Florance ran as a Democrat and defeated Republican Theodore Whitlock in a close race. An attorney who worked in banking and insurance, Florance also served as a member of the State Board of Education during his time as mayor, and after his term, he went on to become a "Prosecutor of the Pleas of Middlesex County" from 1914-1915, and then State Senator from 1916-18.</p>
+              </div>
+            </li>
+            <li id="john-j-morrison" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_J_Morrison.jpg"
+                alt="Portrait of John J. Morrison, Mayor of New Brunswick (1910–1913)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John J. Morrison</h4>
+                <span class="leader-years">1910–1913</span>
+                <p class="leader-notes">Elected in November 1909, and re-elected in 1911. Morrison was a grocer and bank official who ran as a Republican and defeated Democrat Grover T. Applegate both times in close races. Morrison also served as President of the New Jersey State League of Municipalities for two years, and held many roles in city government. He later served as mayor under the commission form of government from 1918-1935.</p>
+              </div>
+            </li>
+            <li id="austin-scott" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Dr_Austin_Scott.jpg"
+                alt="Portrait of Austin Scott, Mayor of New Brunswick (1914–1915)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Austin Scott</h4>
+                <span class="leader-years">1914–1915</span>
+                <p class="leader-notes">Elected in November 1913, defeating Republican Elmer E. Wyckoff in a close race. Scott, a former Rutgers University President, ran as a Democrat. He was New Brunswick's last mayor under aldermanic form of government, and his term was cut short when voters approved a change to a different form of government in March 1915. He sought election under the new form of government, coming in seventh place in a contest for five Commissioner seats.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>Commission Mayors (1915–1970)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="edward-farrington" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Edward_F_Farrington.jpg"
+                alt="Portrait of Edward Farrington, Mayor of New Brunswick (1915–1918)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Edward Farrington</h4>
+                <span class="leader-years">1915–1918</span>
+                <p class="leader-notes">Elected to the City Commission on April 6, 1915, Farrington was New Brunswick's first mayor under the Commission form of government. Elected at the age of 29, he was the youngest person to occupy the office. He led the city government during World War I, but died in December 1918 in a viral epidemic. Farrington Lake was named in his honor.</p>
+              </div>
+            </li>
+            <li id="john-j-morrison-1918" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/John_J_Morrison.jpg"
+                alt="Portrait of John J. Morrison, Mayor of New Brunswick (1918–1935)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John J. Morrison</h4>
+                <span class="leader-years">1918–1935</span>
+                <p class="leader-notes">An elected member of the inaugural City Commission, Morrison was chosen by his colleagues to take on the position of mayor after death of Edward Farrington. Morrison had previously served as Mayor from 1910 to 1914. He was re-elected to the Commission in 1923, 1927, and 1931. In 1935, he lost his re-election bid.</p>
+              </div>
+            </li>
+            <li id="frederick-f-richardson" class="leader-item">
+              <h4 class="leader-name">Frederick F. Richardson</h4>
+              <span class="leader-years">1935–1939</span>
+              <p class="leader-notes">First elected to the City Commission in May 1935, and selected by his commissioner colleagues to serve as mayor. Richardson won re-election to the commission in 1939, but did not continue as mayor. In 1943, he lost his re-election bid.</p>
+            </li>
+            <li id="richard-v-mulligan" class="leader-item">
+              <h4 class="leader-name">Richard V. Mulligan</h4>
+              <span class="leader-years">1939–1942</span>
+              <p class="leader-notes">Mulligan was appointed to the City Commission June 28, 1938 (replacing Samuel D. Hoffman), and was first elected in May 1939. Mulligan was then selected by his commissioner colleagues to serve as mayor. Mulligan resigned from elected office to take a job with Johnson &amp; Johnson, and Harry W. Dwyer was elevated to the mayor position, while Herbert Dailey was selected to replace Mulligan on the commission March 3, 1942.</p>
+            </li>
+            <li id="harry-w-dwyer" class="leader-item">
+              <h4 class="leader-name">Harry W. Dwyer</h4>
+              <span class="leader-years">1942–1943</span>
+              <p class="leader-notes">Dwyer was first elected to the City Commission in May 1939, and in 1942, he was selected by his commissioner colleagues to serve as mayor after the resignation of Richard V. Mulligan. Dwyer won re-election to the commission in 1943, but did not continue as mayor. He resigned from the commission to become City Clerk on December 3, 1946.</p>
+            </li>
+            <li id="chester-w-paulus" class="leader-item">
+              <h4 class="leader-name">Chester W. Paulus</h4>
+              <span class="leader-years">1943–1951</span>
+              <p class="leader-notes">First elected to the City Commission in May 1943, Paulus was selected by his commissioner colleagues to serve as mayor. He was re-elected in 1947 and again served as mayor. After being re-elected to the commission in 1951, he was replaced as mayor. Paulus would be re-installed as mayor after Lynch left the commission in 1955.</p>
+            </li>
+            <li id="john-a-lynch-sr" class="leader-item">
+              <h4 class="leader-name">John A. Lynch, Sr.</h4>
+              <span class="leader-years">1951–1954</span>
+              <p class="leader-notes">Lynch was appointed to the City Commission on December 3, 1946 (replacing Harry W. Dwyer), and was first elected to body in 1947. Lynch was re-elected in 1951, and selected by his commissioner colleagues to serve as mayor. In 1955, Lynch was re-elected to the commission, but resigned to focus on his campaign for State Senate.</p>
+            </li>
+            <li id="chester-w-paulus-1955" class="leader-item">
+              <h4 class="leader-name">Chester W. Paulus</h4>
+              <span class="leader-years">1955–1967</span>
+              <p class="leader-notes">Paulus was again selected by his fellow commissioners to serve as mayor in 1955. He was re-elected in 1959 and 1963, and continued to serve as mayor. After 27 years in elected office, Paulus lost his 1967 re-election campaign.</p>
+            </li>
+            <li id="patricia-q-sheehan" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Patricia-Q-Sheehan.jpg"
+                alt="Portrait of Patricia Q. Sheehan, Mayor of New Brunswick (1967–1970)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Patricia Q. Sheehan</h4>
+                <span class="leader-years">1967–1970</span>
+                <p class="leader-notes">Elected to the City Commission in May 1967, Sheehan was selected by her commissioner colleagues to serve as mayor, becoming the city's first female mayor. She was the last mayor under the commission form of government, and the first under the new form.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>Faulkner Act Mayors (1971–present)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="patricia-q-sheehan-1971" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Patricia-Q-Sheehan.jpg"
+                alt="Portrait of Patricia Q. Sheehan, Mayor of New Brunswick (1971–1974)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Patricia Q. Sheehan</h4>
+                <span class="leader-years">1971–1974</span>
+                <p class="leader-notes">After voters changed to a new partisan form of government with direct mayor elections, Sheehan ran as a Democrat and won re-election in November 1970. Sheehan resigned from office to become the Commissioner of the NJ Department of Community Affairs in the administration of Governor Brendan Byrne.</p>
+              </div>
+            </li>
+            <li id="aldrage-b-cooper-jr" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Aldrage-Cooper.webp"
+                alt="Portrait of Aldrage B. Cooper, Jr., Mayor of New Brunswick (1974)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">Aldrage B. Cooper, Jr.</h4>
+                <span class="leader-years">1974</span>
+                <p class="leader-notes">After the resignation of Patricia Sheehan, Cooper was appointed mayor on February 20, 1974 to finish her term. Cooper was New Brunswick's first African-American mayor. Margaret Bertalan replaced Cooper on the City Council, while Cooper unsuccessfully sought a full term as mayor in the 1974 election.</p>
+              </div>
+            </li>
+            <li id="richard-j-mulligan" class="leader-item">
+              <h4 class="leader-name">Richard J. Mulligan</h4>
+              <span class="leader-years">1975–1978</span>
+              <p class="leader-notes">Elected in November 1974. Mulligan ran as an independent candidate. Resigned during his term and moved to Jackson, Wyoming. Son of former Mayor Richard V. Mulligan.</p>
+            </li>
+            <li id="gilbert-l-nelson" class="leader-item">
+              <h4 class="leader-name">Gilbert L. Nelson</h4>
+              <span class="leader-years">1978</span>
+              <p class="leader-notes">After the resignation of Richard J. Mulligan, Nelson was appointed mayor on September 21, 1978. He finished out Mulligan's term and did not run for a full term.</p>
+            </li>
+            <li id="john-a-lynch-jr" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/john-a-lynch-jr.jpg"
+                alt="Portrait of John A. Lynch Jr., Mayor of New Brunswick (1979–1991)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">John A. Lynch Jr.</h4>
+                <span class="leader-years">1979–1991</span>
+                <p class="leader-notes">Elected in November 1978, and re-elected in 1982 and 1986. Lynch ran as a Democrat each time. He is the son of former mayor John A. Lynch, Sr. Like his father, John Lynch, Jr. also represented New Brunswick in the State Senate. Lynch, Jr. did not run for re-election in 1990, the same year that he became senate president.</p>
+              </div>
+            </li>
+            <li id="james-m-cahill" class="leader-item has-photo">
+              <img
+                class="leader-photo"
+                src="/images/mayors/Mayor-James-Cahill.jpg"
+                alt="Portrait of James M. Cahill, Mayor of New Brunswick (1991–present)"
+              />
+              <div class="leader-info">
+                <h4 class="leader-name">James M. Cahill</h4>
+                <span class="leader-years">1991–present</span>
+                <p class="leader-notes">Elected in November 1990, Cahill was re-elected in 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, and 2026. Cahill ran as a Democrat each time. Cousin of former mayor John A. Lynch Jr. Currently in his tenth term as mayor, he is the longest-serving mayor in New Brunswick's history.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+<footer>
+    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
+  </footer>
+</body>
+</html>
