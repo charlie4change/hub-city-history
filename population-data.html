@@ -134,6 +134,9 @@
     .chart-swatch-nob {
       background: #4285f4;
     }
+    .chart-swatch-franklin {
+      background: #16a34a;
+    }
     .pop-chart-svg {
       display: block;
       width: 100%;
@@ -269,8 +272,9 @@
         <div class="chart-header">
           <h4 class="chart-title">New Brunswick/North Brunswick Population Over Time</h4>
           <div class="chart-legend" aria-hidden="true">
-            <span class="chart-legend-item"><span class="chart-swatch chart-swatch-nob"></span>North Brunswick</span>
             <span class="chart-legend-item"><span class="chart-swatch chart-swatch-nb"></span>New Brunswick</span>
+            <span class="chart-legend-item"><span class="chart-swatch chart-swatch-nob"></span>North Brunswick</span>
+            <span class="chart-legend-item"><span class="chart-swatch chart-swatch-franklin"></span>Franklin</span>
           </div>
         </div>
         <svg
@@ -278,7 +282,7 @@
           class="pop-chart-svg"
           viewBox="0 0 880 420"
           role="img"
-          aria-label="Line graph showing New Brunswick and North Brunswick population over time from 1790 to 2020"
+          aria-label="Line graph showing New Brunswick, North Brunswick, and Franklin population over time from 1790 to 2020"
         ></svg>
         <div class="chart-tooltip" id="popChartTooltip"></div>
       </div>
@@ -301,36 +305,39 @@
               <th data-col="0">Year</th>
               <th data-col="1">New Brunswick</th>
               <th data-col="2">North Brunswick</th>
+              <th data-col="3">Franklin</th>
             </tr>
           </thead>
           <tbody id="popOverTimeBody">
-            <tr><td>1790</td><td>—</td><td>2,312</td></tr>
-            <tr><td>1810</td><td>—</td><td>3,980</td></tr>
-            <tr><td>1820</td><td>—</td><td>4,275</td></tr>
-            <tr><td>1830</td><td>—</td><td>5,274</td></tr>
-            <tr><td>1840</td><td>—</td><td>5,866</td></tr>
-            <tr><td>1850</td><td>—</td><td>10,019</td></tr>
-            <tr><td>1860</td><td>11,256</td><td>1,045</td></tr>
-            <tr><td>1870</td><td>15,058</td><td>1,124</td></tr>
-            <tr><td>1875</td><td>16,660</td><td>1,155</td></tr>
-            <tr><td>1880</td><td>17,166</td><td>1,251</td></tr>
-            <tr><td>1885</td><td>18,258</td><td>1,272</td></tr>
-            <tr><td>1890</td><td>18,603</td><td>1,288</td></tr>
-            <tr><td>1895</td><td>19,910</td><td>1,394</td></tr>
-            <tr><td>1900</td><td>20,006</td><td>847</td></tr>
-            <tr><td>1905</td><td>23,133</td><td>929</td></tr>
-            <tr><td>1910</td><td>23,388</td><td>990</td></tr>
-            <tr><td>1920</td><td>32,779</td><td>1,399</td></tr>
-            <tr><td>1930</td><td>34,555</td><td>3,622</td></tr>
-            <tr><td>1940</td><td>33,180</td><td>4,562</td></tr>
-            <tr><td>1950</td><td>38,811</td><td>6,450</td></tr>
-            <tr><td>1960</td><td>40,139</td><td>10,099</td></tr>
-            <tr><td>1970</td><td>41,885</td><td>16,691</td></tr>
-            <tr><td>1980</td><td>41,442</td><td>22,220</td></tr>
-            <tr><td>1990</td><td>41,711</td><td>31,287</td></tr>
-            <tr><td>2000</td><td>48,573</td><td>36,287</td></tr>
-            <tr><td>2010</td><td>55,181</td><td>40,742</td></tr>
-            <tr><td>2020</td><td>55,266</td><td>43,905</td></tr>
+            <tr><td>1790</td><td>—</td><td>2,312</td><td>2,068</td></tr>
+            <tr><td>1810</td><td>—</td><td>3,980</td><td>2,539</td></tr>
+            <tr><td>1820</td><td>—</td><td>4,275</td><td>3,071</td></tr>
+            <tr><td>1830</td><td>—</td><td>5,274</td><td>3,352</td></tr>
+            <tr><td>1840</td><td>—</td><td>5,866</td><td>3,878</td></tr>
+            <tr><td>1850</td><td>—</td><td>10,019</td><td>3,062</td></tr>
+            <tr><td>1855</td><td>10,257</td><td>2,146</td><td>3,372</td></tr>
+            <tr><td>1860</td><td>11,256</td><td>1,045</td><td>3,599</td></tr>
+            <tr><td>1865</td><td>14,671</td><td>—</td><td>3,315</td></tr>
+            <tr><td>1870</td><td>15,058</td><td>1,124</td><td>3,912</td></tr>
+            <tr><td>1875</td><td>16,660</td><td>1,155</td><td>4,040</td></tr>
+            <tr><td>1880</td><td>17,166</td><td>1,251</td><td>2,715</td></tr>
+            <tr><td>1885</td><td>18,258</td><td>1,272</td><td>2,589</td></tr>
+            <tr><td>1890</td><td>18,603</td><td>1,288</td><td>2,478</td></tr>
+            <tr><td>1895</td><td>19,910</td><td>1,394</td><td>2,378</td></tr>
+            <tr><td>1900</td><td>20,006</td><td>847</td><td>2,398</td></tr>
+            <tr><td>1905</td><td>23,133</td><td>929</td><td>2,305</td></tr>
+            <tr><td>1910</td><td>23,388</td><td>990</td><td>—</td></tr>
+            <tr><td>1920</td><td>32,779</td><td>1,399</td><td>—</td></tr>
+            <tr><td>1930</td><td>34,555</td><td>3,622</td><td>—</td></tr>
+            <tr><td>1940</td><td>33,180</td><td>4,562</td><td>—</td></tr>
+            <tr><td>1950</td><td>38,811</td><td>6,450</td><td>—</td></tr>
+            <tr><td>1960</td><td>40,139</td><td>10,099</td><td>—</td></tr>
+            <tr><td>1970</td><td>41,885</td><td>16,691</td><td>—</td></tr>
+            <tr><td>1980</td><td>41,442</td><td>22,220</td><td>—</td></tr>
+            <tr><td>1990</td><td>41,711</td><td>31,287</td><td>—</td></tr>
+            <tr><td>2000</td><td>48,573</td><td>36,287</td><td>—</td></tr>
+            <tr><td>2010</td><td>55,181</td><td>40,742</td><td>—</td></tr>
+            <tr><td>2020</td><td>55,266</td><td>43,905</td><td>—</td></tr>
           </tbody>
         </table>
       </div>
@@ -657,33 +664,35 @@
   <script>
     (function () {
       const popSeries = [
-        { year: 1790, nb: null, nob: 2312 },
-        { year: 1810, nb: null, nob: 3980 },
-        { year: 1820, nb: null, nob: 4275 },
-        { year: 1830, nb: null, nob: 5274 },
-        { year: 1840, nb: null, nob: 5866 },
-        { year: 1850, nb: null, nob: 10019 },
-        { year: 1860, nb: 11256, nob: 1045 },
-        { year: 1870, nb: 15058, nob: 1124 },
-        { year: 1875, nb: 16660, nob: 1155 },
-        { year: 1880, nb: 17166, nob: 1251 },
-        { year: 1885, nb: 18258, nob: 1272 },
-        { year: 1890, nb: 18603, nob: 1288 },
-        { year: 1895, nb: 19910, nob: 1394 },
-        { year: 1900, nb: 20006, nob: 847 },
-        { year: 1905, nb: 23133, nob: 929 },
-        { year: 1910, nb: 23388, nob: 990 },
-        { year: 1920, nb: 32779, nob: 1399 },
-        { year: 1930, nb: 34555, nob: 3622 },
-        { year: 1940, nb: 33180, nob: 4562 },
-        { year: 1950, nb: 38811, nob: 6450 },
-        { year: 1960, nb: 40139, nob: 10099 },
-        { year: 1970, nb: 41885, nob: 16691 },
-        { year: 1980, nb: 41442, nob: 22220 },
-        { year: 1990, nb: 41711, nob: 31287 },
-        { year: 2000, nb: 48573, nob: 36287 },
-        { year: 2010, nb: 55181, nob: 40742 },
-        { year: 2020, nb: 55266, nob: 43905 }
+        { year: 1790, nb: null, nob: 2312, franklin: 2068 },
+        { year: 1810, nb: null, nob: 3980, franklin: 2539 },
+        { year: 1820, nb: null, nob: 4275, franklin: 3071 },
+        { year: 1830, nb: null, nob: 5274, franklin: 3352 },
+        { year: 1840, nb: null, nob: 5866, franklin: 3878 },
+        { year: 1850, nb: null, nob: 10019, franklin: 3062 },
+        { year: 1855, nb: 10257, nob: 2146, franklin: 3372 },
+        { year: 1860, nb: 11256, nob: 1045, franklin: 3599 },
+        { year: 1865, nb: 14671, nob: null, franklin: 3315 },
+        { year: 1870, nb: 15058, nob: 1124, franklin: 3912 },
+        { year: 1875, nb: 16660, nob: 1155, franklin: 4040 },
+        { year: 1880, nb: 17166, nob: 1251, franklin: 2715 },
+        { year: 1885, nb: 18258, nob: 1272, franklin: 2589 },
+        { year: 1890, nb: 18603, nob: 1288, franklin: 2478 },
+        { year: 1895, nb: 19910, nob: 1394, franklin: 2378 },
+        { year: 1900, nb: 20006, nob: 847, franklin: 2398 },
+        { year: 1905, nb: 23133, nob: 929, franklin: 2305 },
+        { year: 1910, nb: 23388, nob: 990, franklin: null },
+        { year: 1920, nb: 32779, nob: 1399, franklin: null },
+        { year: 1930, nb: 34555, nob: 3622, franklin: null },
+        { year: 1940, nb: 33180, nob: 4562, franklin: null },
+        { year: 1950, nb: 38811, nob: 6450, franklin: null },
+        { year: 1960, nb: 40139, nob: 10099, franklin: null },
+        { year: 1970, nb: 41885, nob: 16691, franklin: null },
+        { year: 1980, nb: 41442, nob: 22220, franklin: null },
+        { year: 1990, nb: 41711, nob: 31287, franklin: null },
+        { year: 2000, nb: 48573, nob: 36287, franklin: null },
+        { year: 2010, nb: 55181, nob: 40742, franklin: null },
+        { year: 2020, nb: 55266, nob: 43905, franklin: null }
       ];
 
       const svg = document.getElementById("popOverTimeChart");
@@ -793,6 +802,20 @@
           points: nbPoints
         }));
 
+        const franklinPoints = popSeries
+          .filter((d) => d.franklin !== null)
+          .map((d) => `${xForYear(d.year).toFixed(1)},${yForPop(d.franklin).toFixed(1)}`)
+          .join(" ");
+
+        svg.appendChild(createEl("polyline", {
+          fill: "none",
+          stroke: "#16a34a",
+          "stroke-width": "3",
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round",
+          points: franklinPoints
+        }));
+
         const hoverGuide = createEl("line", {
           y1: margin.top,
           y2: margin.top + plotH,
@@ -819,6 +842,14 @@
         });
         svg.appendChild(nobDot);
         svg.appendChild(nbDot);
+        const franklinDot = createEl("circle", {
+          r: "4.5",
+          fill: "#16a34a",
+          stroke: "#ffffff",
+          "stroke-width": "1.5",
+          visibility: "hidden"
+        });
+        svg.appendChild(franklinDot);
 
         const hitOverlay = createEl("rect", {
           x: margin.left,
@@ -866,6 +897,14 @@
             nobDot.setAttribute("visibility", "hidden");
           }
 
+          if (nearest.franklin !== null) {
+            franklinDot.setAttribute("cx", nx);
+            franklinDot.setAttribute("cy", yForPop(nearest.franklin));
+            franklinDot.setAttribute("visibility", "visible");
+          } else {
+            franklinDot.setAttribute("visibility", "hidden");
+          }
+
           if (tooltip && chartCard) {
             const cardRect = chartCard.getBoundingClientRect();
             const leftPx = e.clientX - cardRect.left + 12;
@@ -873,7 +912,8 @@
             tooltip.innerHTML =
               `<strong>${nearest.year}</strong><br>` +
               `New Brunswick: ${nearest.nb !== null ? nearest.nb.toLocaleString("en-US") : "—"}<br>` +
-              `North Brunswick: ${nearest.nob !== null ? nearest.nob.toLocaleString("en-US") : "—"}`;
+              `North Brunswick: ${nearest.nob !== null ? nearest.nob.toLocaleString("en-US") : "—"}<br>` +
+              `Franklin: ${nearest.franklin !== null ? nearest.franklin.toLocaleString("en-US") : "—"}`;
             tooltip.style.display = "block";
             tooltip.style.left = `${Math.min(leftPx, chartCard.clientWidth - 170)}px`;
             tooltip.style.top = `${Math.max(8, topPx)}px`;
@@ -884,6 +924,7 @@
           hoverGuide.setAttribute("visibility", "hidden");
           nbDot.setAttribute("visibility", "hidden");
           nobDot.setAttribute("visibility", "hidden");
+          franklinDot.setAttribute("visibility", "hidden");
           if (tooltip) tooltip.style.display = "none";
         });
       }
@@ -974,7 +1015,7 @@
         "popOverTimeBody",
         "popSearch",
         "exportPopCsvBtn",
-        "population-over-time-new-brunswick-north-brunswick.csv",
+        "population-over-time-new-brunswick-north-brunswick-franklin.csv",
         true,
         false
       );
@@ -1002,3 +1043,4 @@
   </script>
 </body>
 </html>
+```[cite: 9, 10]
