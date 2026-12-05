@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Results — Hub City History</title>
+  <link rel="stylesheet" href="/styles.css" />
+<style>
+    .gov-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .gov-section > h3 {
+      margin: 0 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--navy);
+      font-size: 1.45rem;
+    }
+    .era-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 0.9rem;
+      overflow: hidden;
+    }
+    .era-group:last-child {
+      margin-bottom: 0;
+    }
+    .era-group summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.95rem 1.25rem;
+      background: #efeae0;
+      color: var(--navy);
+      font-size: 1.18rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+      user-select: none;
+    }
+    .era-group summary::-webkit-details-marker {
+      display: none;
+    }
+    .era-group summary::after {
+      content: "+";
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .era-group[open] summary {
+      border-bottom-color: var(--border);
+    }
+    .era-group[open] summary::after {
+      content: "−";
+    }
+    .era-group summary:hover {
+      background: #e7e0d2;
+    }
+    .era-content {
+      padding: 1.15rem 1.25rem;
+    }
+    .leader-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .leader-item {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .leader-item:first-child {
+      padding-top: 0;
+    }
+    .leader-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .leader-item.has-photo {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .leader-photo {
+      width: 150px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+    .leader-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .leader-name {
+      margin: 0 0 0.15rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .leader-years {
+      display: block;
+      margin: 0 0 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .leader-notes {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .election-table-wrap {
+      max-width: 750px;
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ffffff;
+    }
+    table.election-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    table.election-table th,
+    table.election-table td {
+      padding: 0.45rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    table.election-table th {
+      background: #efeae0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    table.election-table th:first-child,
+    table.election-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    table.election-table tbody tr.elected td {
+      background: #f4f7f2;
+      font-weight: 700;
+    }
+    table.election-table tbody tr:hover td {
+      background: #f8f5ef;
+    }
+    @media (max-width: 640px) {
+      .leader-item.has-photo {
+        flex-direction: column;
+      }
+      .leader-photo {
+        width: 180px;
+      }
+    }
+    .leader-item[id] {
+      scroll-margin-top: 1.25rem;
+    }
+    .leader-item[id]:target {
+      background: #faf6ed;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+      border-radius: 4px;
+    }
+    .leader-notes a,
+    table.election-table td a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 2px;
+    }
+    .leader-notes a:hover,
+    table.election-table td a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+<header>
+    <div class="container">
+      <h1><a href="/">Hub City History</a></h1>
+      <p>The Rich History of the City of New Brunswick, New Jersey</p>
+    </div>
+  </header>
+
+<nav>
+    <div class="container">
+      <a href="/oldest-buildings.html">Oldest Buildings</a>
+      <a href="/significant-events.html">Significant Events</a>
+      <a class="active" href="/local-government.html">Local Government</a>
+      <a href="/school-system.html">School System</a>
+      <a href="/parking-authority.html">Parking Authority</a>
+      <a href="/housing-authority.html">Housing Authority</a>
+      <a href="/rutgers-university.html">Rutgers University</a>
+      <a href="/population-data.html">Population Data</a>
+      <a href="/resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h2>Election Results</h2>
+    <p class="lead"><a href="/local-government.html">&larr; Back to Local Government</a></p>
+
+<section class="gov-section" aria-labelledby="election-results">
+      <h3 id="election-results">Election Results</h3>
+
+      <details class="era-group" open>
+        <summary>Mayor Elections (1873–1913)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="1873" class="leader-item">
+              <h4 class="leader-name">1873</h4>
+              <span class="leader-years">Total Votes: 2,595 | Margin: 57</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#thomas-m-derussy">Thomas M. DeRussey</a> (Democrat): 1,326</strong><br />Cook (Republican): 1,269</p>
+            </li>
+            <li id="1875" class="leader-item">
+              <h4 class="leader-name">1875</h4>
+              <span class="leader-years">Total Votes: 3,621 | Margin: 339</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#isaiah-rolfe">Isaiah Rolfe</a> (Republican): 1,980</strong><br />J.V. Conover (Democrat): 1,641</p>
+            </li>
+            <li id="1877" class="leader-item">
+              <h4 class="leader-name">1877</h4>
+              <span class="leader-years">Total Votes: 3,205 | Margin: 229</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#lyle-van-nuis-1877">Lyle Van Nuys</a> (Democrat): 1,717</strong><br />Isaac A. Williamson (Republican): 1,488</p>
+            </li>
+            <li id="1879" class="leader-item">
+              <h4 class="leader-name">1879</h4>
+              <span class="leader-years">Total Votes: 3,137 | Margin: 75</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#dewitt-ten-broeck-reilly">T. DeWitt Reilly</a> (Republican): 1,606</strong><br />Waker (Democrat): 1,531</p>
+            </li>
+            <li id="1881" class="leader-item">
+              <h4 class="leader-name">1881</h4>
+              <span class="leader-years">Total Votes: 3,383 | Margin: 1,143</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#william-s-strong">William S. Strong</a> (Democrat): 2,263</strong><br />McIntosh (Republican): 1,120</p>
+            </li>
+            <li id="1883" class="leader-item">
+              <h4 class="leader-name">1883</h4>
+              <span class="leader-years">Total Votes: 3,000 | Margin: 174</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#william-s-strong">William S. Strong</a> (Democrat): 1,587</strong><br />Resnick (Republican): 1,413</p>
+            </li>
+            <li id="1885" class="leader-item">
+              <h4 class="leader-name">1885</h4>
+              <span class="leader-years">Total Votes: 3,339 | Margin: 707</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#william-s-strong">William S. Strong</a> (Democrat): 2,023</strong><br />Morris (Republican): 1,316</p>
+            </li>
+            <li id="1887" class="leader-item">
+              <h4 class="leader-name">1887</h4>
+              <span class="leader-years">Total Votes: 3,749 | Margin: 31</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#william-s-strong">William S. Strong</a> (Democrat): 1,890</strong><br />Janeway (Progressive): 1,859</p>
+            </li>
+            <li id="1889" class="leader-item">
+              <h4 class="leader-name">1889</h4>
+              <span class="leader-years">Total Votes: 3,884 | Margin: 286</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-h-van-cleef">James H. Van Cleef</a> (Democrat): 2,085</strong><br />Fisher (Republican): 1,799</p>
+            </li>
+            <li id="1891" class="leader-item">
+              <h4 class="leader-name">1891</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-h-van-cleef">James H. Van Cleef</a> (Democrat): 2,967</strong></p>
+            </li>
+            <li id="1893" class="leader-item">
+              <h4 class="leader-name">1893</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-h-van-cleef">James H. Van Cleef</a> (Democrat): 4,233</strong></p>
+            </li>
+            <li id="1895" class="leader-item">
+              <h4 class="leader-name">1895</h4>
+              <span class="leader-years">Total Votes: 4,365 | Margin: 809</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#nicholas-williamson">Nicholas Williamson</a> (Republican): 2,587</strong><br />Peter S. Atkinson (Democrat): 1,778</p>
+            </li>
+            <li id="1897" class="leader-item">
+              <h4 class="leader-name">1897</h4>
+              <span class="leader-years">Total Votes: 4,377 | Margin: 281</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#nicholas-williamson">Nicholas Williamson</a> (Republican): 2,329</strong><br />Hoagland (Democrat): 2,048</p>
+            </li>
+            <li id="1899" class="leader-item">
+              <h4 class="leader-name">1899</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#nicholas-williamson">Nicholas Williamson</a> (Republican): 2,349</strong></p>
+            </li>
+            <li id="1901" class="leader-item">
+              <h4 class="leader-name">1901</h4>
+              <span class="leader-years">Total Votes: 5,220 | Margin: 188</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#george-a-viehmann">George Viehmann</a> (Democrat): 2,704</strong><br />Nicholas Williamson (Republican): 2,516</p>
+            </li>
+            <li id="1903" class="leader-item">
+              <h4 class="leader-name">1903</h4>
+              <span class="leader-years">Total Votes: 5,375 | Margin: 29</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#william-s-meyers">William S. Meyers</a> (Republican): 2,702</strong><br />Charles Deshler (Democrat): 2,673</p>
+            </li>
+            <li id="1905" class="leader-item">
+              <h4 class="leader-name">1905</h4>
+              <span class="leader-years">Total Votes: 5,146 | Margin: 744</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#drury-w-cooper">Drury Cooper</a> (Republican): 2,945</strong><br />John Lawrence (Democrat): 2,201</p>
+            </li>
+            <li id="1907" class="leader-item">
+              <h4 class="leader-name">1907</h4>
+              <span class="leader-years">Total Votes: 5,193 | Margin: 205</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#w-edwin-florance">Edwin Florance</a> (Democrat): 2,699</strong><br />Theodore Whitlock (Republican): 2,494</p>
+            </li>
+            <li id="1909" class="leader-item">
+              <h4 class="leader-name">1909</h4>
+              <span class="leader-years">Total Votes: 5,097 | Margin: 111</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#john-j-morrison">John Morrison</a> (Republican): 2,604</strong><br />Grover T. Applegate (Democrat): 2,493</p>
+            </li>
+            <li id="1911" class="leader-item">
+              <h4 class="leader-name">1911</h4>
+              <span class="leader-years">Total Votes: 4,238 | Margin: 62</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#john-j-morrison">John Morrison</a> (Republican): 2,150</strong><br />Grover T. Applegate (Democrat): 2,088</p>
+            </li>
+            <li id="1913" class="leader-item">
+              <h4 class="leader-name">1913</h4>
+              <span class="leader-years">Total Votes: 4,661 | Margin: 84</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#austin-scott">Austin Scott</a> (Democrat): 2,307</strong><br />Elmer E. Wyckoff (Republican): 2,223<br />J. Brognard Wright (Progressive): 131</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>Commissioner Elections (1915–1967)</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="commission-election-april-6-1915" class="leader-item">
+              <h4 class="leader-name">Commission Election — April 6, 1915</h4>
+              <span class="leader-years">Preferential Voting | Margin: 57</span>
+              <div class="election-table-wrap">
+                <table class="election-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>1st Choice</th>
+                      <th>2nd Choice</th>
+                      <th>3rd Choice</th>
+                      <th>Other Choice</th>
+                      <th>Total Votes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="commission-1915-body"></tbody>
+                </table>
+              </div>
+            </li>
+            <li id="special-commission-election-march-6-1917" class="leader-item">
+              <h4 class="leader-name">Special Commission Election — March 6, 1917</h4>
+              <span class="leader-years">Preferential Voting | Margin: 1,437 (1 Seat Elected to replace deceased Commissioner James Mershon)</span>
+              <div class="election-table-wrap">
+                <table class="election-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>1st Choice</th>
+                      <th>2nd Choice</th>
+                      <th>3rd Choice</th>
+                      <th>Other Choice</th>
+                      <th>Total Votes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="elected">
+                      <td><strong>Joseph J. Feaster</strong></td>
+                      <td><strong>2,453</strong></td>
+                      <td><strong>203</strong></td>
+                      <td><strong>46</strong></td>
+                      <td><strong>32</strong></td>
+                      <td><strong>2,734</strong></td>
+                    </tr>
+                    <tr>
+                      <td>George F. Baier</td>
+                      <td>1,027</td>
+                      <td>210</td>
+                      <td>53</td>
+                      <td>7</td>
+                      <td>1,297</td>
+                    </tr>
+                    <tr>
+                      <td>Chas. A. McCormick, Jr.</td>
+                      <td>166</td>
+                      <td>217</td>
+                      <td>112</td>
+                      <td>22</td>
+                      <td>517</td>
+                    </tr>
+                    <tr>
+                      <td>F. R. Stout</td>
+                      <td>132</td>
+                      <td>184</td>
+                      <td>53</td>
+                      <td>42</td>
+                      <td>411</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li id="commission-election-may-13-1919" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 13, 1919</h4>
+              <span class="leader-years">Preferential Voting | Margin: 1,164</span>
+              <div class="election-table-wrap">
+                <table class="election-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>1st Choice</th>
+                      <th>2nd Choice</th>
+                      <th>3rd Choice</th>
+                      <th>Other Choice</th>
+                      <th>Total Votes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="elected">
+                      <td><strong><a href="/city-leaders.html#john-j-morrison-1918">John J. Morrison</a></strong></td>
+                      <td><strong>3,297</strong></td>
+                      <td><strong>153</strong></td>
+                      <td><strong>47</strong></td>
+                      <td><strong>42</strong></td>
+                      <td><strong>3,539</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Joseph J. Feaster</strong></td>
+                      <td><strong>2,979</strong></td>
+                      <td><strong>134</strong></td>
+                      <td><strong>50</strong></td>
+                      <td><strong>45</strong></td>
+                      <td><strong>3,208</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>William C. Jaques</strong></td>
+                      <td><strong>2,936</strong></td>
+                      <td><strong>404</strong></td>
+                      <td><strong>52</strong></td>
+                      <td><strong>48</strong></td>
+                      <td><strong>3,440</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Edward J. Houghton</strong></td>
+                      <td><strong>2,884</strong></td>
+                      <td><strong>164</strong></td>
+                      <td><strong>64</strong></td>
+                      <td><strong>38</strong></td>
+                      <td><strong>3,150</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Frank A. Connolly</strong></td>
+                      <td><strong>2,848</strong></td>
+                      <td><strong>261</strong></td>
+                      <td><strong>61</strong></td>
+                      <td><strong>41</strong></td>
+                      <td><strong>3,111</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Jacob H. Whitfield</td>
+                      <td>1,582</td>
+                      <td>278</td>
+                      <td>45</td>
+                      <td>42</td>
+                      <td>1,947*</td>
+                    </tr>
+                    <tr>
+                      <td>Alex Gold</td>
+                      <td>1,535</td>
+                      <td>189</td>
+                      <td>30</td>
+                      <td>42</td>
+                      <td>1,796</td>
+                    </tr>
+                    <tr>
+                      <td>Ralph T. Holman</td>
+                      <td>1,275</td>
+                      <td>159</td>
+                      <td>35</td>
+                      <td>23</td>
+                      <td>1,492</td>
+                    </tr>
+                    <tr>
+                      <td>Peter F. Kinney</td>
+                      <td>1,163</td>
+                      <td>151</td>
+                      <td>40</td>
+                      <td>32</td>
+                      <td>1,386</td>
+                    </tr>
+                    <tr>
+                      <td>John V. Outcalt</td>
+                      <td>659</td>
+                      <td>114</td>
+                      <td>28</td>
+                      <td>31</td>
+                      <td>832</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="leader-notes" style="margin-top: 0.45rem;"><em>*Note: There is a discrepancy between the sum of the individual choice votes reported for Jacob H. Whitfield (1,947) and the contemporary reported vote total of 1,932.</em></p>
+            </li>
+            <li id="commission-election-may-9-1923" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 9, 1923</h4>
+              <span class="leader-years">Preferential Voting | Margin: 2,815</span>
+              <div class="election-table-wrap">
+                <table class="election-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>1st Choice</th>
+                      <th>2nd Choice</th>
+                      <th>3rd Choice</th>
+                      <th>Other Choice</th>
+                      <th>Total Votes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="elected">
+                      <td><strong><a href="/city-leaders.html#john-j-morrison-1918">John J. Morrison</a></strong></td>
+                      <td><strong>5,763</strong></td>
+                      <td><strong>120</strong></td>
+                      <td><strong>52</strong></td>
+                      <td><strong>69</strong></td>
+                      <td><strong>6,004</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Edward J. Houghton</strong></td>
+                      <td><strong>5,689</strong></td>
+                      <td><strong>151</strong></td>
+                      <td><strong>79</strong></td>
+                      <td><strong>70</strong></td>
+                      <td><strong>5,989</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>William C. Jaques</strong></td>
+                      <td><strong>5,607</strong></td>
+                      <td><strong>146</strong></td>
+                      <td><strong>69</strong></td>
+                      <td><strong>86</strong></td>
+                      <td><strong>5,908</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Joseph J. Feaster</strong></td>
+                      <td><strong>5,493</strong></td>
+                      <td><strong>150</strong></td>
+                      <td><strong>92</strong></td>
+                      <td><strong>91</strong></td>
+                      <td><strong>5,826</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Frank A. Connolly</strong></td>
+                      <td><strong>5,480</strong></td>
+                      <td><strong>158</strong></td>
+                      <td><strong>64</strong></td>
+                      <td><strong>77</strong></td>
+                      <td><strong>5,779</strong></td>
+                    </tr>
+                    <tr>
+                      <td>C. Raymond Lyons</td>
+                      <td>2,710</td>
+                      <td>156</td>
+                      <td>49</td>
+                      <td>49</td>
+                      <td>2,964</td>
+                    </tr>
+                    <tr>
+                      <td>William C. Gonch</td>
+                      <td>2,102</td>
+                      <td>143</td>
+                      <td>66</td>
+                      <td>63</td>
+                      <td>2,374</td>
+                    </tr>
+                    <tr>
+                      <td>Sophie Wolf</td>
+                      <td>1,771</td>
+                      <td>94</td>
+                      <td>52</td>
+                      <td>47</td>
+                      <td>1,964</td>
+                    </tr>
+                    <tr>
+                      <td>Charles R. Dey</td>
+                      <td>1,263</td>
+                      <td>63</td>
+                      <td>25</td>
+                      <td>39</td>
+                      <td>1,390</td>
+                    </tr>
+                    <tr>
+                      <td>Frederick Gebhardt, Sr.</td>
+                      <td>1,125</td>
+                      <td>65</td>
+                      <td>29</td>
+                      <td>39</td>
+                      <td>1,258</td>
+                    </tr>
+                    <tr>
+                      <td>James S. Foley</td>
+                      <td>853</td>
+                      <td>81</td>
+                      <td>34</td>
+                      <td>43</td>
+                      <td>1,011</td>
+                    </tr>
+                    <tr>
+                      <td>Anthony C. Ritz</td>
+                      <td>424</td>
+                      <td>56</td>
+                      <td>15</td>
+                      <td>31</td>
+                      <td>526</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li id="commission-election-may-10-1927" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 10, 1927</h4>
+              <span class="leader-years">Preferential Voting | Margin: 5,935</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#john-j-morrison-1918">John J. Morrison</a>: 7,810</strong><br />
+                <strong>Joseph J. Feaster: 7,734</strong><br />
+                <strong>William C. Jaques: 7,696</strong><br />
+                <strong>Frank A. Connolly: 7,657</strong><br />
+                <strong>Jeremiah Donovan: 7,503</strong><br />
+                W. Edward Gowen: 1,568<br />
+                <em>Note: 2nd, 3rd, and Other choice votes were not reported.</em>
+              </p>
+            </li>
+            <li id="commission-election-may-12-1931" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 12, 1931</h4>
+              <span class="leader-years">Preferential Voting | Margin: 3,284</span>
+              <div class="election-table-wrap">
+                <table class="election-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>1st Choice</th>
+                      <th>2nd Choice</th>
+                      <th>3rd Choice</th>
+                      <th>Other Choice</th>
+                      <th>Total Votes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="elected">
+                      <td><strong>Joseph J. Feaster</strong></td>
+                      <td><strong>7,181</strong></td>
+                      <td><strong>117</strong></td>
+                      <td><strong>69</strong></td>
+                      <td><strong>60</strong></td>
+                      <td><strong>7,427</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>George F. Baier</strong></td>
+                      <td><strong>7,040</strong></td>
+                      <td><strong>128</strong></td>
+                      <td><strong>52</strong></td>
+                      <td><strong>72</strong></td>
+                      <td><strong>7,292</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Frank A. Connolly</strong></td>
+                      <td><strong>7,002</strong></td>
+                      <td><strong>126</strong></td>
+                      <td><strong>45</strong></td>
+                      <td><strong>43</strong></td>
+                      <td><strong>7,216</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Jeremiah Donovan</strong></td>
+                      <td><strong>6,924</strong></td>
+                      <td><strong>126</strong></td>
+                      <td><strong>72</strong></td>
+                      <td><strong>64</strong></td>
+                      <td><strong>7,186</strong></td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong><a href="/city-leaders.html#john-j-morrison-1918">John J. Morrison</a></strong></td>
+                      <td><strong>6,878</strong></td>
+                      <td><strong>92</strong></td>
+                      <td><strong>33</strong></td>
+                      <td><strong>63</strong></td>
+                      <td><strong>7,066</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Edward A. Brady</td>
+                      <td>3,478</td>
+                      <td>192</td>
+                      <td>57</td>
+                      <td>55</td>
+                      <td>3,782</td>
+                    </tr>
+                    <tr>
+                      <td>James A. O'Connell</td>
+                      <td>3,003</td>
+                      <td>133</td>
+                      <td>39</td>
+                      <td>39</td>
+                      <td>3,214</td>
+                    </tr>
+                    <tr>
+                      <td>C. Raymond Lyons</td>
+                      <td>2,681</td>
+                      <td>147</td>
+                      <td>47</td>
+                      <td>39</td>
+                      <td>2,914</td>
+                    </tr>
+                    <tr>
+                      <td>W. Douglas Smith</td>
+                      <td>1,531</td>
+                      <td>75</td>
+                      <td>28</td>
+                      <td>23</td>
+                      <td>1,657</td>
+                    </tr>
+                    <tr>
+                      <td>George E. Wildman</td>
+                      <td>1,242</td>
+                      <td>72</td>
+                      <td>26</td>
+                      <td>48</td>
+                      <td>1,388</td>
+                    </tr>
+                    <tr>
+                      <td>William F. McGovern</td>
+                      <td>1,116</td>
+                      <td>109</td>
+                      <td>29</td>
+                      <td>21</td>
+                      <td>1,275</td>
+                    </tr>
+                    <tr>
+                      <td>Thomas H. Sullivan</td>
+                      <td>771</td>
+                      <td>45</td>
+                      <td>22</td>
+                      <td>19</td>
+                      <td>857</td>
+                    </tr>
+                    <tr>
+                      <td>Patrick J. Moran</td>
+                      <td>742</td>
+                      <td>81</td>
+                      <td>17</td>
+                      <td>22</td>
+                      <td>862</td>
+                    </tr>
+                    <tr>
+                      <td>Walter Vogel</td>
+                      <td>573</td>
+                      <td>40</td>
+                      <td>19</td>
+                      <td>14</td>
+                      <td>646</td>
+                    </tr>
+                    <tr>
+                      <td>Elizabeth Perduk</td>
+                      <td>170</td>
+                      <td>23</td>
+                      <td>9</td>
+                      <td>0</td>
+                      <td>202</td>
+                    </tr>
+                    <tr>
+                      <td>Joseph Toth</td>
+                      <td>160</td>
+                      <td>21</td>
+                      <td>9</td>
+                      <td>3</td>
+                      <td>193</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li id="commission-election-may-14-1935" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 14, 1935</h4>
+              <span class="leader-years">Total Votes: 14,861 | Margin: 42</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#frederick-f-richardson">Frederick F. Richardson</a>: 7,977</strong><br />
+                <strong>George F. Baier: 7,631</strong><br />
+                <strong>James T. Shine: 7,101</strong><br />
+                <strong>Samuel D. Hoffman: 6,269</strong><br />
+                <strong><a href="/city-leaders.html#harry-w-dwyer">Harry W. Dwyer</a>: 6,198</strong><br />
+                John L. Snitzler: 6,156<br />
+                James A. Dempsey: 5,952<br />
+                John J. Morrison: 5,871<br />
+                John W. Zimmerman: 5,656<br />
+                James Kosa: 5,291<br />
+                Russell Fleming: 4,730<br />
+                Charles McIlvaine: 202<br />
+                John White: 115<br />
+                Saul Krieger: 99<br />
+                Bertha Watkins: 91<br />
+                Dora Chasen: 85<br />
+                Rose Risk: 81
+              </p>
+            </li>
+            <li id="commission-election-may-9-1939" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 9, 1939</h4>
+              <span class="leader-years">Total Votes: 13,712 | Margin: 190</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#richard-v-mulligan">Richard V. Mulligan</a>: 9,346</strong><br />
+                <strong><a href="/city-leaders.html#harry-w-dwyer">Harry W. Dwyer</a>: 8,162</strong><br />
+                <strong>George F. Baier: 7,758</strong><br />
+                <strong><a href="/city-leaders.html#frederick-f-richardson">Frederick F. Richardson</a>: 6,881</strong><br />
+                <strong>Joseph V. Egan: 6,635</strong><br />
+                Anthony F. Daly: 6,445<br />
+                James T. Shine: 6,270<br />
+                Calvin Cunnius, Jr.: 4,700<br />
+                John Kelly, Jr.: 2,318<br />
+                Alexander Henderson: 1,956
+              </p>
+            </li>
+            <li id="commission-election-may-11-1943" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 11, 1943</h4>
+              <span class="leader-years">Total Votes: 10,934 | Margin: 10</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#chester-w-paulus">Chester W. Paulus</a>: 6,276</strong><br />
+                <strong>Herbert D. Dailey: 6,242</strong><br />
+                <strong><a href="/city-leaders.html#harry-w-dwyer">Harry W. Dwyer</a>: 5,666</strong><br />
+                <strong>James T. Shine: 5,447</strong><br />
+                <strong>Thomas G. Radics: 4,394</strong><br />
+                Frederick F. Richardson: 4,384<br />
+                Russell H. Morris: 4,165<br />
+                Peter Biro: 3,520<br />
+                F. Herdman Harding: 2,665<br />
+                Calvin Cunnius Jr.: 2,586<br />
+                Geza Stamberger: 1,479<br />
+                William F. Harkins: 1,101<br />
+                Patrick H. Doyle: 1,075<br />
+                Charles G. Weingart: 787<br />
+                Edward P. Donahue: 634
+              </p>
+            </li>
+            <li id="commission-election-may-13-1947" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 13, 1947</h4>
+              <span class="leader-years">Total Votes: 13,564 | Margin: 3,728</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#john-a-lynch-sr">John A. Lynch, Sr.</a>: 8,503</strong><br />
+                <strong><a href="/city-leaders.html#chester-w-paulus">Chester W. Paulus</a>: 8,288</strong><br />
+                <strong>Herbert D. Dailey: 8,102</strong><br />
+                <strong>Thomas G. Radics: 7,505</strong><br />
+                <strong>James T. Shine: 7,200</strong><br />
+                Stephen V. R. Strong: 3,472<br />
+                Frederick F. Richardson: 3,067<br />
+                Leroy Morris: 2,905<br />
+                William F. Harkins: 2,676<br />
+                Sigmund Scharf: 2,341<br />
+                Frederick Tizzano: 2,300<br />
+                Herbert Hye: 2,044<br />
+                John Kelly, Jr.: 979<br />
+                John D. Colligan: 891<br />
+                George W. Bucko, Jr.: 880<br />
+                Frank C. Bohan: 685<br />
+                John "Jack" White: 615<br />
+                Willard C. Ferguson: 283
+              </p>
+            </li>
+            <li id="commission-election-may-8-1951" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 8, 1951</h4>
+              <span class="leader-years">Total Votes: 12,404 | Margin: 4,658</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#john-a-lynch-sr">John A. Lynch, Sr.</a>: 9,493</strong><br />
+                <strong><a href="/city-leaders.html#chester-w-paulus">Chester W. Paulus</a>: 8,849</strong><br />
+                <strong>Herbert D. Dailey: 8,830</strong><br />
+                <strong>Luke J. Horvath: 8,825</strong><br />
+                <strong>James T. Shine: 7,797</strong><br />
+                William Kreiger, Jr.: 3,139<br />
+                Marion H. Rieman: 2,825<br />
+                Joseph E. Zimmerman: 2,560<br />
+                Charles H. Wray: 2,115<br />
+                Charles S. Wallner: 1,992<br />
+                Michael Hahn: 830<br />
+                Louis Barrood: 580<br />
+                Josiah T. Kinsey: 517<br />
+                Clarence T. Bright: 315
+              </p>
+            </li>
+            <li id="commission-election-may-10-1955" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 10, 1955</h4>
+              <span class="leader-years">Total Votes: 11,523 | Margin: 6,222</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#chester-w-paulus-1955">Chester W. Paulus</a>: 9,621</strong><br />
+                <strong><a href="/city-leaders.html#john-a-lynch-sr">John A. Lynch, Sr.</a>: 9,581</strong><br />
+                <strong>Herbert D. Dailey: 9,451</strong><br />
+                <strong>Luke J. Horvath: 9,336</strong><br />
+                <strong>Felix N. Cantore: 8,837</strong><br />
+                Marion H. Rieman: 2,615<br />
+                Morris Shank: 1,439<br />
+                Michael Hahn: 890<br />
+                William Wilcox: 709<br />
+                Frank Pinter: 662<br />
+                David Mayerowitz: 572
+              </p>
+            </li>
+            <li id="commission-election-may-12-1959" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 12, 1959</h4>
+              <span class="leader-years">Total Votes: 10,906 | Margin: 3,865</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#chester-w-paulus-1955">Chester W. Paulus</a>: 6,961</strong><br />
+                <strong>Luke J. Horvath: 6,742</strong><br />
+                <strong>Herbert D. Dailey: 6,732</strong><br />
+                <strong>Felix N. Cantore: 6,477</strong><br />
+                <strong>James A. McGarry: 6,364</strong><br />
+                J. Robert Carlucci: 2,499<br />
+                James A. Borbely: 2,151<br />
+                Louis Schick: 2,142<br />
+                Robert L. Frame: 2,106<br />
+                Harry H. Holman: 1,825<br />
+                Frank E. Polansky: 1,779<br />
+                Marion H. Rieman: 1,478<br />
+                Edward J. McGlynn: 1,197<br />
+                Louis Barrood: 969<br />
+                Michael J. Loupassakis: 332<br />
+                Carles Ricardo: 243
+              </p>
+            </li>
+            <li id="commission-election-may-14-1963" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 14, 1963</h4>
+              <span class="leader-years">Total Votes: 9,889 | Margin: 3,546</span>
+              <p class="leader-notes">
+                <strong>John J. Hoagland: 7,294</strong><br />
+                <strong>Herbert D. Dailey: 6,960</strong><br />
+                <strong><a href="/city-leaders.html#chester-w-paulus-1955">Chester W. Paulus</a>: 6,320</strong><br />
+                <strong>Luke J. Horvath: 5,945</strong><br />
+                <strong>Felix N. Cantore: 5,897</strong><br />
+                Francis R. Lyons: 2,351<br />
+                James W. Waters, Sr.: 1,947<br />
+                J. Robert Carlucci: 1,862<br />
+                Michael Hahn: 671<br />
+                William Corrigan: 610<br />
+                Charles J. Shagi: 575<br />
+                Hyman Zadoff: 336
+              </p>
+            </li>
+            <li id="commission-election-may-9-1967" class="leader-item">
+              <h4 class="leader-name">Commission Election — May 9, 1967</h4>
+              <span class="leader-years">Total Votes: 11,020 | Margin: 87</span>
+              <p class="leader-notes">
+                <strong><a href="/city-leaders.html#patricia-q-sheehan">Patricia Q. Sheehan</a>: 6,149</strong><br />
+                <strong>Carl T. Valenti: 5,985</strong><br />
+                <strong>John A. Smith: 5,696</strong><br />
+                <strong><a href="/city-leaders.html#aldrage-b-cooper-jr">Aldrage B. Cooper, Jr.</a>: 5,366</strong><br />
+                <strong>William J. Cahill: 5,207</strong><br />
+                John J. Hoagland: 5,120<br />
+                Herbert D. Dailey: 3,838<br />
+                Felix N. Cantore: 3,516<br />
+                Luke J. Horvath: 3,472<br />
+                Chester W. Paulus: 3,309<br />
+                Gregory "Zip" Mackaronis: 1,864<br />
+                Leon P. Boyce: 1,722<br />
+                J. Robert Carlucci: 745<br />
+                John Novak: 340<br />
+                Andrew Shirokmann, Jr.: 210<br />
+                George H. Hye: 189<br />
+                Richard H. Kelton: 187
+              </p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>1970 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-2-1970" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 2, 1970</h4>
+              <span class="leader-years">Total Votes: 4,879 | Margin: 1,150</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#patricia-q-sheehan-1971">Patricia Q. Sheehan</a>: 2,533</strong><br />Vincent I. Cassera: 1,383<br />David J. Harris: 963</p>
+            </li>
+            <li id="general-election-november-3-1970" class="leader-item">
+              <h4 class="leader-name">General Election — November 3, 1970</h4>
+              <span class="leader-years">Total Votes: 10,102 | Margin: 501</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#patricia-q-sheehan-1971">Patricia Q. Sheehan</a> (Democrat): 5,202</strong><br />Ralph J. Muehlig (Independent): 4,701<br />Joseph Mangarella (Independent): 199</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>1974 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-4-1974" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 4, 1974</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#aldrage-b-cooper-jr">Aldrage B. Cooper, Jr.</a>: 637*</strong><br /><em>*Partial results; includes votes cast in Wards 1–4 only, with totals missing from Wards 5 and 6.</em></p>
+            </li>
+            <li id="general-election-november-5-1974" class="leader-item">
+              <h4 class="leader-name">General Election — November 5, 1974</h4>
+              <span class="leader-years">Total Votes: 10,319 | Margin: 1,742</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#richard-j-mulligan">Richard J. Mulligan</a> (Independent): 5,651</strong><br />Aldrage B. Cooper, Jr. (Democrat): 3,909<br />Bruce E. Newling (Independent): 759</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>1978 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-6-1978" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 6, 1978</h4>
+              <span class="leader-years">Total Votes: 6,053 | Margin: 645</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#john-a-lynch-jr">John A. Lynch, Jr.</a>: 3,349</strong><br />George Hendricks: 2,704</p>
+            </li>
+            <li id="republican-primary-election-june-6-1978" class="leader-item">
+              <h4 class="leader-name">Republican Primary Election — June 6, 1978</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong>Joseph Faroyh: 167</strong></p>
+            </li>
+            <li id="general-election-november-7-1978" class="leader-item">
+              <h4 class="leader-name">General Election — November 7, 1978</h4>
+              <span class="leader-years">Total Votes: 7,526 | Margin: 3,826</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#john-a-lynch-jr">John A. Lynch, Jr.</a> (Democrat): 5,161</strong><br />Ralph J. Muehlig (Independent): 1,335<br />David J. Harris (Independent): 1,030</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>1982 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-8-1982" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 8, 1982</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#john-a-lynch-jr">John A. Lynch, Jr.</a>: 1,895</strong></p>
+            </li>
+            <li id="general-election-november-2-1982" class="leader-item">
+              <h4 class="leader-name">General Election — November 2, 1982</h4>
+              <span class="leader-years">Total Votes: 8,124 | Margin: 3,284</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#john-a-lynch-jr">John A. Lynch, Jr.</a> (Democrat): 5,704</strong><br />David Meiswinkle (Independent): 2,420</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>1986 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-3-1986" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 3, 1986</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#john-a-lynch-jr">John A. Lynch, Jr.</a>: 1,282</strong></p>
+            </li>
+            <li id="republican-primary-election-june-3-1986" class="leader-item">
+              <h4 class="leader-name">Republican Primary Election — June 3, 1986</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong>David Meiswinkle: 248</strong></p>
+            </li>
+            <li id="general-election-november-4-1986" class="leader-item">
+              <h4 class="leader-name">General Election — November 4, 1986</h4>
+              <span class="leader-years">Total Votes: 6,624 | Margin: 1,792</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#john-a-lynch-jr">John A. Lynch, Jr.</a> (Democrat): 4,208</strong><br />David Meiswinkle (Republican): 2,416</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>1990 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-5-1990" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 5, 1990</h4>
+              <span class="leader-years">Total Votes: 4,144 | Margin: 480</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 2,312</strong><br />David Meiswinkle: 1,832</p>
+            </li>
+            <li id="republican-primary-election-june-5-1990" class="leader-item">
+              <h4 class="leader-name">Republican Primary Election — June 5, 1990</h4>
+              <span class="leader-years">Total Votes: 310 | Margin: 2</span>
+              <p class="leader-notes"><strong>Bruce Parker: 156</strong><br />Joseph Horvath: 154*<br /><em>*Official certified results initially showed Horvath winning 160–156, but a Judge invalidated 8 of Horvath's votes in a September 4, 1990 ruling, awarding the nomination to Parker.</em></p>
+            </li>
+            <li id="general-election-november-6-1990" class="leader-item">
+              <h4 class="leader-name">General Election — November 6, 1990</h4>
+              <span class="leader-years">Total Votes: 6,911 | Margin: 1,145</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 3,336</strong><br />Thomas Clark III (Independent): 2,191<br />James Neal (Independent): 766<br />Bruce Parker (Republican): 618</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>1994 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-7-1994" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 7, 1994</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 1,989</strong></p>
+            </li>
+            <li id="general-election-november-8-1994" class="leader-item">
+              <h4 class="leader-name">General Election — November 8, 1994</h4>
+              <span class="leader-years">Total Votes: 5,812 | Margin: 2,222</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 4,017</strong><br />James Neal (Independent): 1,795</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>1998 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-2-1998" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 2, 1998</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 843</strong></p>
+            </li>
+            <li id="republican-primary-election-june-2-1998" class="leader-item">
+              <h4 class="leader-name">Republican Primary Election — June 2, 1998</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong>Frank Bright: 53</strong></p>
+            </li>
+            <li id="general-election-november-3-1998" class="leader-item">
+              <h4 class="leader-name">General Election — November 3, 1998</h4>
+              <span class="leader-years">Total Votes: 5,992 | Margin: 2,380</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 3,427</strong><br />James Neal (Independent): 1,047<br />Michael Shapiro (Independent): 1,021<br />Frank Bright (Republican): 497</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>2002 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-4-2002" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 4, 2002</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 877</strong></p>
+            </li>
+            <li id="general-election-november-5-2002" class="leader-item">
+              <h4 class="leader-name">General Election — November 5, 2002</h4>
+              <span class="leader-years">Total Votes: 5,044 | Margin: 2,312</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 3,229</strong><br />Keith Thomas (Independent): 917<br />James Neal (Independent): 898</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>2006 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-6-2006" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 6, 2006</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 788</strong></p>
+            </li>
+            <li id="general-election-november-7-2006" class="leader-item">
+              <h4 class="leader-name">General Election — November 7, 2006</h4>
+              <span class="leader-years">Total Votes: 4,610 | Margin: 2,722</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 3,666</strong><br />James Neal (Independent): 944</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>2010 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-8-2010" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 8, 2010</h4>
+              <span class="leader-years">Total Votes: 3,273 | Margin: 745</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 2,009</strong><br />Patricia Bombelyn: 1,264</p>
+            </li>
+            <li id="general-election-november-2-2010" class="leader-item">
+              <h4 class="leader-name">General Election — November 2, 2010</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 3,816</strong></p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>2014 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-3-2014" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 3, 2014</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 689</strong></p>
+            </li>
+            <li id="general-election-november-4-2014" class="leader-item">
+              <h4 class="leader-name">General Election — November 4, 2014</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 3,019</strong></p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>2018 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-5-2018" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 5, 2018</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 1,166</strong></p>
+            </li>
+            <li id="general-election-november-6-2018" class="leader-item">
+              <h4 class="leader-name">General Election — November 6, 2018</h4>
+              <span class="leader-years">Total Votes: 7,699 | Margin: 4,097</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 5,898</strong><br />Charles Kratovil (Independent): 1,801</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>2022 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-7-2022" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 7, 2022</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 956</strong></p>
+            </li>
+            <li id="republican-primary-election-june-7-2022" class="leader-item">
+              <h4 class="leader-name">Republican Primary Election — June 7, 2022</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong>Maria Concepcion Powell: 90</strong></p>
+            </li>
+            <li id="general-election-november-8-2022" class="leader-item">
+              <h4 class="leader-name">General Election — November 8, 2022</h4>
+              <span class="leader-years">Total Votes: 4,454 | Margin: 1,613</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 2,826</strong><br />Charles Kratovil (Independent): 1,213<br />Maria Concepcion Powell (Republican): 415</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="era-group" open>
+        <summary>2026 Mayor Elections</summary>
+        <div class="era-content">
+          <ul class="leader-list">
+            <li id="democratic-primary-election-june-2-2026" class="leader-item">
+              <h4 class="leader-name">Democratic Primary Election — June 2, 2026</h4>
+              <span class="leader-years">Total Votes: 2,673 | Margin: 327</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a>: 1,500</strong><br />Charles Kratovil: 1,173</p>
+            </li>
+            <li id="general-election-november-3-2026" class="leader-item">
+              <h4 class="leader-name">General Election — November 3, 2026</h4>
+              <span class="leader-years">Uncontested</span>
+              <p class="leader-notes"><strong><a href="/city-leaders.html#james-m-cahill">James M. Cahill</a> (Democrat): 5,664</strong></p>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+<footer>
+    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
+  </footer>
+
+<script type="text/plain" id="raw-1915-data">
+Candidate	First Choice	Second Choice	Third Choice	Last Choice	Total
+EDWARD F. FARRINGTON	2306	270	135	34	2745
+EDWARD J. HOUGHTON	2259	280	106	20	2665
+JAMES MERSHON	1464	485	152	41	2142
+JOHN J. MORRISON	1488	440	156	31	2115
+CHARLES A. OLIVER, SR.	1492	257	88	26	1863
+JOSEPH J. FEASTER	1386	306	91	23	1806
+AUSTIN SCOTT	1447	205	68	26	1746
+EDWARD A. BRADY	823	440	149	41	1453
+CHARLES H. MORRIS	803	379	167	52	1401
+WILLIAM H. BENEDICT	912	258	95	38	1303
+PETER KINNEY	842	300	114	29	1285
+ASHER ATKINSON	623	426	176	38	1263
+ELMER E. WYCKOFF	474	397	286	93	1250
+HOWARD V. BUTTLER	582	398	140	43	1163
+DOUWE D. WILLIAMSON	392	387	217	55	1051
+WILLIAM R. REED	477	324	158	40	999
+HENRY D. HOBSON	327	363	184	64	938
+JOHN L. SNITZLER	409	271	183	57	920
+EDWARD BURT	372	276	123	34	805
+RALPH T. HOLMAN	299	276	177	51	803
+WILLIAM M. VAN NUIS, JR.	214	288	179	84	765
+JOHN P. WALL	170	265	231	55	721
+ANDREW W. WINCKLER	219	244	186	62	711
+EDWARD R. HAYES	325	243	108	29	705
+FREDERICK A. HENDRICKS	204	255	195	48	702
+ALPHONSUS J. MARTIN	187	224	174	46	631
+F. WILLIAM MILLER	278	181	104	47	610
+WILLIAM R. JANEWAY	132	232	171	62	597
+GILES H. HULLFISH	117	192	181	66	556
+CHAS. A. McCORMICK, JR.	133	177	132	42	484
+J. BROGNARD WRIGHT	48	147	195	83	473
+MICHAEL JELIN	201	150	74	43	468
+WILLIAM H. BOYLAN	94	201	125	42	462
+HARVEY B. GROVES	103	153	150	56	462
+PETER A. TENNYSON	123	159	121	41	444
+CHARLES R. DEY	69	142	149	61	421
+THOMAS L. ACKEN	102	122	105	57	386
+JOSEPH POKORNY	158	79	107	37	381
+F. RANDOLPH STOUT	54	95	144	68	361
+JOHN WATSON	66	103	126	61	356
+EDWARD J. CAHILL	76	123	88	43	330
+JAMES J. McCLOSKEY	82	124	88	35	329
+HENRY SEIFFERT	39	91	130	59	319
+HENRY E. AUSTIN	91	82	83	45	301
+BENJAMIN I. SMITH	32	119	92	49	292
+ANDREW GEBHARDT	65	97	75	46	283
+GEORGE CATHERS	57	113	65	34	269
+GEORGE W. COLLINS	81	81	83	22	267
+JOSEPH FERTIG	124	96	29	13	262
+JOSEPH H. FREEDMAN	115	63	23	21	222
+JOHN H. MOORE	60	65	51	28	204
+WILLIAM T. HAYES	56	55	37	33	181
+JAMES RACZ	89	13	13	18	133
+JASON B. SMITH	28	40	28	25	121
+JACOB E. NAGLE	30	25	28	29	112
+HERBERT J. SMITH	17	15	27	25	84
+ANTHONY C. RITZ	23	14	16	17	70
+
+  </script>
+
+  <script>
+    (function () {
+      const rawEl = document.getElementById("raw-1915-data");
+      const tbody = document.getElementById("commission-1915-body");
+      if (!rawEl || !tbody) return;
+
+      function formatName(str) {
+        return str
+          .toLowerCase()
+          .replace(/ ([a-z])/g, (m) => m.toUpperCase())
+          .replace(/ Mccormick /g, "McCormick")
+          .replace(/ Mccloskey /g, "McCloskey")
+          .replace(/ Sr\./g, "Sr.")
+          .replace(/ Jr\./g, "Jr.");
+      }
+
+      const lines = rawEl.textContent
+        .split(/
+?
+/)
+        .map((l) => l.trim())
+        .filter((l) => l && !/^Candidate /i.test(l) && l !== "PASTE_1915_SPREADSHEET_ROWS_HERE");
+
+      lines.forEach((line, index) => {
+        const parts = line.split(/	+/).map((p) => p.trim()).filter(Boolean);
+        if (parts.length < 6) return;
+
+        const isWinner = index < 5;
+        const tr = document.createElement("tr");
+        if (isWinner) tr.className = "elected";
+
+        const cells = [
+          formatName(parts[0]),
+          Number(parts[1]).toLocaleString("en-US"),
+          Number(parts[2]).toLocaleString("en-US"),
+          Number(parts[3]).toLocaleString("en-US"),
+          Number(parts[4]).toLocaleString("en-US"),
+          Number(parts[5]).toLocaleString("en-US")
+        ];
+
+        cells.forEach((val) => {
+          const td = document.createElement("td");
+          if (isWinner) {
+            const strong = document.createElement("strong");
+            const mayorAnchors1915 = {
+              "Edward F. Farrington": "edward-farrington",
+              "John J. Morrison": "john-j-morrison-1918"
+            };
+            if (mayorAnchors1915[val]) {
+              const a = document.createElement("a");
+              a.href = `/city-leaders.html#${mayorAnchors1915[val]}`;
+              a.textContent = val;
+              strong.appendChild(a);
+            } else {
+              strong.textContent = val;
+            }
+            td.appendChild(strong);
+          } else {
+            td.textContent = val;
+          }
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    })();
+  </script>
+</body>
+</html>
