@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Election Results — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
-<style>
+  <style>
     .gov-section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -83,23 +83,14 @@
       padding-bottom: 0;
       border-bottom: none;
     }
-    .leader-item.has-photo {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.25rem;
+    .leader-item[id] {
+      scroll-margin-top: 1.25rem;
     }
-    .leader-photo {
-      width: 150px;
-      max-width: 100%;
-      height: auto;
+    .leader-item[id]:target {
+      background: #faf6ed;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
       border-radius: 4px;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-      display: block;
-    }
-    .leader-info {
-      flex: 1;
-      min-width: 0;
     }
     .leader-name {
       margin: 0 0 0.15rem;
@@ -151,32 +142,13 @@
     table.election-table th:first-child,
     table.election-table td:first-child {
       text-align: left;
-      font-weight: 600;
       color: var(--navy);
     }
     table.election-table tbody tr.elected td {
       background: #f4f7f2;
-      font-weight: 700;
     }
     table.election-table tbody tr:hover td {
       background: #f8f5ef;
-    }
-    @media (max-width: 640px) {
-      .leader-item.has-photo {
-        flex-direction: column;
-      }
-      .leader-photo {
-        width: 180px;
-      }
-    }
-    .leader-item[id] {
-      scroll-margin-top: 1.25rem;
-    }
-    .leader-item[id]:target {
-      background: #faf6ed;
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-      border-radius: 4px;
     }
     .leader-notes a,
     table.election-table td a {
@@ -192,7 +164,7 @@
   </style>
 </head>
 <body>
-<header>
+  <header>
     <div class="container">
       <h1><a href="/">Hub City History</a></h1>
       <p>The Rich History of the City of New Brunswick, New Jersey</p>
@@ -218,7 +190,7 @@
   <main class="container">
     <h2>Election Results</h2>
 
-<section class="gov-section" aria-labelledby="election-results">
+    <section class="gov-section" aria-labelledby="election-results">
       <h3 id="election-results">Election Results</h3>
 
       <details class="era-group" open>
@@ -351,210 +323,464 @@
                       <th>3rd Choice</th>
                       <th>Other Choice</th>
                       <th>Total Votes</th>
-<tr class="elected">
-<td><strong>Edward F. Farrington</strong></td><td><strong>2306</strong></td><td><strong>270</strong></td><td><strong>135</strong></td><td><strong>34</strong></td><td><strong>2745</strong></td>
-</tr>
-<tr class="elected">
-<td><strong>Edward J. Houghton</strong></td><td><strong>2259</strong></td><td><strong>280</strong></td><td><strong>106</strong></td><td><strong>20</strong></td><td><strong>2665</strong></td>
-</tr>
-<tr class="elected">
-<td><strong>James Mershon</strong></td><td><strong>1464</strong></td><td><strong>485</strong></td><td><strong>152</strong></td><td><strong>41</strong></td><td><strong>2142</strong></td>
-</tr>
-<tr class="elected">
-<td><strong>John J. Morrison</strong></td><td><strong>1488</strong></td><td><strong>440</strong></td><td><strong>156</strong></td><td><strong>31</strong></td><td><strong>2115</strong></td>
-</tr>
-<tr class="elected">
-<td><strong>Charles A. Oliver, Sr.</strong></td><td><strong>1492</strong></td><td><strong>257</strong></td><td><strong>88</strong></td><td><strong>26</strong></td><td><strong>1863</strong></td>
-</tr>
-<tr>
-<td>Joseph J. Feaster</td><td>1386</td><td>306</td><td>91</td><td>23</td><td>1806</td>
-</tr>
-<tr>
-<td>Austin Scott</td><td>1447</td><td>205</td><td>68</td><td>26</td><td>1746</td>
-</tr>
-<tr>
-<td>Edward A. Brady</td><td>823</td><td>440</td><td>149</td><td>41</td><td>1453</td>
-</tr>
-<tr>
-<td>Charles H. Morris</td><td>803</td><td>379</td><td>167</td><td>52</td><td>1401</td>
-</tr>
-<tr>
-<td>William H. Benedict</td><td>912</td><td>258</td><td>95</td><td>38</td><td>1303</td>
-</tr>
-<tr>
-<td>Peter Kinney</td><td>842</td><td>300</td><td>114</td><td>29</td><td>1285</td>
-</tr>
-<tr>
-<td>Asher Atkinson</td><td>623</td><td>426</td><td>176</td><td>38</td><td>1263</td>
-</tr>
-<tr>
-<td>Elmer E. Wyckoff</td><td>474</td><td>397</td><td>286</td><td>93</td><td>1250</td>
-</tr>
-<tr>
-<td>Howard V. Buttler</td><td>582</td><td>398</td><td>140</td><td>43</td><td>1163</td>
-</tr>
-<tr>
-<td>Douwe D. Williamson</td><td>392</td><td>387</td><td>217</td><td>55</td><td>1051</td>
-</tr>
-<tr>
-<td>William R. Reed</td><td>477</td><td>324</td><td>158</td><td>40</td><td>999</td>
-</tr>
-<tr>
-<td>Henry D. Hobson</td><td>327</td><td>363</td><td>184</td><td>64</td><td>938</td>
-</tr>
-<tr>
-<td>John L. Snitzler</td><td>409</td><td>271</td><td>183</td><td>57</td><td>920</td>
-</tr>
-<tr>
-<td>Edward Burt</td><td>372</td><td>276</td><td>123</td><td>34</td><td>805</td>
-</tr>
-<tr>
-<td>Ralph T. Holman</td><td>299</td><td>276</td><td>177</td><td>51</td><td>803</td>
-</tr>
-<tr>
-<td>William M. Van Nuis, Jr.</td><td>214</td><td>288</td><td>179</td><td>84</td><td>765</td>
-</tr>
-<tr>
-<td>John P. Wall</td><td>170</td><td>265</td><td>231</td><td>55</td><td>721</td>
-</tr>
-<tr>
-<td>Andrew W. Winckler</td><td>219</td><td>244</td><td>186</td><td>62</td><td>711</td>
-</tr>
-<tr>
-<td>Edward R. Hayes</td><td>325</td><td>243</td><td>108</td><td>29</td><td>705</td>
-</tr>
-<tr>
-<td>Frederick A. Hendricks</td><td>204</td><td>255</td><td>195</td><td>48</td><td>702</td>
-</tr>
-<tr>
-<td>Alphonsus J. Martin</td><td>187</td><td>224</td><td>174</td><td>46</td><td>631</td>
-</tr>
-<tr>
-<td>F. William Miller</td><td>278</td><td>181</td><td>104</td><td>47</td><td>610</td>
-</tr>
-<tr>
-<td>William R. Janeway</td><td>132</td><td>232</td><td>171</td><td>62</td><td>597</td>
-</tr>
-<tr>
-<td>Giles H. Hullfish</td><td>117</td><td>192</td><td>181</td><td>66</td><td>556</td>
-</tr>
-<tr>
-<td>Chas. A. McCormick, Jr.</td><td>133</td><td>177</td><td>132</td><td>42</td><td>484</td>
-</tr>
-<tr>
-<td>J. Brognard Wright</td><td>48</td><td>147</td><td>195</td><td>83</td><td>473</td>
-</tr>
-<tr>
-<td>Michael Jelin</td><td>201</td><td>150</td><td>74</td><td>43</td><td>468</td>
-</tr>
-<tr>
-<td>William H. Boylan</td><td>94</td><td>201</td><td>125</td><td>42</td><td>462</td>
-</tr>
-<tr>
-<td>Harvey B. Groves</td><td>103</td><td>153</td><td>150</td><td>56</td><td>462</td>
-</tr>
-<tr>
-<td>Peter A. Tennyson</td><td>123</td><td>159</td><td>121</td><td>41</td><td>444</td>
-</tr>
-<tr>
-<td>Charles R. Dey</td><td>69</td><td>142</td><td>149</td><td>61</td><td>421</td>
-</tr>
-<tr>
-<td>Thomas L. Acken</td><td>102</td><td>122</td><td>105</td><td>57</td><td>386</td>
-</tr>
-<tr>
-<td>Joseph Pokorny</td><td>158</td><td>79</td><td>107</td><td>37</td><td>381</td>
-</tr>
-<tr>
-<td>F. Randolph Stout</td><td>54</td><td>95</td><td>144</td><td>68</td><td>361</td>
-</tr>
-<tr>
-<td>John Watson</td><td>66</td><td>103</td><td>126</td><td>61</td><td>356</td>
-</tr>
-<tr>
-<td>Edward J. Cahill</td><td>76</td><td>123</td><td>88</td><td>43</td><td>330</td>
-</tr>
-<tr>
-<td>James J. McCloskey</td><td>82</td><td>124</td><td>88</td><td>35</td><td>329</td>
-</tr>
-<tr>
-<td>Henry Seiffert</td><td>39</td><td>91</td><td>130</td><td>59</td><td>319</td>
-</tr>
-<tr>
-<td>Henry E. Austin</td><td>91</td><td>82</td><td>83</td><td>45</td><td>301</td>
-</tr>
-<tr>
-<td>Benjamin I. Smith</td><td>32</td><td>119</td><td>92</td><td>49</td><td>292</td>
-</tr>
-<tr>
-<td>Andrew Gebhardt</td><td>65</td><td>97</td><td>75</td><td>46</td><td>283</td>
-</tr>
-<tr>
-<td>George Cathers</td><td>57</td><td>113</td><td>65</td><td>34</td><td>269</td>
-</tr>
-<tr>
-<td>George W. Collins</td><td>81</td><td>81</td><td>83</td><td>22</td><td>267</td>
-</tr>
-<tr>
-<td>Joseph Fertig</td><td>124</td><td>96</td><td>29</td><td>13</td><td>262</td>
-</tr>
-<tr>
-<td>Joseph H. Freedman</td><td>115</td><td>63</td><td>23</td><td>21</td><td>222</td>
-</tr>
-<tr>
-<td>John H. Moore</td><td>60</td><td>65</td><td>51</td><td>28</td><td>204</td>
-</tr>
-<tr>
-<td>William T. Hayes</td><td>56</td><td>55</td><td>37</td><td>33</td><td>181</td>
-</tr>
-<tr>
-<td>James Racz</td><td>89</td><td>13</td><td>13</td><td>18</td><td>133</td>
-</tr>
-<tr>
-<td>Jason B. Smith</td><td>28</td><td>40</td><td>28</td><td>25</td><td>121</td>
-</tr>
-<tr>
-<td>Jacob E. Nagle</td><td>30</td><td>25</td><td>28</td><td>29</td><td>112</td>
-</tr>
-<tr>
-<td>Herbert J. Smith</td><td>17</td><td>15</td><td>27</td><td>25</td><td>84</td>
-</tr>
-<tr>
-<td>Anthony C. Ritz</td><td>23</td><td>14</td><td>16</td><td>17</td><td>70</td>
                     </tr>
                   </thead>
                   <tbody>
                     <tr class="elected">
-                      <td><strong>Joseph J. Feaster</strong></td>
-                      <td><strong>2,453</strong></td>
-                      <td><strong>203</strong></td>
-                      <td><strong>46</strong></td>
-                      <td><strong>32</strong></td>
-                      <td><strong>2,734</strong></td>
+                      <td><strong><a href="/city-leaders.html#edward-farrington">Edward F. Farrington</a></strong></td>
+                      <td>2,306</td>
+                      <td>270</td>
+                      <td>135</td>
+                      <td>34</td>
+                      <td>2,745</td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Edward J. Houghton</strong></td>
+                      <td>2,259</td>
+                      <td>280</td>
+                      <td>106</td>
+                      <td>20</td>
+                      <td>2,665</td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>James Mershon</strong></td>
+                      <td>1,464</td>
+                      <td>485</td>
+                      <td>152</td>
+                      <td>41</td>
+                      <td>2,142</td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong><a href="/city-leaders.html#john-j-morrison-1918">John J. Morrison</a></strong></td>
+                      <td>1,488</td>
+                      <td>440</td>
+                      <td>156</td>
+                      <td>31</td>
+                      <td>2,115</td>
+                    </tr>
+                    <tr class="elected">
+                      <td><strong>Charles A. Oliver, Sr.</strong></td>
+                      <td>1,492</td>
+                      <td>257</td>
+                      <td>88</td>
+                      <td>26</td>
+                      <td>1,863</td>
                     </tr>
                     <tr>
-                      <td>George F. Baier</td>
-                      <td>1,027</td>
-                      <td>210</td>
-                      <td>53</td>
-                      <td>7</td>
-                      <td>1,297</td>
+                      <td>Joseph J. Feaster</td>
+                      <td>1,386</td>
+                      <td>306</td>
+                      <td>91</td>
+                      <td>23</td>
+                      <td>1,806</td>
+                    </tr>
+                    <tr>
+                      <td>Austin Scott</td>
+                      <td>1,447</td>
+                      <td>205</td>
+                      <td>68</td>
+                      <td>26</td>
+                      <td>1,746</td>
+                    </tr>
+                    <tr>
+                      <td>Edward A. Brady</td>
+                      <td>823</td>
+                      <td>440</td>
+                      <td>149</td>
+                      <td>41</td>
+                      <td>1,453</td>
+                    </tr>
+                    <tr>
+                      <td>Charles H. Morris</td>
+                      <td>803</td>
+                      <td>379</td>
+                      <td>167</td>
+                      <td>52</td>
+                      <td>1,401</td>
+                    </tr>
+                    <tr>
+                      <td>William H. Benedict</td>
+                      <td>912</td>
+                      <td>258</td>
+                      <td>95</td>
+                      <td>38</td>
+                      <td>1,303</td>
+                    </tr>
+                    <tr>
+                      <td>Peter Kinney</td>
+                      <td>842</td>
+                      <td>300</td>
+                      <td>114</td>
+                      <td>29</td>
+                      <td>1,285</td>
+                    </tr>
+                    <tr>
+                      <td>Asher Atkinson</td>
+                      <td>623</td>
+                      <td>426</td>
+                      <td>176</td>
+                      <td>38</td>
+                      <td>1,263</td>
+                    </tr>
+                    <tr>
+                      <td>Elmer E. Wyckoff</td>
+                      <td>474</td>
+                      <td>397</td>
+                      <td>286</td>
+                      <td>93</td>
+                      <td>1,250</td>
+                    </tr>
+                    <tr>
+                      <td>Howard V. Buttler</td>
+                      <td>582</td>
+                      <td>398</td>
+                      <td>140</td>
+                      <td>43</td>
+                      <td>1,163</td>
+                    </tr>
+                    <tr>
+                      <td>Douwe D. Williamson</td>
+                      <td>392</td>
+                      <td>387</td>
+                      <td>217</td>
+                      <td>55</td>
+                      <td>1,051</td>
+                    </tr>
+                    <tr>
+                      <td>William R. Reed</td>
+                      <td>477</td>
+                      <td>324</td>
+                      <td>158</td>
+                      <td>40</td>
+                      <td>999</td>
+                    </tr>
+                    <tr>
+                      <td>Henry D. Hobson</td>
+                      <td>327</td>
+                      <td>363</td>
+                      <td>184</td>
+                      <td>64</td>
+                      <td>938</td>
+                    </tr>
+                    <tr>
+                      <td>John L. Snitzler</td>
+                      <td>409</td>
+                      <td>271</td>
+                      <td>183</td>
+                      <td>57</td>
+                      <td>920</td>
+                    </tr>
+                    <tr>
+                      <td>Edward Burt</td>
+                      <td>372</td>
+                      <td>276</td>
+                      <td>123</td>
+                      <td>34</td>
+                      <td>805</td>
+                    </tr>
+                    <tr>
+                      <td>Ralph T. Holman</td>
+                      <td>299</td>
+                      <td>276</td>
+                      <td>177</td>
+                      <td>51</td>
+                      <td>803</td>
+                    </tr>
+                    <tr>
+                      <td>William M. Van Nuis, Jr.</td>
+                      <td>214</td>
+                      <td>288</td>
+                      <td>179</td>
+                      <td>84</td>
+                      <td>765</td>
+                    </tr>
+                    <tr>
+                      <td>John P. Wall</td>
+                      <td>170</td>
+                      <td>265</td>
+                      <td>231</td>
+                      <td>55</td>
+                      <td>721</td>
+                    </tr>
+                    <tr>
+                      <td>Andrew W. Winckler</td>
+                      <td>219</td>
+                      <td>244</td>
+                      <td>186</td>
+                      <td>62</td>
+                      <td>711</td>
+                    </tr>
+                    <tr>
+                      <td>Edward R. Hayes</td>
+                      <td>325</td>
+                      <td>243</td>
+                      <td>108</td>
+                      <td>29</td>
+                      <td>705</td>
+                    </tr>
+                    <tr>
+                      <td>Frederick A. Hendricks</td>
+                      <td>204</td>
+                      <td>255</td>
+                      <td>195</td>
+                      <td>48</td>
+                      <td>702</td>
+                    </tr>
+                    <tr>
+                      <td>Alphonsus J. Martin</td>
+                      <td>187</td>
+                      <td>224</td>
+                      <td>174</td>
+                      <td>46</td>
+                      <td>631</td>
+                    </tr>
+                    <tr>
+                      <td>F. William Miller</td>
+                      <td>278</td>
+                      <td>181</td>
+                      <td>104</td>
+                      <td>47</td>
+                      <td>610</td>
+                    </tr>
+                    <tr>
+                      <td>William R. Janeway</td>
+                      <td>132</td>
+                      <td>232</td>
+                      <td>171</td>
+                      <td>62</td>
+                      <td>597</td>
+                    </tr>
+                    <tr>
+                      <td>Giles H. Hullfish</td>
+                      <td>117</td>
+                      <td>192</td>
+                      <td>181</td>
+                      <td>66</td>
+                      <td>556</td>
                     </tr>
                     <tr>
                       <td>Chas. A. McCormick, Jr.</td>
-                      <td>166</td>
-                      <td>217</td>
-                      <td>112</td>
-                      <td>22</td>
-                      <td>517</td>
+                      <td>133</td>
+                      <td>177</td>
+                      <td>132</td>
+                      <td>42</td>
+                      <td>484</td>
                     </tr>
                     <tr>
-                      <td>F. R. Stout</td>
-                      <td>132</td>
-                      <td>184</td>
-                      <td>53</td>
+                      <td>J. Brognard Wright</td>
+                      <td>48</td>
+                      <td>147</td>
+                      <td>195</td>
+                      <td>83</td>
+                      <td>473</td>
+                    </tr>
+                    <tr>
+                      <td>Michael Jelin</td>
+                      <td>201</td>
+                      <td>150</td>
+                      <td>74</td>
+                      <td>43</td>
+                      <td>468</td>
+                    </tr>
+                    <tr>
+                      <td>William H. Boylan</td>
+                      <td>94</td>
+                      <td>201</td>
+                      <td>125</td>
                       <td>42</td>
-                      <td>411</td>
+                      <td>462</td>
+                    </tr>
+                    <tr>
+                      <td>Harvey B. Groves</td>
+                      <td>103</td>
+                      <td>153</td>
+                      <td>150</td>
+                      <td>56</td>
+                      <td>462</td>
+                    </tr>
+                    <tr>
+                      <td>Peter A. Tennyson</td>
+                      <td>123</td>
+                      <td>159</td>
+                      <td>121</td>
+                      <td>41</td>
+                      <td>444</td>
+                    </tr>
+                    <tr>
+                      <td>Charles R. Dey</td>
+                      <td>69</td>
+                      <td>142</td>
+                      <td>149</td>
+                      <td>61</td>
+                      <td>421</td>
+                    </tr>
+                    <tr>
+                      <td>Thomas L. Acken</td>
+                      <td>102</td>
+                      <td>122</td>
+                      <td>105</td>
+                      <td>57</td>
+                      <td>386</td>
+                    </tr>
+                    <tr>
+                      <td>Joseph Pokorny</td>
+                      <td>158</td>
+                      <td>79</td>
+                      <td>107</td>
+                      <td>37</td>
+                      <td>381</td>
+                    </tr>
+                    <tr>
+                      <td>F. Randolph Stout</td>
+                      <td>54</td>
+                      <td>95</td>
+                      <td>144</td>
+                      <td>68</td>
+                      <td>361</td>
+                    </tr>
+                    <tr>
+                      <td>John Watson</td>
+                      <td>66</td>
+                      <td>103</td>
+                      <td>126</td>
+                      <td>61</td>
+                      <td>356</td>
+                    </tr>
+                    <tr>
+                      <td>Edward J. Cahill</td>
+                      <td>76</td>
+                      <td>123</td>
+                      <td>88</td>
+                      <td>43</td>
+                      <td>330</td>
+                    </tr>
+                    <tr>
+                      <td>James J. McCloskey</td>
+                      <td>82</td>
+                      <td>124</td>
+                      <td>88</td>
+                      <td>35</td>
+                      <td>329</td>
+                    </tr>
+                    <tr>
+                      <td>Henry Seiffert</td>
+                      <td>39</td>
+                      <td>91</td>
+                      <td>130</td>
+                      <td>59</td>
+                      <td>319</td>
+                    </tr>
+                    <tr>
+                      <td>Henry E. Austin</td>
+                      <td>91</td>
+                      <td>82</td>
+                      <td>83</td>
+                      <td>45</td>
+                      <td>301</td>
+                    </tr>
+                    <tr>
+                      <td>Benjamin I. Smith</td>
+                      <td>32</td>
+                      <td>119</td>
+                      <td>92</td>
+                      <td>49</td>
+                      <td>292</td>
+                    </tr>
+                    <tr>
+                      <td>Andrew Gebhardt</td>
+                      <td>65</td>
+                      <td>97</td>
+                      <td>75</td>
+                      <td>46</td>
+                      <td>283</td>
+                    </tr>
+                    <tr>
+                      <td>George Cathers</td>
+                      <td>57</td>
+                      <td>113</td>
+                      <td>65</td>
+                      <td>34</td>
+                      <td>269</td>
+                    </tr>
+                    <tr>
+                      <td>George W. Collins</td>
+                      <td>81</td>
+                      <td>81</td>
+                      <td>83</td>
+                      <td>22</td>
+                      <td>267</td>
+                    </tr>
+                    <tr>
+                      <td>Joseph Fertig</td>
+                      <td>124</td>
+                      <td>96</td>
+                      <td>29</td>
+                      <td>13</td>
+                      <td>262</td>
+                    </tr>
+                    <tr>
+                      <td>Joseph H. Freedman</td>
+                      <td>115</td>
+                      <td>63</td>
+                      <td>23</td>
+                      <td>21</td>
+                      <td>222</td>
+                    </tr>
+                    <tr>
+                      <td>John H. Moore</td>
+                      <td>60</td>
+                      <td>65</td>
+                      <td>51</td>
+                      <td>28</td>
+                      <td>204</td>
+                    </tr>
+                    <tr>
+                      <td>William T. Hayes</td>
+                      <td>56</td>
+                      <td>55</td>
+                      <td>37</td>
+                      <td>33</td>
+                      <td>181</td>
+                    </tr>
+                    <tr>
+                      <td>James Racz</td>
+                      <td>89</td>
+                      <td>13</td>
+                      <td>13</td>
+                      <td>18</td>
+                      <td>133</td>
+                    </tr>
+                    <tr>
+                      <td>Jason B. Smith</td>
+                      <td>28</td>
+                      <td>40</td>
+                      <td>28</td>
+                      <td>25</td>
+                      <td>121</td>
+                    </tr>
+                    <tr>
+                      <td>Jacob E. Nagle</td>
+                      <td>30</td>
+                      <td>25</td>
+                      <td>28</td>
+                      <td>29</td>
+                      <td>112</td>
+                    </tr>
+                    <tr>
+                      <td>Herbert J. Smith</td>
+                      <td>17</td>
+                      <td>15</td>
+                      <td>27</td>
+                      <td>25</td>
+                      <td>84</td>
+                    </tr>
+                    <tr>
+                      <td>Anthony C. Ritz</td>
+                      <td>23</td>
+                      <td>14</td>
+                      <td>16</td>
+                      <td>17</td>
+                      <td>70</td>
                     </tr>
                   </tbody>
                 </table>
@@ -578,11 +804,11 @@
                   <tbody>
                     <tr class="elected">
                       <td><strong>Joseph J. Feaster</strong></td>
-                      <td><strong>2,453</strong></td>
-                      <td><strong>203</strong></td>
-                      <td><strong>46</strong></td>
-                      <td><strong>32</strong></td>
-                      <td><strong>2,734</strong></td>
+                      <td>2,453</td>
+                      <td>203</td>
+                      <td>46</td>
+                      <td>32</td>
+                      <td>2,734</td>
                     </tr>
                     <tr>
                       <td>George F. Baier</td>
@@ -630,43 +856,43 @@
                   <tbody>
                     <tr class="elected">
                       <td><strong><a href="/city-leaders.html#john-j-morrison-1918">John J. Morrison</a></strong></td>
-                      <td><strong>3,297</strong></td>
-                      <td><strong>153</strong></td>
-                      <td><strong>47</strong></td>
-                      <td><strong>42</strong></td>
-                      <td><strong>3,539</strong></td>
+                      <td>3,297</td>
+                      <td>153</td>
+                      <td>47</td>
+                      <td>42</td>
+                      <td>3,539</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>Joseph J. Feaster</strong></td>
-                      <td><strong>2,979</strong></td>
-                      <td><strong>134</strong></td>
-                      <td><strong>50</strong></td>
-                      <td><strong>45</strong></td>
-                      <td><strong>3,208</strong></td>
+                      <td>2,979</td>
+                      <td>134</td>
+                      <td>50</td>
+                      <td>45</td>
+                      <td>3,208</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>William C. Jaques</strong></td>
-                      <td><strong>2,936</strong></td>
-                      <td><strong>404</strong></td>
-                      <td><strong>52</strong></td>
-                      <td><strong>48</strong></td>
-                      <td><strong>3,440</strong></td>
+                      <td>2,936</td>
+                      <td>404</td>
+                      <td>52</td>
+                      <td>48</td>
+                      <td>3,440</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>Edward J. Houghton</strong></td>
-                      <td><strong>2,884</strong></td>
-                      <td><strong>164</strong></td>
-                      <td><strong>64</strong></td>
-                      <td><strong>38</strong></td>
-                      <td><strong>3,150</strong></td>
+                      <td>2,884</td>
+                      <td>164</td>
+                      <td>64</td>
+                      <td>38</td>
+                      <td>3,150</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>Frank A. Connolly</strong></td>
-                      <td><strong>2,848</strong></td>
-                      <td><strong>261</strong></td>
-                      <td><strong>61</strong></td>
-                      <td><strong>41</strong></td>
-                      <td><strong>3,111</strong></td>
+                      <td>2,848</td>
+                      <td>261</td>
+                      <td>61</td>
+                      <td>41</td>
+                      <td>3,111</td>
                     </tr>
                     <tr>
                       <td>Jacob H. Whitfield</td>
@@ -731,43 +957,43 @@
                   <tbody>
                     <tr class="elected">
                       <td><strong><a href="/city-leaders.html#john-j-morrison-1918">John J. Morrison</a></strong></td>
-                      <td><strong>5,763</strong></td>
-                      <td><strong>120</strong></td>
-                      <td><strong>52</strong></td>
-                      <td><strong>69</strong></td>
-                      <td><strong>6,004</strong></td>
+                      <td>5,763</td>
+                      <td>120</td>
+                      <td>52</td>
+                      <td>69</td>
+                      <td>6,004</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>Edward J. Houghton</strong></td>
-                      <td><strong>5,689</strong></td>
-                      <td><strong>151</strong></td>
-                      <td><strong>79</strong></td>
-                      <td><strong>70</strong></td>
-                      <td><strong>5,989</strong></td>
+                      <td>5,689</td>
+                      <td>151</td>
+                      <td>79</td>
+                      <td>70</td>
+                      <td>5,989</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>William C. Jaques</strong></td>
-                      <td><strong>5,607</strong></td>
-                      <td><strong>146</strong></td>
-                      <td><strong>69</strong></td>
-                      <td><strong>86</strong></td>
-                      <td><strong>5,908</strong></td>
+                      <td>5,607</td>
+                      <td>146</td>
+                      <td>69</td>
+                      <td>86</td>
+                      <td>5,908</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>Joseph J. Feaster</strong></td>
-                      <td><strong>5,493</strong></td>
-                      <td><strong>150</strong></td>
-                      <td><strong>92</strong></td>
-                      <td><strong>91</strong></td>
-                      <td><strong>5,826</strong></td>
+                      <td>5,493</td>
+                      <td>150</td>
+                      <td>92</td>
+                      <td>91</td>
+                      <td>5,826</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>Frank A. Connolly</strong></td>
-                      <td><strong>5,480</strong></td>
-                      <td><strong>158</strong></td>
-                      <td><strong>64</strong></td>
-                      <td><strong>77</strong></td>
-                      <td><strong>5,779</strong></td>
+                      <td>5,480</td>
+                      <td>158</td>
+                      <td>64</td>
+                      <td>77</td>
+                      <td>5,779</td>
                     </tr>
                     <tr>
                       <td>C. Raymond Lyons</td>
@@ -860,43 +1086,43 @@
                   <tbody>
                     <tr class="elected">
                       <td><strong>Joseph J. Feaster</strong></td>
-                      <td><strong>7,181</strong></td>
-                      <td><strong>117</strong></td>
-                      <td><strong>69</strong></td>
-                      <td><strong>60</strong></td>
-                      <td><strong>7,427</strong></td>
+                      <td>7,181</td>
+                      <td>117</td>
+                      <td>69</td>
+                      <td>60</td>
+                      <td>7,427</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>George F. Baier</strong></td>
-                      <td><strong>7,040</strong></td>
-                      <td><strong>128</strong></td>
-                      <td><strong>52</strong></td>
-                      <td><strong>72</strong></td>
-                      <td><strong>7,292</strong></td>
+                      <td>7,040</td>
+                      <td>128</td>
+                      <td>52</td>
+                      <td>72</td>
+                      <td>7,292</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>Frank A. Connolly</strong></td>
-                      <td><strong>7,002</strong></td>
-                      <td><strong>126</strong></td>
-                      <td><strong>45</strong></td>
-                      <td><strong>43</strong></td>
-                      <td><strong>7,216</strong></td>
+                      <td>7,002</td>
+                      <td>126</td>
+                      <td>45</td>
+                      <td>43</td>
+                      <td>7,216</td>
                     </tr>
                     <tr class="elected">
                       <td><strong>Jeremiah Donovan</strong></td>
-                      <td><strong>6,924</strong></td>
-                      <td><strong>126</strong></td>
-                      <td><strong>72</strong></td>
-                      <td><strong>64</strong></td>
-                      <td><strong>7,186</strong></td>
+                      <td>6,924</td>
+                      <td>126</td>
+                      <td>72</td>
+                      <td>64</td>
+                      <td>7,186</td>
                     </tr>
                     <tr class="elected">
                       <td><strong><a href="/city-leaders.html#john-j-morrison-1918">John J. Morrison</a></strong></td>
-                      <td><strong>6,878</strong></td>
-                      <td><strong>92</strong></td>
-                      <td><strong>33</strong></td>
-                      <td><strong>63</strong></td>
-                      <td><strong>7,066</strong></td>
+                      <td>6,878</td>
+                      <td>92</td>
+                      <td>33</td>
+                      <td>63</td>
+                      <td>7,066</td>
                     </tr>
                     <tr>
                       <td>Edward A. Brady</td>
@@ -1475,9 +1701,8 @@
     </section>
   </main>
 
-<footer>
+  <footer>
     &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
   </footer>
-
 </body>
 </html>
