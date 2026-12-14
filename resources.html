@@ -54,6 +54,56 @@
     .book-author {
       color: var(--ink);
     }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .category-card {
+      display: block;
+      padding: 1.15rem 1.25rem;
+      background: #efeae0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .category-card:hover,
+    .category-card:focus {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .category-card-title {
+      display: block;
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .category-card-desc {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .more-map-item {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .more-map-item:first-of-type {
+      padding-top: 0.25rem;
+    }
+    .more-map-item:last-of-type {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .more-map-item h4 {
+      margin: 0 0 0.65rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
     .map-thumb-btn {
       display: block;
       width: 100%;
@@ -81,106 +131,6 @@
       color: var(--navy);
       background: #efeae0;
       border-top: 1px solid var(--border);
-    }
-    .ward-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-    .sanborn-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 1024px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      background: #efeae0;
-    }
-    .sanborn-wrapper img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .sanborn-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-    .sanborn-overlay polygon {
-      fill: rgba(139, 38, 29, 0.14);
-      stroke: rgba(139, 38, 29, 0.75);
-      stroke-width: 2;
-      cursor: pointer;
-      transition: fill 0.15s ease, stroke 0.15s ease;
-    }
-    .sanborn-overlay polygon:hover,
-    .sanborn-overlay polygon:focus {
-      fill: rgba(139, 38, 29, 0.34);
-      outline: none;
-    }
-    .sanborn-overlay polygon.selected-poly {
-      fill: rgba(29, 78, 216, 0.24);
-      stroke: #1d4ed8;
-      stroke-width: 2.5;
-    }
-    .sanborn-sheet-label {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      fill: #111827;
-      stroke: rgba(255, 255, 255, 0.92);
-      stroke-width: 3px;
-      paint-order: stroke fill;
-      text-anchor: middle;
-      dominant-baseline: central;
-      pointer-events: none;
-    }
-    .sanborn-handle {
-      fill: #ffffff;
-      stroke: #1d4ed8;
-      stroke-width: 2.5;
-      cursor: grab;
-    }
-    .sanborn-handle:hover,
-    .sanborn-handle.dragging {
-      fill: #fde047;
-      stroke: #8b261d;
-      cursor: grabbing;
-    }
-    .sanborn-editor-bar {
-      display: none;
-      margin-top: 0.75rem;
-      padding: 0.85rem 1rem;
-      background: #efeae0;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
-    }
-    .sanborn-editor-bar.active {
-      display: block;
-    }
-    .sanborn-editor-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-    .sanborn-editor-btn {
-      background: var(--navy);
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 0.35rem 0.7rem;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .sanborn-editor-btn:hover {
-      opacity: 0.92;
     }
   </style>
 </head>
@@ -263,562 +213,90 @@
       </ul>
     </section>
 
-    <section class="resource-section" aria-labelledby="map-1685-rariton-river">
-      <h3 id="map-1685-rariton-river">1685 Map of the "Rariton River"</h3>
-      <a class="map-thumb-btn" href="/images/maps/1685-Raritan-River-map.jpg" target="_blank" rel="noopener">
-        <img src="/images/maps/1685-Raritan-River-map.jpg" alt="1685 Map of the Rariton River, Millstone River, South River, Rarway River, Bound Brook, Green Brook, and Cedar Brook" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-nb-fortified-1776-1777">
-      <h3 id="map-nb-fortified-1776-1777">New Brunswick as Fortified in 1776-1777 Map</h3>
-      <a class="map-thumb-btn" href="/images/maps/new-brunswick-revolutionary-war.jpeg" target="_blank" rel="noopener">
-        <img src="/images/maps/new-brunswick-revolutionary-war.jpeg" alt="New Brunswick as Fortified in 1776-1777 Map" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-nb-copper-tunnel">
-      <h3 id="map-nb-copper-tunnel">Map of New Brunswick Copper Mining Tunnel</h3>
-      <a class="map-thumb-btn" href="/images/maps/NB-tunnel-map.jpeg" target="_blank" rel="noopener">
-        <img src="/images/maps/NB-tunnel-map.jpeg" alt="Map Showing Location etc. of a Tunnel Constructed for Copper Mining about 1750 near Rutgers College, New Brunswick, N.J." />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1800">
-      <h3 id="map-1800">1800 Map of New Brunswick</h3>
-      <a class="map-thumb-btn" href="/images/maps/1800-map.jpeg" target="_blank" rel="noopener">
-        <img src="/images/maps/1800-map.jpeg" alt="1800 Map of New Brunswick, New Jersey" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-historic-nb">
-      <h3 id="map-historic-nb">Historic New Brunswick Map</h3>
-      <a class="map-thumb-btn" href="/images/maps/historic-new-brunswick-map.jpg" target="_blank" rel="noopener">
-        <img src="/images/maps/historic-new-brunswick-map.jpg" alt="Historic New Brunswick Map" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="plan-1829">
-      <h3 id="plan-1829">1829 Plan of the City of New Brunswick</h3>
-      <a class="map-thumb-btn" href="/images/maps/1829-plan.jpeg" target="_blank" rel="noopener">
-        <img src="/images/maps/1829-plan.jpeg" alt="1829 Plan of the City of New Brunswick, New Jersey" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1847-part">
-      <h3 id="map-1847-part">1847 Map of Part of New Brunswick</h3>
-      <a class="map-thumb-btn" href="/images/maps/1847-map-part-of-NB.jpeg" target="_blank" rel="noopener">
-        <img src="/images/maps/1847-map-part-of-NB.jpeg" alt="1847 Map of Part of New Brunswick, New Jersey" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1850">
-      <h3 id="map-1850">1850 Map of New Brunswick</h3>
-      <a class="map-thumb-btn" href="/images/maps/1850-map-NB.jpg" target="_blank" rel="noopener">
-        <img src="/images/maps/1850-map-NB.jpg" alt="1850 Map of New Brunswick, New Jersey" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-dr-canal-1976">
-      <h3 id="map-dr-canal-1976">Delaware and Raritan Canal Historic Map</h3>
-      <a class="map-thumb-btn" href="/images/maps/DandR_canal_1976.jpg" target="_blank" rel="noopener">
-        <img src="/images/maps/DandR_canal_1976.jpg" alt="Delaware and Raritan Canal Historic Map (1976)" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1872">
-      <h3 id="map-1872">1872 Map of New Brunswick, Highland Park, and Princeton</h3>
-      <a class="map-thumb-btn" href="/images/maps/NewBrunswick1872.jpg" target="_blank" rel="noopener">
-        <img src="/images/maps/NewBrunswick1872.jpg" alt="1872 Map of the City of New Brunswick, New Jersey" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1876-wards">
-      <h3 id="map-1876-wards">1876 Ward Maps of New Brunswick</h3>
-      <div class="ward-grid">
-        <a class="map-thumb-btn" href="/images/maps/1876-ward-1.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/1876-ward-1.jpg" alt="1876 Map of First Ward, New Brunswick" />
-          <span class="map-thumb-caption">1st Ward</span>
+    <section class="resource-section" aria-labelledby="map-categories-section">
+      <h3 id="map-categories-section">Map Categories</h3>
+      <p class="resource-meta">Browse New Brunswick, Middlesex County, and Rutgers University map collections by era and type.</p>
+      <div class="category-grid">
+        <a class="category-card" href="/19th-century-nb-maps.html">
+          <span class="category-card-title">19th Century NB Maps</span>
+          <span class="category-card-desc">City plans and ward maps of New Brunswick from 1829 through 1877.</span>
         </a>
-        <a class="map-thumb-btn" href="/images/maps/1876-ward-2.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/1876-ward-2.jpg" alt="1876 Map of Second Ward, New Brunswick" />
-          <span class="map-thumb-caption">2nd Ward</span>
+        <a class="category-card" href="/20th-century-nb-maps.html">
+          <span class="category-card-title">20th Century NB Maps</span>
+          <span class="category-card-desc">Municipal and infrastructure maps of New Brunswick from the 1900s.</span>
         </a>
-        <a class="map-thumb-btn" href="/images/maps/1876-ward-3-4.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/1876-ward-3-4.jpg" alt="1876 Map of Third and Fourth Wards, New Brunswick" />
-          <span class="map-thumb-caption">3rd &amp; 4th Wards</span>
+        <a class="category-card" href="/sanborn-fire-insurance-maps.html">
+          <span class="category-card-title">Sanborn Fire Insurance Maps</span>
+          <span class="category-card-desc">Interactive sheet index maps for New Brunswick and Highland Park (1886–1912).</span>
         </a>
-        <a class="map-thumb-btn" href="/images/maps/1876-ward-5.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/1876-ward-5.jpg" alt="1876 Map of Fifth Ward, New Brunswick" />
-          <span class="map-thumb-caption">5th Ward plus Jamesburg, Spotswood, and Stelton</span>
+        <a class="category-card" href="/middlesex-county-maps.html">
+          <span class="category-card-title">Middlesex County Maps</span>
+          <span class="category-card-desc">Historical maps covering Middlesex County from the American Revolution through 1947.</span>
         </a>
-        <a class="map-thumb-btn" href="/images/maps/1876-ward-6.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/1876-ward-6.jpg" alt="1876 Map of Sixth Ward, New Brunswick" />
-          <span class="map-thumb-caption">6th Ward</span>
+        <a class="category-card" href="/rutgers-university-maps.html">
+          <span class="category-card-title">Rutgers University Maps</span>
+          <span class="category-card-desc">Historical campus, property, and master plan maps of Rutgers University.</span>
         </a>
       </div>
     </section>
 
-    <section class="resource-section" aria-labelledby="map-1877">
-      <h3 id="map-1877">1877 Map of the City of New Brunswick</h3>
-      <a class="map-thumb-btn" href="/images/maps/1877-new-brunswick-map.jpeg" target="_blank" rel="noopener">
-        <img src="/images/maps/1877-new-brunswick-map.jpeg" alt="1877 Map of the City of New Brunswick, Middlesex County, N.J." />
-      </a>
-    </section>
+    <section class="resource-section" aria-labelledby="more-maps-section">
+      <h3 id="more-maps-section">More Maps</h3>
+      <p class="resource-meta">Additional historic, regional, and panoramic maps of New Brunswick and the Raritan Valley.</p>
 
-    <section class="resource-section" aria-labelledby="panorama-1880-waterfront">
-      <h3 id="panorama-1880-waterfront">1880 Panorama of New Brunswick Waterfront</h3>
-      <a class="map-thumb-btn" href="/images/maps/NB_PackardButler-1880.jpg" target="_blank" rel="noopener">
-        <img src="/images/maps/NB_PackardButler-1880.jpg" alt="1880 Panorama of New Brunswick Waterfront by Packard &amp; Butler" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1886-sanborn">
-      <h3 id="map-1886-sanborn">1886 Sanborn Fire Insurance Map of New Brunswick</h3>
-      <p class="resource-meta">Click any numbered sheet on the index map below to open the corresponding high-resolution May 1886 Sanborn sheet at Princeton University Library.</p>
-      <div class="sanborn-wrapper" id="sanbornWrapper">
-        <img src="/images/maps/1886-sanborn-index.png" alt="1886 Sanborn Fire Insurance Index Map of New Brunswick, New Jersey" />
-        <svg id="sanborn-overlay" class="sanborn-overlay" data-map-year="1886" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive 1886 Sanborn Map Sheet Selector">
-          <a href="http://arks.princeton.edu/ark:/88435/w9505258n" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="29,361 121,441 180,368 85,290"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/rj430666k" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="232,428 261,422 288,397 206,334 132,427 206,497"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/ms35tb745" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="207,524 335,525 324,410 232,431 209,489"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/h128ng81v" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="312,365 333,462 440,436 377,330"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/c821gm904" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="330,461 338,525 477,525 439,435"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/7m01bn79n" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="384,527 386,637 444,636 447,645 490,648 486,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/3t945s88w" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="260,525 259,608 383,609 384,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/02870x981" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="190,596 160,623 256,661 257,524 168,526"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/v979v5185" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="52,581 91,679 189,595 167,524"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/qj72p9240" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="100,668 185,762 285,672 156,622"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/ks65hf31f" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="250,709 381,710 386,610 257,610 256,663 288,674"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/g158bk403" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="400,770 493,738 493,649 450,648 445,637 387,637 382,712"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/bc386m316" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="383,845 375,826 414,814 381,710 287,730 296,756 307,783 366,850"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/6m311r40g" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="335,893 329,884 365,852 284,756 209,819 298,926"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/2v23vw501" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="330,884 397,966 451,913 415,817 383,827 386,847 368,849"></polygon></a>
-          <a href="http://arks.princeton.edu/ark:/88435/z316q370t" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="404,772 444,899 550,868 496,739"></polygon></a>
-        </svg>
-      </div>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1892-sanborn">
-      <h3 id="map-1892-sanborn">1892 Sanborn Fire Insurance Map of New Brunswick</h3>
-      <p class="resource-meta">Click any numbered sheet on the index map below to open the corresponding high-resolution March 1892 Sanborn sheet at Princeton University Library.</p>
-      <div class="sanborn-wrapper" id="sanborn1892Wrapper">
-        <img src="/images/maps/1892-sanborn-index.png" alt="1892 Sanborn Fire Insurance Index Map of New Brunswick, New Jersey" />
-        <svg id="sanborn-1892-overlay" class="sanborn-overlay" data-map-year="1892" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive 1892 Sanborn Map Sheet Selector">
-          <!-- Sheet 16 (Cortlandt / Delafield) -->
-          <a href="http://arks.princeton.edu/ark:/88435/w37638878" target="_blank" rel="noopener"><title>Sheet 16 (Cortlandt / Delafield)</title><polygon data-sheet="16" points="53,344 79,367 105,333 81,309"></polygon></a>
-          <!-- Sheet 20 -->
-          <a href="http://arks.princeton.edu/ark:/88435/c534fr04t" target="_blank" rel="noopener"><title>Sheet 20</title><polygon data-sheet="20" points="80,366 178,436 231,369 144,286"></polygon></a>
-          <!-- Sheet 21 -->
-          <a href="http://arks.princeton.edu/ark:/88435/7d278w12r" target="_blank" rel="noopener"><title>Sheet 21</title><polygon data-sheet="21" points="183,428 256,496 285,425 306,419 271,340 245,353"></polygon></a>
-          <!-- Sheet 22 -->
-          <a href="http://arks.princeton.edu/ark:/88435/3n204119t" target="_blank" rel="noopener"><title>Sheet 22</title><polygon data-sheet="22" points="266,318 314,420 348,412 380,407 360,274"></polygon></a>
-          <!-- Sheet 13 -->
-          <a href="http://arks.princeton.edu/ark:/88435/8c97ks53b" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="259,827 342,926 381,893 372,886 406,852 335,763"></polygon></a>
-          <!-- Sheet 14 -->
-          <a href="http://arks.princeton.edu/ark:/88435/4m90dx614" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="221,860 257,899 220,929 255,970 216,1002 224,1010 258,1010 273,1000 268,992 342,929 299,880 257,830"></polygon></a>
-          <!-- Sheet 15 -->
-          <a href="http://arks.princeton.edu/ark:/88435/0v838267v" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="145,761 221,858 291,796 217,702"></polygon></a>
-          <!-- Sheet 16 -->
-          <a href="http://arks.princeton.edu/ark:/88435/w37638878" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="294,794 335,761 316,736 340,713 321,692 340,675 274,649 218,700"></polygon></a>
-          <!-- Sheet 17 -->
-          <a href="http://arks.princeton.edu/ark:/88435/rb68xd96b" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="160,668 199,714 266,650 264,644 206,624"></polygon></a>
-          <!-- Sheet 18 -->
-          <a href="http://arks.princeton.edu/ark:/88435/mp48sf87f" target="_blank" rel="noopener"><title>Sheet 18</title><polygon data-sheet="18" points="216,522 216,625 306,657 310,661 315,522"></polygon></a>
-          <!-- Sheet 12 -->
-          <a href="http://arks.princeton.edu/ark:/88435/d504rn443" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="391,751 345,773 411,852 426,846 421,831 459,820 429,708 376,721"></polygon></a>
-          <!-- Sheet 7 -->
-          <a href="http://arks.princeton.edu/ark:/88435/1v53k0091" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="309,658 342,677 323,692 368,723 430,711 434,608 309,609"></polygon></a>
-          <!-- Sheet 8 -->
-          <a href="http://arks.princeton.edu/ark:/88435/x346d628z" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="434,637 430,711 446,766 535,738 538,650 494,650 492,638"></polygon></a>
-          <!-- Sheet 6 -->
-          <a href="http://arks.princeton.edu/ark:/88435/5m60qv02t" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="434,522 434,637 492,638 494,650 538,650 530,526"></polygon></a>
-          <!-- Sheet 4 -->
-          <a href="http://arks.princeton.edu/ark:/88435/f4752j851" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="383,467 385,522 522,522 486,440"></polygon></a>
-          <!-- Sheet 3 -->
-          <a href="http://arks.princeton.edu/ark:/88435/js956h92q" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="256,523 380,523 380,412 287,428 256,496"></polygon></a>
-          <!-- Sheet 2 -->
-          <a href="http://arks.princeton.edu/ark:/88435/pk02cc83g" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="378,357 384,469 485,439 427,334"></polygon></a>
-          <!-- Sheet 19 -->
-          <a href="http://arks.princeton.edu/ark:/88435/gx41mk96q" target="_blank" rel="noopener"><title>Sheet 19</title><polygon data-sheet="19" points="107,578 142,672 216,603 216,522"></polygon></a>
-          <!-- Sheet 17 (Richard / Plum / French) -->
-          <a href="http://arks.princeton.edu/ark:/88435/rb68xd96b" target="_blank" rel="noopener"><title>Sheet 17 (Richard / Plum / French)</title><polygon data-sheet="17" points="8,617 25,661 123,633 103,579"></polygon></a>
-          <!-- Sheet 11 -->
-          <a href="http://arks.princeton.edu/ark:/88435/hx11xh35f" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="376,881 440,963 494,913 460,818 423,829 424,839"></polygon></a>
-          <!-- Sheet 10 -->
-          <a href="http://arks.princeton.edu/ark:/88435/nk322g455" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="541,887 593,1010 606,1010 630,1001 659,975 626,917 585,863"></polygon></a>
-          <!-- Sheet 9 -->
-          <a href="http://arks.princeton.edu/ark:/88435/sb397b36w" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="446,766 491,908 585,863 535,738"></polygon></a>
-          <!-- Sheet 5 -->
-          <a href="http://arks.princeton.edu/ark:/88435/9c67wp943" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="308,523 307,607 434,608 434,522"></polygon></a>
-        </svg>
-      </div>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1897-sanborn">
-      <h3 id="map-1897-sanborn">1897 Sanborn Fire Insurance Map of New Brunswick and Highland Park</h3>
-      <p class="resource-meta">Click any numbered sheet on the index map below to open the corresponding high-resolution February 1897 Sanborn sheet at Princeton University Library.</p>
-      <div class="sanborn-wrapper" id="sanborn1897Wrapper">
-        <img src="/images/maps/1897-sanborn-index.png" alt="1897 Sanborn Fire Insurance Index Map of New Brunswick and Highland Park, New Jersey" />
-        <svg id="sanborn-1897-overlay" class="sanborn-overlay" data-map-year="1897" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive 1897 Sanborn Map Sheet Selector">
-          <!-- Sheet 2 -->
-          <a href="http://arks.princeton.edu/ark:/88435/xw42nb01z" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="98,298 117,368 147,372 186,337 202,353 173,265"></polygon></a>
-          <!-- Sheet 3 -->
-          <a href="http://arks.princeton.edu/ark:/88435/t722hb91w" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="172,258 204,353 215,371 248,342 294,324 279,288 243,302 236,280 225,282 214,243"></polygon></a>
-          <!-- Sheet 4 -->
-          <a href="http://arks.princeton.edu/ark:/88435/pg15bh007" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="115,368 152,435 155,436 266,430 187,339 147,373"></polygon></a>
-          <!-- Sheet 5 -->
-          <a href="http://arks.princeton.edu/ark:/88435/jq085n08j" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="248,344 214,371 266,432 326,425 296,327"></polygon></a>
-          <!-- Sheet 5 (Throop Ave / Comstock & Sandford) -->
-          <a href="http://arks.princeton.edu/ark:/88435/jq085n08j" target="_blank" rel="noopener"><title>Sheet 5 (Throop Ave / Comstock &amp; Sandford)</title><polygon data-sheet="5" points="254,911 271,930 301,902 284,889"></polygon></a>
-          <!-- Sheet 6 -->
-          <a href="http://arks.princeton.edu/ark:/88435/dz010s16b" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="307,355 325,427 387,427 381,332"></polygon></a>
-          <!-- Sheet 7 -->
-          <a href="http://arks.princeton.edu/ark:/88435/9593tx23h" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="386,381 390,473 483,467 438,376"></polygon></a>
-          <!-- Sheet 8 -->
-          <a href="http://arks.princeton.edu/ark:/88435/5d86p2329" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="166,437 209,541 266,508 242,431"></polygon></a>
-          <!-- Sheet 9 -->
-          <a href="http://arks.princeton.edu/ark:/88435/1n79h641q" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="266,507 246,523 336,523 309,481 332,479 330,431 241,432"></polygon></a>
-          <!-- Sheet 10 -->
-          <a href="http://arks.princeton.edu/ark:/88435/x059c943t" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="331,430 333,480 308,480 336,523 391,523 393,425"></polygon></a>
-          <!-- Sheet 10 (Highland Park) -->
-          <a href="http://arks.princeton.edu/ark:/88435/x059c943t" target="_blank" rel="noopener"><title>Sheet 10 (Highland Park)</title><polygon data-sheet="10" points="749,436 752,455 775,454 771,432"></polygon></a>
-          <!-- Sheet 11 -->
-          <a href="http://arks.princeton.edu/ark:/88435/s7526f523" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="391,474 390,524 506,523 484,471"></polygon></a>
-          <!-- Sheet 11 (French St / Far West) -->
-          <a href="http://arks.princeton.edu/ark:/88435/s7526f523" target="_blank" rel="noopener"><title>Sheet 11 (French St / Far West)</title><polygon data-sheet="11" points="17,662 17,689 33,669 22,654"></polygon></a>
-          <!-- Sheet 12 -->
-          <a href="http://arks.princeton.edu/ark:/88435/ng451k61h" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="62,608 78,644 127,697 187,642 161,615 137,626 118,578"></polygon></a>
-          <!-- Sheet 13 -->
-          <a href="http://arks.princeton.edu/ark:/88435/hq37vq680" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="241,564 226,532 121,578 137,627 161,616 188,642 236,601 206,592 212,587 238,587"></polygon></a>
-          <!-- Sheet 14 -->
-          <a href="http://arks.princeton.edu/ark:/88435/cz30pv759" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="227,532 241,565 237,588 213,587 204,593 288,621 287,524 247,523"></polygon></a>
-          <!-- Sheet 15 -->
-          <a href="http://arks.princeton.edu/ark:/88435/8623j084b" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="321,630 321,592 354,592 358,526 288,523 291,619"></polygon></a>
-          <!-- Sheet 16 -->
-          <a href="http://arks.princeton.edu/ark:/88435/4f16c493r" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="357,526 356,591 435,592 430,526"></polygon></a>
-          <!-- Sheet 16 (Jersey / Railroad) -->
-          <a href="http://arks.princeton.edu/ark:/88435/4f16c493r" target="_blank" rel="noopener"><title>Sheet 16 (Jersey / Railroad)</title><polygon data-sheet="16" points="30,735 59,770 72,759 40,728"></polygon></a>
-          <!-- Sheet 16 (Pennsylvania RR) -->
-          <a href="http://arks.princeton.edu/ark:/88435/4f16c493r" target="_blank" rel="noopener"><title>Sheet 16 (Pennsylvania RR)</title><polygon data-sheet="16" points="590,355 600,376 628,367 617,345"></polygon></a>
-          <!-- Sheet 17 -->
-          <a href="http://arks.princeton.edu/ark:/88435/0r967584p" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="431,526 435,616 517,617 519,554 508,524"></polygon></a>
-          <!-- Sheet 18 -->
-          <a href="http://arks.princeton.edu/ark:/88435/w0892d05h" target="_blank" rel="noopener"><title>Sheet 18</title><polygon data-sheet="18" points="354,639 340,657 384,683 427,664 435,592 323,591 324,632"></polygon></a>
-          <!-- Sheet 19 -->
-          <a href="http://arks.princeton.edu/ark:/88435/r781wj13z" target="_blank" rel="noopener"><title>Sheet 19</title><polygon data-sheet="19" points="394,720 366,731 420,795 425,775 455,765 442,715 429,664 386,682"></polygon></a>
-          <!-- Sheet 20 -->
-          <a href="http://arks.princeton.edu/ark:/88435/mg74qp21w" target="_blank" rel="noopener"><title>Sheet 20</title><polygon data-sheet="20" points="433,617 429,667 445,724 525,691 517,617"></polygon></a>
-          <!-- Sheet 21 -->
-          <a href="http://arks.princeton.edu/ark:/88435/gq67jt28q" target="_blank" rel="noopener"><title>Sheet 21</title><polygon data-sheet="21" points="445,725 485,845 570,822 545,778 525,691"></polygon></a>
-          <!-- Sheet 22 -->
-          <a href="http://arks.princeton.edu/ark:/88435/bz60cz370" target="_blank" rel="noopener"><title>Sheet 22</title><polygon data-sheet="22" points="519,834 572,932 630,889 571,821"></polygon></a>
-          <!-- Sheet 23 -->
-          <a href="http://arks.princeton.edu/ark:/88435/794080277" target="_blank" rel="noopener"><title>Sheet 23</title><polygon data-sheet="23" points="387,819 416,848 445,877 466,860 486,843 457,764 425,775 420,794"></polygon></a>
-          <!-- Sheet 24 -->
-          <a href="http://arks.princeton.edu/ark:/88435/3j333436n" target="_blank" rel="noopener"><title>Sheet 24</title><polygon data-sheet="24" points="226,825 299,901 359,845 286,772"></polygon></a>
-          <!-- Sheet 25 -->
-          <a href="http://arks.princeton.edu/ark:/88435/zs25xb58f" target="_blank" rel="noopener"><title>Sheet 25</title><polygon data-sheet="25" points="286,774 360,849 418,797 349,718"></polygon></a>
-          <!-- Sheet 26 -->
-          <a href="http://arks.princeton.edu/ark:/88435/v118rg66m" target="_blank" rel="noopener"><title>Sheet 26</title><polygon data-sheet="26" points="182,723 254,800 317,745 241,669"></polygon></a>
-          <!-- Sheet 27 -->
-          <a href="http://arks.princeton.edu/ark:/88435/q811km73x" target="_blank" rel="noopener"><title>Sheet 27</title><polygon data-sheet="27" points="241,669 317,746 356,711 331,686 359,670 339,655 351,639 291,621"></polygon></a>
-          <!-- Sheet 27 (Louis / Central) -->
-          <a href="http://arks.princeton.edu/ark:/88435/q811km73x" target="_blank" rel="noopener"><title>Sheet 27 (Louis / Central)</title><polygon data-sheet="27" points="127,436 134,458 156,458 157,436"></polygon></a>
-          <!-- Sheet 28 -->
-          <a href="http://arks.princeton.edu/ark:/88435/kh04dr80c" target="_blank" rel="noopener"><title>Sheet 28</title><polygon data-sheet="28" points="131,693 171,732 291,621 235,601"></polygon></a>
-          <!-- Sheet 29 -->
-          <a href="http://arks.princeton.edu/ark:/88435/fq977w890" target="_blank" rel="noopener"><title>Sheet 29</title><polygon data-sheet="29" points="341,867 390,921 443,875 388,822"></polygon></a>
-          <!-- Sheet 29 (Howard / Throop) -->
-          <a href="http://arks.princeton.edu/ark:/88435/fq977w890" target="_blank" rel="noopener"><title>Sheet 29 (Howard / Throop)</title><polygon data-sheet="29" points="260,938 291,971 346,920 313,889"></polygon></a>
-          <!-- Sheet 30 (Highland Park) -->
-          <a href="http://arks.princeton.edu/ark:/88435/b2773x79v" target="_blank" rel="noopener"><title>Sheet 30 (Highland Park)</title><polygon data-sheet="30" points="605,498 610,522 627,522 629,556 660,583 702,585 702,549 779,538 773,519 714,531 674,531 673,503"></polygon></a>
-          <!-- Sheet 30 (Highland Park North) -->
-          <a href="http://arks.princeton.edu/ark:/88435/b2773x79v" target="_blank" rel="noopener"><title>Sheet 30 (Highland Park North)</title><polygon data-sheet="30" points="682,473 681,495 699,496 699,472"></polygon></a>
-          <!-- Sheet 30 (Highland Park South) -->
-          <a href="http://arks.princeton.edu/ark:/88435/b2773x79v" target="_blank" rel="noopener"><title>Sheet 30 (Highland Park South)</title><polygon data-sheet="30" points="653,600 652,615 676,615 675,600"></polygon></a>
-        </svg>
-      </div>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1904-sanborn">
-      <h3 id="map-1904-sanborn">1904 Sanborn Fire Insurance Map of New Brunswick</h3>
-      <p class="resource-meta">Click any numbered sheet on the index map below to open the corresponding high-resolution July 1904 Sanborn sheet at Princeton University Library.</p>
-      <div class="sanborn-wrapper" id="sanborn1904Wrapper">
-        <img src="/images/maps/1904-sanborn-index.png" alt="1904 Sanborn Fire Insurance Index Map of New Brunswick, New Jersey" />
-        <svg id="sanborn-1904-overlay" class="sanborn-overlay" data-map-year="1904" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive 1904 Sanborn Map Sheet Selector">
-          <!-- Sheet 2 (Cortlandt / Guilden) -->
-          <a href="http://arks.princeton.edu/ark:/88435/xs55mf17p" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="139,364 125,376 109,295 179,267 180,267 214,356 194,339 161,372"></polygon></a>
-          <!-- Sheet 3 (Morrell / Bartlett) -->
-          <a href="http://arks.princeton.edu/ark:/88435/t148fk24c" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="214,357 206,332 178,258 216,241 230,283 241,279 248,298 285,284 301,326 255,343 226,373"></polygon></a>
-          <!-- Sheet 4 (Guilden / Easton) -->
-          <a href="http://arks.princeton.edu/ark:/88435/p8418q31p" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="162,373 196,339 276,429 161,437 126,378 137,366"></polygon></a>
-          <!-- Sheet 5 (Stone / Mine) -->
-          <a href="http://arks.princeton.edu/ark:/88435/jh343v403" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="227,371 254,341 299,326 335,425 276,428"></polygon></a>
-          <!-- Sheet 5 (Throop & Delavan Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/jh343v403" target="_blank" rel="noopener"><title>Sheet 5 (Throop &amp; Delavan)</title><polygon data-sheet="5" points="271,907 293,884 305,898 281,920"></polygon></a>
-          <!-- Sheet 6 (Seminary Pl. / Hamilton) -->
-          <a href="http://arks.princeton.edu/ark:/88435/dv13zw32b" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="312,356 401,320 406,377 387,379 388,423 338,428"></polygon></a>
-          <!-- Sheet 7 (North Riverfront / Hamilton) -->
-          <a href="http://arks.princeton.edu/ark:/88435/9306t141c" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="391,379 441,372 484,463 394,472"></polygon></a>
-          <!-- Sheet 8 (High / Richardson) -->
-          <a href="http://arks.princeton.edu/ark:/88435/5999n550m" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="173,435 250,432 272,505 217,539"></polygon></a>
-          <!-- Sheet 9 (Somerset / George) -->
-          <a href="http://arks.princeton.edu/ark:/88435/1j92g958s" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="254,431 334,427 338,476 316,478 339,514 331,516 260,519 277,505"></polygon></a>
-          <!-- Sheet 10 (Depot Pl. / Somerset) -->
-          <a href="http://arks.princeton.edu/ark:/88435/ws859h760" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="389,425 391,473 393,520 347,516 318,480 341,477 338,427"></polygon></a>
-          <!-- Sheet 11 (Washington / Neilson) -->
-          <a href="http://arks.princeton.edu/ark:/88435/s1784n83p" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="394,473 485,465 507,516 394,521"></polygon></a>
-          <!-- Sheet 11 (French St. Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/s1784n83p" target="_blank" rel="noopener"><title>Sheet 11 (French St.)</title><polygon data-sheet="11" points="16,663 33,645 49,667 31,683"></polygon></a>
-          <!-- Sheet 12 (French / Somerset) -->
-          <a href="http://arks.princeton.edu/ark:/88435/n870zs92m" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="84,609 99,601 127,561 147,628 172,614 197,643 141,693 93,643"></polygon></a>
-          <!-- Sheet 12 (Jersey Ave. Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/n870zs92m" target="_blank" rel="noopener"><title>Sheet 12 (Jersey Ave.)</title><polygon data-sheet="12" points="16,739 25,729 43,743 33,755"></polygon></a>
-          <!-- Sheet 13 (Prospect / French) -->
-          <a href="http://arks.princeton.edu/ark:/88435/hm50tt846" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="139,580 234,531 250,562 250,584 216,587 242,601 220,622 197,643 171,614 151,622"></polygon></a>
-          <!-- Sheet 14 (French / Kirkpatrick) -->
-          <a href="http://arks.princeton.edu/ark:/88435/cv43nz93m" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="236,533 252,523 300,521 298,569 296,617 214,588 250,584 252,564"></polygon></a>
-          <!-- Sheet 15 (Paterson / Bayard) -->
-          <a href="http://arks.princeton.edu/ark:/88435/8336h4013" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="301,520 359,519 360,585 323,587 321,623 298,614 301,570"></polygon></a>
-          <!-- Sheet 16 (George / Bayard / Church) -->
-          <a href="http://arks.princeton.edu/ark:/88435/4b29b809d" target="_blank" rel="noopener"><title>Sheet 16 (Main)</title><polygon data-sheet="16" points="361,521 434,520 435,583 361,585"></polygon></a>
-          <!-- Sheet 16 (Pennsylvania Railroad Bridge Inset) -->
-          <a href="http://arks.princeton.edu/ark:/88435/4b29b809d" target="_blank" rel="noopener"><title>Sheet 16 (Railroad Bridge)</title><polygon data-sheet="16" points="588,353 614,337 626,357 600,373"></polygon></a>
-          <!-- Sheet 16 (Lower West Inset) -->
-          <a href="http://arks.princeton.edu/ark:/88435/4b29b809d" target="_blank" rel="noopener"><title>Sheet 16 (West Inset)</title><polygon data-sheet="16" points="57,725 88,757 77,767 47,734"></polygon></a>
-          <!-- Sheet 17 (Burnet / Hiram / Peace) -->
-          <a href="http://arks.princeton.edu/ark:/88435/0k225d16q" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="436,521 510,519 519,545 521,615 438,612"></polygon></a>
-          <!-- Sheet 18 (Bayard / Liberty / Schureman) -->
-          <a href="http://arks.princeton.edu/ark:/88435/vt150m36w" target="_blank" rel="noopener"><title>Sheet 18</title><polygon data-sheet="18" points="323,586 436,584 433,660 394,682 344,649 356,634 321,623"></polygon></a>
-          <!-- Sheet 19 (Suydam / Redmond / Welton) -->
-          <a href="http://arks.princeton.edu/ark:/88435/r207tr456" target="_blank" rel="noopener"><title>Sheet 19</title><polygon data-sheet="19" points="376,736 374,726 398,716 392,680 432,658 460,759 427,770 431,782 426,790"></polygon></a>
-          <!-- Sheet 20 (New / Morris / Suydam) -->
-          <a href="http://arks.princeton.edu/ark:/88435/mc87ps35n" target="_blank" rel="noopener"><title>Sheet 20</title><polygon data-sheet="20" points="438,612 485,611 523,614 518,649 527,690 449,722 432,657"></polygon></a>
-          <!-- Sheet 21 (Lower Burnet / Canal) -->
-          <a href="http://arks.princeton.edu/ark:/88435/gm80hx44x" target="_blank" rel="noopener"><title>Sheet 21</title><polygon data-sheet="21" points="453,724 528,691 545,776 575,815 486,837"></polygon></a>
-          <!-- Sheet 22 (South Riverfront / Canal) -->
-          <a href="http://arks.princeton.edu/ark:/88435/bv73c253q" target="_blank" rel="noopener"><title>Sheet 22 (South Riverfront)</title><polygon data-sheet="22" points="518,830 574,815 633,887 573,930"></polygon></a>
-          <!-- Sheet 22 (Far West Inset) -->
-          <a href="http://arks.princeton.edu/ark:/88435/bv73c253q" target="_blank" rel="noopener"><title>Sheet 22 (West Inset)</title><polygon data-sheet="22" points="22,779 38,763 49,777 32,794"></polygon></a>
-          <!-- Sheet 23 (George / Throop / Jones) -->
-          <a href="http://arks.princeton.edu/ark:/88435/73666661w" target="_blank" rel="noopener"><title>Sheet 23</title><polygon data-sheet="23" points="397,818 435,783 434,772 462,761 485,844 455,875"></polygon></a>
-          <!-- Sheet 24 (Livingston / Baldwin / Sandford) -->
-          <a href="http://arks.princeton.edu/ark:/88435/3b591b677" target="_blank" rel="noopener"><title>Sheet 24</title><polygon data-sheet="24" points="242,824 295,771 362,842 310,891"></polygon></a>
-          <!-- Sheet 25 (Townsend / Suydam / Welton) -->
-          <a href="http://arks.princeton.edu/ark:/88435/zk51vj87x" target="_blank" rel="noopener"><title>Sheet 25</title><polygon data-sheet="25" points="355,716 421,790 366,840 301,770"></polygon></a>
-          <!-- Sheet 26 (Livingston / Drift / Redmond) -->
-          <a href="http://arks.princeton.edu/ark:/88435/tt44pp96b" target="_blank" rel="noopener"><title>Sheet 26</title><polygon data-sheet="26" points="197,719 250,667 319,738 266,790"></polygon></a>
-          <!-- Sheet 27 (Livingston / New / Morris) -->
-          <a href="http://arks.princeton.edu/ark:/88435/q524jq87p" target="_blank" rel="noopener"><title>Sheet 27 (Livingston / New)</title><polygon data-sheet="27" points="322,738 249,664 298,619 351,634 338,652 360,669 344,685 358,703"></polygon></a>
-          <!-- Sheet 27 (Upper West Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/q524jq87p" target="_blank" rel="noopener"><title>Sheet 27 (West Callout)</title><polygon data-sheet="27" points="138,440 168,438 167,462 145,462"></polygon></a>
-          <!-- Sheet 28 (Livingston / French / Drift) -->
-          <a href="http://arks.princeton.edu/ark:/88435/kd17cv963" target="_blank" rel="noopener"><title>Sheet 28</title><polygon data-sheet="28" points="149,693 245,602 296,620 180,726"></polygon></a>
-          <!-- Sheet 29 (Commercial Ave. / George) -->
-          <a href="http://arks.princeton.edu/ark:/88435/fn107105p" target="_blank" rel="noopener"><title>Sheet 29 (Commercial Ave.)</title><polygon data-sheet="29" points="270,936 323,888 356,919 301,970"></polygon></a>
-          <!-- Sheet 29 (South City Park Area) -->
-          <a href="http://arks.princeton.edu/ark:/88435/fn107105p" target="_blank" rel="noopener"><title>Sheet 29 (South Park Area)</title><polygon data-sheet="29" points="346,864 394,819 447,871 396,916"></polygon></a>
-          <!-- Sheet 30 (Highland Park / Raritan Ave.) -->
-          <a href="http://arks.princeton.edu/ark:/88435/9w032513m" target="_blank" rel="noopener"><title>Sheet 30 (Highland Park Main)</title><polygon data-sheet="30" points="607,510 616,493 669,494 669,521 712,523 768,511 770,531 696,542 696,576 655,575 627,548 626,513"></polygon></a>
-          <!-- Sheet 30 (Highland Park North Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/9w032513m" target="_blank" rel="noopener"><title>Sheet 30 (Highland Park North)</title><polygon data-sheet="30" points="674,467 694,467 694,491 674,490"></polygon></a>
-          <!-- Sheet 30 (Highland Park South Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/9w032513m" target="_blank" rel="noopener"><title>Sheet 30 (Highland Park South)</title><polygon data-sheet="30" points="649,591 670,591 671,607 649,606"></polygon></a>
-          <!-- Sheet 31 (Highland Park East) -->
-          <a href="http://arks.princeton.edu/ark:/88435/6395w920s" target="_blank" rel="noopener"><title>Sheet 31 (Highland Park East)</title><polygon data-sheet="31" points="742,429 759,428 764,448 746,451"></polygon></a>
-          <!-- Sheet 31 (Southwest Throop / Lee Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/6395w920s" target="_blank" rel="noopener"><title>Sheet 31 (Southwest Callout)</title><polygon data-sheet="31" points="230,891 248,875 273,903 263,911 275,925 270,935"></polygon></a>
-          <!-- Sheet 31 (Louis & Hamilton Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/6395w920s" target="_blank" rel="noopener"><title>Sheet 31 (Louis &amp; Hamilton)</title><polygon data-sheet="31" points="136,551 165,541 171,560 143,573"></polygon></a>
-        </svg>
-      </div>
-      <div class="sanborn-editor-bar" id="sanborn1904EditorBar">
-        <strong>1904 Editor Mode (?edit=1):</strong> Click a polygon or drag any corner handle on the 1904 map.
-        <div id="sanborn1904Coords">waiting for selection or drag...</div>
-        <div class="sanborn-editor-controls">
-          <button type="button" class="sanborn-editor-btn" id="addPoint1904Btn">Add point to polygon</button>
-          <button type="button" class="sanborn-editor-btn" id="copyPoints1904Btn">Copy points attribute</button>
-          <button type="button" class="sanborn-editor-btn" id="copyAll1904PolygonsBtn">Copy all modified &lt;polygon&gt; tags</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1910-panoramic">
-      <h3 id="map-1910-panoramic">1910 Panoramic Map of New Brunswick</h3>
-      <a class="map-thumb-btn" href="/images/maps/New_Brunswick_1910-compact.jpg" target="_blank" rel="noopener">
-        <img src="/images/maps/New_Brunswick_1910-compact.jpg" alt="1910 Panoramic Aero View Map of New Brunswick, New Jersey" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1911-sewer-systems">
-      <h3 id="map-1911-sewer-systems">1911 New Brunswick Sewer Systems Map</h3>
-      <a class="map-thumb-btn" href="/images/maps/NewBrunsSewerSystems1911.gif" target="_blank" rel="noopener">
-        <img src="/images/maps/NewBrunsSewerSystems1911.gif" alt="Map Showing the Sewer Systems of the City of New Brunswick, N.J., 1911" />
-      </a>
-    </section>
-
-    <section class="resource-section" aria-labelledby="map-1912-sanborn">
-      <h3 id="map-1912-sanborn">1912 Sanborn Fire Insurance Map of New Brunswick and Highland Park</h3>
-      <p class="resource-meta">Click any numbered sheet on the index map below to open the corresponding high-resolution 1912 Sanborn sheet (Sheets 1–55) at Princeton University Library.</p>
-      <div class="sanborn-wrapper" id="sanborn1912Wrapper">
-        <img src="/images/maps/1912-sanborn-index.png" alt="1912 Sanborn Fire Insurance Index Map of New Brunswick and Highland Park, New Jersey" />
-        <svg id="sanborn-1912-overlay" class="sanborn-overlay" data-map-year="1912" viewBox="0 0 851 1010" preserveAspectRatio="none" aria-label="Interactive 1912 Sanborn Map Sheet Selector">
-          <!-- Sheet 1 (Western / French St. & Louis St. Area) -->
-          <a href="http://arks.princeton.edu/ark:/88435/v692t834c" target="_blank" rel="noopener"><title>Sheet 1</title><polygon data-sheet="1" points="166,503 209,469 235,504 192,540"></polygon></a>
-          <!-- Sheet 2 (Guilden / Cortlandt) -->
-          <a href="http://arks.princeton.edu/ark:/88435/qj72p926z" target="_blank" rel="noopener"><title>Sheet 2</title><polygon data-sheet="2" points="197,541 236,508 255,533 227,552 221,572"></polygon></a>
-          <!-- Sheet 3 (Morrell / Bartlett) -->
-          <a href="http://arks.princeton.edu/ark:/88435/ks65hf34w" target="_blank" rel="noopener"><title>Sheet 3</title><polygon data-sheet="3" points="204,557 191,588 167,583 139,547 143,543 155,549 180,525"></polygon></a>
-          <!-- Sheet 4 (Guilden / Easton) -->
-          <a href="http://arks.princeton.edu/ark:/88435/g158bk422" target="_blank" rel="noopener"><title>Sheet 4</title><polygon data-sheet="4" points="151,581 190,588 202,610 170,626"></polygon></a>
-          <!-- Sheet 5 (Stone / Mine) -->
-          <a href="http://arks.princeton.edu/ark:/88435/b8515q51b" target="_blank" rel="noopener"><title>Sheet 5</title><polygon data-sheet="5" points="194,591 201,565 252,590 205,607"></polygon></a>
-          <!-- Sheet 6 (Seminary Pl. / Hamilton) -->
-          <a href="http://arks.princeton.edu/ark:/88435/6h440v59n" target="_blank" rel="noopener"><title>Sheet 6</title><polygon data-sheet="6" points="224,573 231,552 251,538 283,578 254,588"></polygon></a>
-          <!-- Sheet 7 (North Riverfront / Hamilton) -->
-          <a href="http://arks.princeton.edu/ark:/88435/2r36v065n" target="_blank" rel="noopener"><title>Sheet 7</title><polygon data-sheet="7" points="278,509 300,522 313,564 286,579 251,533"></polygon></a>
-          <!-- Sheet 8 (Raritan Riverfront / North) -->
-          <a href="http://arks.princeton.edu/ark:/88435/z029p6852" target="_blank" rel="noopener"><title>Sheet 8</title><polygon data-sheet="8" points="301,523 323,529 365,568 324,587"></polygon></a>
-          <!-- Sheet 9 (High / Somerset) -->
-          <a href="http://arks.princeton.edu/ark:/88435/tb09j7784" target="_blank" rel="noopener"><title>Sheet 9</title><polygon data-sheet="9" points="167,630 205,612 228,644 191,667"></polygon></a>
-          <!-- Sheet 10 (Somerset / George) -->
-          <a href="http://arks.princeton.edu/ark:/88435/pk02cc86x" target="_blank" rel="noopener"><title>Sheet 10</title><polygon data-sheet="10" points="205,611 243,596 262,621 228,645"></polygon></a>
-          <!-- Sheet 11 (Depot Pl. / Washington) -->
-          <a href="http://arks.princeton.edu/ark:/88435/js956h94p" target="_blank" rel="noopener"><title>Sheet 11</title><polygon data-sheet="11" points="282,581 294,599 279,604 302,617 274,637 242,597"></polygon></a>
-          <!-- Sheet 12 (Washington / Neilson) -->
-          <a href="http://arks.princeton.edu/ark:/88435/f1881p02s" target="_blank" rel="noopener"><title>Sheet 12</title><polygon data-sheet="12" points="286,581 318,568 328,614 309,616 287,603 296,599"></polygon></a>
-          <!-- Sheet 13 (French / Somerset) -->
-          <a href="http://arks.princeton.edu/ark:/88435/9880vt107" target="_blank" rel="noopener"><title>Sheet 13</title><polygon data-sheet="13" points="323,587 367,569 385,602 330,613"></polygon></a>
-          <!-- Sheet 14 (French / Prospect) -->
-          <a href="http://arks.princeton.edu/ark:/88435/5h73pz172" target="_blank" rel="noopener"><title>Sheet 14</title><polygon data-sheet="14" points="150,723 191,700 220,722 193,755"></polygon></a>
-          <!-- Sheet 15 (French / Kirkpatrick) -->
-          <a href="http://arks.princeton.edu/ark:/88435/1r66j325c" target="_blank" rel="noopener"><title>Sheet 15</title><polygon data-sheet="15" points="181,701 171,685 206,660 221,682 241,695 221,722 192,700"></polygon></a>
-          <!-- Sheet 16 (Paterson / Bayard) -->
-          <a href="http://arks.princeton.edu/ark:/88435/x346d630j" target="_blank" rel="noopener"><title>Sheet 16</title><polygon data-sheet="16" points="206,662 241,638 254,656 238,664 261,670 239,692 219,682"></polygon></a>
-          <!-- Sheet 17 (George / Bayard) -->
-          <a href="http://arks.princeton.edu/ark:/88435/sb397b39b" target="_blank" rel="noopener"><title>Sheet 17</title><polygon data-sheet="17" points="243,638 252,628 264,630 270,637 282,639 290,673 266,669 241,665 254,659"></polygon></a>
-          <!-- Sheet 18 (Church / Neilson) -->
-          <a href="http://arks.princeton.edu/ark:/88435/nk322g474" target="_blank" rel="noopener"><title>Sheet 18</title><polygon data-sheet="18" points="307,678 291,674 283,644 309,615 319,651 303,654"></polygon></a>
-          <!-- Sheet 19 (Burnet / Hiram) -->
-          <a href="http://arks.princeton.edu/ark:/88435/ht24wm566" target="_blank" rel="noopener"><title>Sheet 19</title><polygon data-sheet="19" points="310,615 350,614 356,643 318,651"></polygon></a>
-          <!-- Sheet 20 (Peace / Riverfront) -->
-          <a href="http://arks.princeton.edu/ark:/88435/d217qr64c" target="_blank" rel="noopener"><title>Sheet 20</title><polygon data-sheet="20" points="351,613 388,606 400,649 361,657"></polygon></a>
-          <!-- Sheet 21 (Lower Burnet / Canal) -->
-          <a href="http://arks.princeton.edu/ark:/88435/8910jw706" target="_blank" rel="noopener"><title>Sheet 21</title><polygon data-sheet="21" points="192,759 233,790 206,824 166,795"></polygon></a>
-          <!-- Sheet 22 (Livingston / Drift) -->
-          <a href="http://arks.princeton.edu/ark:/88435/4j03d178w" target="_blank" rel="noopener"><title>Sheet 22</title><polygon data-sheet="22" points="193,758 221,723 262,754 233,789"></polygon></a>
-          <!-- Sheet 23 (Livingston / Redmond) -->
-          <a href="http://arks.princeton.edu/ark:/88435/0v838269t" target="_blank" rel="noopener"><title>Sheet 23</title><polygon data-sheet="23" points="224,723 250,687 290,719 263,754"></polygon></a>
-          <!-- Sheet 24 (Livingston / New) -->
-          <a href="http://arks.princeton.edu/ark:/88435/w3763890b" target="_blank" rel="noopener"><title>Sheet 24</title><polygon data-sheet="24" points="250,687 263,670 320,681 290,717"></polygon></a>
-          <!-- Sheet 25 (Bayard / Liberty) -->
-          <a href="http://arks.princeton.edu/ark:/88435/rb68xd989" target="_blank" rel="noopener"><title>Sheet 25</title><polygon data-sheet="25" points="332,651 339,674 346,696 320,692 320,680 307,676 304,655"></polygon></a>
-          <!-- Sheet 26 (Schureman / Morris) -->
-          <a href="http://arks.princeton.edu/ark:/88435/mk61rk061" target="_blank" rel="noopener"><title>Sheet 26</title><polygon data-sheet="26" points="332,651 353,647 366,690 350,696"></polygon></a>
-          <!-- Sheet 27 (Baldwin / Sandford) -->
-          <a href="http://arks.princeton.edu/ark:/88435/gt54kq14z" target="_blank" rel="noopener"><title>Sheet 27</title><polygon data-sheet="27" points="216,820 243,785 281,813 255,849"></polygon></a>
-          <!-- Sheet 28 (Townsend / Suydam) -->
-          <a href="http://arks.princeton.edu/ark:/88435/c247dv224" target="_blank" rel="noopener"><title>Sheet 28</title><polygon data-sheet="28" points="243,783 270,749 309,777 281,811"></polygon></a>
-          <!-- Sheet 29 (Welton / George) -->
-          <a href="http://arks.princeton.edu/ark:/88435/794080309" target="_blank" rel="noopener"><title>Sheet 29</title><polygon data-sheet="29" points="274,747 299,715 336,743 310,775"></polygon></a>
-          <!-- Sheet 30 (Morris / Suydam) -->
-          <a href="http://arks.princeton.edu/ark:/88435/3n204121d" target="_blank" rel="noopener"><title>Sheet 30</title><polygon data-sheet="30" points="302,712 317,693 338,700 348,696 355,716 337,740"></polygon></a>
-          <!-- Sheet 31 (Throop / Lee) -->
-          <a href="http://arks.princeton.edu/ark:/88435/zw12z742q" target="_blank" rel="noopener"><title>Sheet 31</title><polygon data-sheet="31" points="259,849 283,818 321,843 295,876"></polygon></a>
-          <!-- Sheet 32 (Comstock / Delavan) -->
-          <a href="http://arks.princeton.edu/ark:/88435/v405sc50w" target="_blank" rel="noopener"><title>Sheet 32</title><polygon data-sheet="32" points="285,815 311,780 347,806 319,841"></polygon></a>
-          <!-- Sheet 33 (George / Jones) -->
-          <a href="http://arks.princeton.edu/ark:/88435/qb98mh59h" target="_blank" rel="noopener"><title>Sheet 33</title><polygon data-sheet="33" points="312,777 341,745 375,771 350,804"></polygon></a>
-          <!-- Sheet 34 (Neilson / Jones) -->
-          <a href="http://arks.princeton.edu/ark:/88435/kk91fn679" target="_blank" rel="noopener"><title>Sheet 34</title><polygon data-sheet="34" points="352,698 367,694 384,729 372,741 359,753 341,739 359,714"></polygon></a>
-          <!-- Sheet 35 (Commercial Ave. / George) -->
-          <a href="http://arks.princeton.edu/ark:/88435/ft848s74r" target="_blank" rel="noopener"><title>Sheet 35</title><polygon data-sheet="35" points="402,649 410,692 376,707 361,659"></polygon></a>
-          <!-- Sheet 36 (Commercial Ave. / South) -->
-          <a href="http://arks.princeton.edu/ark:/88435/b2773x82x" target="_blank" rel="noopener"><title>Sheet 36</title><polygon data-sheet="36" points="296,880 323,846 361,876 336,907"></polygon></a>
-          <!-- Sheet 37 (City Park / South) -->
-          <a href="http://arks.princeton.edu/ark:/88435/6d56zz745" target="_blank" rel="noopener"><title>Sheet 37</title><polygon data-sheet="37" points="324,843 351,810 390,839 362,872"></polygon></a>
-          <!-- Sheet 38 (Burnet / South) -->
-          <a href="http://arks.princeton.edu/ark:/88435/2n49t383z" target="_blank" rel="noopener"><title>Sheet 38</title><polygon data-sheet="38" points="378,774 418,806 389,837 352,809"></polygon></a>
-          <!-- Sheet 39 (Lower Burnet / Southeast) -->
-          <a href="http://arks.princeton.edu/ark:/88435/xw42nb03x" target="_blank" rel="noopener"><title>Sheet 39</title><polygon data-sheet="39" points="358,755 384,729 395,748 413,759 399,789"></polygon></a>
-          <!-- Sheet 40 (Raritan Riverfront / South) -->
-          <a href="http://arks.princeton.edu/ark:/88435/t435gg113" target="_blank" rel="noopener"><title>Sheet 40</title><polygon data-sheet="40" points="374,707 408,690 429,726 412,737 405,756 396,750"></polygon></a>
-          <!-- Sheet 41 (Far Southeast Riverfront) -->
-          <a href="http://arks.princeton.edu/ark:/88435/pc289m19d" target="_blank" rel="noopener"><title>Sheet 41</title><polygon data-sheet="41" points="412,756 415,739 435,730 453,751 482,760 466,781 438,762 432,767"></polygon></a>
-          <!-- Sheet 42 (Pennsylvania RR / Raritan Crossing) -->
-          <a href="http://arks.princeton.edu/ark:/88435/jm214r276" target="_blank" rel="noopener"><title>Sheet 42</title><polygon data-sheet="42" points="412,547 455,513 486,548 468,559"></polygon></a>
-          <!-- Sheet 42 (Bridge Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/jm214r276" target="_blank" rel="noopener"><title>Sheet 42 (Bridge Callout)</title><polygon data-sheet="42" points="471,690 473,702 484,699 481,687"></polygon></a>
-          <!-- Sheet 43 (Highland Park / North) -->
-          <a href="http://arks.princeton.edu/ark:/88435/dz010s189" target="_blank" rel="noopener"><title>Sheet 43</title><polygon data-sheet="43" points="467,455 498,490 466,518 436,483"></polygon></a>
-          <!-- Sheet 44 (Highland Park / Cleveland) -->
-          <a href="http://arks.princeton.edu/ark:/88435/9593tx26z" target="_blank" rel="noopener"><title>Sheet 44</title><polygon data-sheet="44" points="469,520 501,491 530,525 493,552"></polygon></a>
-          <!-- Sheet 45 (Highland Park / West) -->
-          <a href="http://arks.princeton.edu/ark:/88435/5d86p235r" target="_blank" rel="noopener"><title>Sheet 45</title><polygon data-sheet="45" points="402,563 452,557 446,594 418,596"></polygon></a>
-          <!-- Sheet 46 (Highland Park / Raritan Ave. West) -->
-          <a href="http://arks.princeton.edu/ark:/88435/1n79h643p" target="_blank" rel="noopener"><title>Sheet 46</title><polygon data-sheet="46" points="454,558 488,551 494,593 446,595"></polygon></a>
-          <!-- Sheet 47 (Highland Park / Center) -->
-          <a href="http://arks.princeton.edu/ark:/88435/ww72bd646" target="_blank" rel="noopener"><title>Sheet 47</title><polygon data-sheet="47" points="491,553 519,536 527,591 494,592"></polygon></a>
-          <!-- Sheet 48 (Highland Park / North Central) -->
-          <a href="http://arks.princeton.edu/ark:/88435/s4655j72c" target="_blank" rel="noopener"><title>Sheet 48</title><polygon data-sheet="48" points="522,539 541,535 550,588 530,591"></polygon></a>
-          <!-- Sheet 48 (Highland Park Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/s4655j72c" target="_blank" rel="noopener"><title>Sheet 48 (Highland Park Callout)</title><polygon data-sheet="48" points="443,601 463,600 468,653 449,653"></polygon></a>
-          <!-- Sheet 49 (Highland Park / East Central) -->
-          <a href="http://arks.princeton.edu/ark:/88435/nc580p796" target="_blank" rel="noopener"><title>Sheet 49</title><polygon data-sheet="49" points="545,535 574,529 575,590 553,592"></polygon></a>
-          <!-- Sheet 50 (Highland Park / Fifth Ave.) -->
-          <a href="http://arks.princeton.edu/ark:/88435/hq37vq70k" target="_blank" rel="noopener"><title>Sheet 50</title><polygon data-sheet="50" points="580,529 626,527 624,593 579,590"></polygon></a>
-          <!-- Sheet 51 (Highland Park / South) -->
-          <a href="http://arks.princeton.edu/ark:/88435/cz30pv78r" target="_blank" rel="noopener"><title>Sheet 51</title><polygon data-sheet="51" points="472,652 466,599 502,598 509,647"></polygon></a>
-          <!-- Sheet 52 (Highland Park / Southeast) -->
-          <a href="http://arks.princeton.edu/ark:/88435/8623j087s" target="_blank" rel="noopener"><title>Sheet 52</title><polygon data-sheet="52" points="509,601 551,590 561,639 512,643"></polygon></a>
-          <!-- Sheet 53 (Southwest / Sandford & Comstock) -->
-          <a href="http://arks.princeton.edu/ark:/88435/4f16c495q" target="_blank" rel="noopener"><title>Sheet 53</title><polygon data-sheet="53" points="140,783 171,743 190,757 160,797"></polygon></a>
-          <!-- Sheet 53 (Far Southwest Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/4f16c495q" target="_blank" rel="noopener"><title>Sheet 53 (Far Southwest Callout)</title><polygon data-sheet="53" points="260,902 268,894 327,961 323,963"></polygon></a>
-          <!-- Sheet 54 (West / French St. & Nichol Ave.) -->
-          <a href="http://arks.princeton.edu/ark:/88435/0p096903k" target="_blank" rel="noopener"><title>Sheet 54</title><polygon data-sheet="54" points="130,714 146,706 150,719 132,722"></polygon></a>
-          <!-- Sheet 54 (North Callout) -->
-          <a href="http://arks.princeton.edu/ark:/88435/0p096903k" target="_blank" rel="noopener"><title>Sheet 54 (North Callout)</title><polygon data-sheet="54" points="401,514 422,496 437,512 414,529"></polygon></a>
-        </svg>
-      </div>
-      <div class="sanborn-editor-bar" id="sanborn1912EditorBar">
-        <strong>1912 Editor Mode (?edit=1):</strong> Click a polygon or drag any corner handle on the 1912 map.
-        <div id="sanborn1912Coords">waiting for selection or drag...</div>
-        <div class="sanborn-editor-controls">
-          <button type="button" class="sanborn-editor-btn" id="addPoint1912Btn">Add point to polygon</button>
-          <button type="button" class="sanborn-editor-btn" id="copyPoints1912Btn">Copy points attribute</button>
-          <button type="button" class="sanborn-editor-btn" id="copyAll1912PolygonsBtn">Copy all modified &lt;polygon&gt; tags</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="resource-section" aria-labelledby="middlesex-county-maps">
-      <h3 id="middlesex-county-maps">Middlesex County Maps</h3>
-      <div class="ward-grid">
-        <a class="map-thumb-btn" href="/images/maps/Middlesex-County-Revolutionary-War-Map.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/Middlesex-County-Revolutionary-War-Map.jpg" alt="The County of Middlesex in the Province of New Jersey during the American Revolution" />
-          <span class="map-thumb-caption">Middlesex County During The American Revolution</span>
+      <div class="more-map-item" aria-labelledby="map-1685-rariton-river">
+        <h4 id="map-1685-rariton-river">1685 Map of the "Rariton River"</h4>
+        <a class="map-thumb-btn" href="/images/maps/1685-Raritan-River-map.jpg" target="_blank" rel="noopener">
+          <img src="/images/maps/1685-Raritan-River-map.jpg" alt="1685 Map of the Rariton River, Millstone River, South River, Rarway River, Bound Brook, Green Brook, and Cedar Brook" />
         </a>
-        <a class="map-thumb-btn" href="/images/maps/MiddlesexCounty1781-cropped-rotated.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/MiddlesexCounty1781-cropped-rotated.jpg" alt="1781 Map of Middlesex County by John Hills" />
-          <span class="map-thumb-caption">1781 Map of Middlesex County</span>
+      </div>
+
+      <div class="more-map-item" aria-labelledby="map-nb-fortified-1776-1777">
+        <h4 id="map-nb-fortified-1776-1777">New Brunswick as Fortified in 1776-1777 Map</h4>
+        <a class="map-thumb-btn" href="/images/maps/new-brunswick-revolutionary-war.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/new-brunswick-revolutionary-war.jpeg" alt="New Brunswick as Fortified in 1776-1777 Map" />
         </a>
-        <a class="map-thumb-btn" href="/images/maps/Middlesex-County-1850-map.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/Middlesex-County-1850-map.jpg" alt="1850 Map of Middlesex County, New Jersey" />
-          <span class="map-thumb-caption">1850 Map of Middlesex County</span>
+      </div>
+
+      <div class="more-map-item" aria-labelledby="map-nb-copper-tunnel">
+        <h4 id="map-nb-copper-tunnel">Map of New Brunswick Copper Mining Tunnel</h4>
+        <a class="map-thumb-btn" href="/images/maps/NB-tunnel-map.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/NB-tunnel-map.jpeg" alt="Map Showing Location etc. of a Tunnel Constructed for Copper Mining about 1750 near Rutgers College, New Brunswick, N.J." />
         </a>
-        <a class="map-thumb-btn" href="/images/maps/1861-middlesex-county-map.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/1861-middlesex-county-map.jpg" alt="1861 Map of the County of Middlesex, New Jersey" />
-          <span class="map-thumb-caption">1861 Map of Middlesex County</span>
+      </div>
+
+      <div class="more-map-item" aria-labelledby="map-1800">
+        <h4 id="map-1800">1800 Map of New Brunswick</h4>
+        <a class="map-thumb-btn" href="/images/maps/1800-map.jpeg" target="_blank" rel="noopener">
+          <img src="/images/maps/1800-map.jpeg" alt="1800 Map of New Brunswick, New Jersey" />
         </a>
-        <a class="map-thumb-btn" href="/images/maps/middlesex_county_map_1882.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/middlesex_county_map_1882.jpg" alt="1882 Map of Middlesex County, New Jersey" />
-          <span class="map-thumb-caption">1882 Map of Middlesex County</span>
+      </div>
+
+      <div class="more-map-item" aria-labelledby="map-historic-nb">
+        <h4 id="map-historic-nb">Historic New Brunswick Map</h4>
+        <a class="map-thumb-btn" href="/images/maps/historic-new-brunswick-map.jpg" target="_blank" rel="noopener">
+          <img src="/images/maps/historic-new-brunswick-map.jpg" alt="Historic New Brunswick Map" />
         </a>
-        <a class="map-thumb-btn" href="/images/maps/MiddlesexCounty_1947.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/MiddlesexCounty_1947.jpg" alt="1947 Map of Middlesex County, New Jersey" />
-          <span class="map-thumb-caption">1947 Map of Middlesex County</span>
+      </div>
+
+      <div class="more-map-item" aria-labelledby="map-dr-canal-1976">
+        <h4 id="map-dr-canal-1976">Delaware and Raritan Canal Historic Map</h4>
+        <a class="map-thumb-btn" href="/images/maps/DandR_canal_1976.jpg" target="_blank" rel="noopener">
+          <img src="/images/maps/DandR_canal_1976.jpg" alt="Delaware and Raritan Canal Historic Map (1976)" />
+        </a>
+      </div>
+
+      <div class="more-map-item" aria-labelledby="panorama-1880-waterfront">
+        <h4 id="panorama-1880-waterfront">1880 Panorama of New Brunswick Waterfront</h4>
+        <a class="map-thumb-btn" href="/images/maps/NB_PackardButler-1880.jpg" target="_blank" rel="noopener">
+          <img src="/images/maps/NB_PackardButler-1880.jpg" alt="1880 Panorama of New Brunswick Waterfront by Packard &amp; Butler" />
+        </a>
+      </div>
+
+      <div class="more-map-item" aria-labelledby="map-1910-panoramic">
+        <h4 id="map-1910-panoramic">1910 Panoramic Map of New Brunswick</h4>
+        <a class="map-thumb-btn" href="/images/maps/New_Brunswick_1910-compact.jpg" target="_blank" rel="noopener">
+          <img src="/images/maps/New_Brunswick_1910-compact.jpg" alt="1910 Panoramic Aero View Map of New Brunswick, New Jersey" />
         </a>
       </div>
     </section>
@@ -827,316 +305,5 @@
   <footer>
     &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
   </footer>
-
-  <script>
-    (function () {
-      if (new URLSearchParams(window.location.search).get("edit") === "1") {
-        const SVG_NS = "http://www.w3.org/2000/svg";
-        const bar = document.getElementById("sanbornEditorBar");
-        const coordsOut = document.getElementById("sanbornCoords");
-        const addPointBtn = document.getElementById("addPointBtn");
-        const copyPointsBtn = document.getElementById("copyPointsBtn");
-        const copyAllPolygonsBtn = document.getElementById("copyAllPolygonsBtn");
-
-        const bar1904 = document.getElementById("sanborn1904EditorBar");
-        const coords1904Out = document.getElementById("sanborn1904Coords");
-        const addPoint1904Btn = document.getElementById("addPoint1904Btn");
-        const copyPoints1904Btn = document.getElementById("copyPoints1904Btn");
-        const copyAll1904PolygonsBtn = document.getElementById("copyAll1904PolygonsBtn");
-
-        const bar1912 = document.getElementById("sanborn1912EditorBar");
-        const coords1912Out = document.getElementById("sanborn1912Coords");
-        const addPoint1912Btn = document.getElementById("addPoint1912Btn");
-        const copyPoints1912Btn = document.getElementById("copyPoints1912Btn");
-        const copyAll1912PolygonsBtn = document.getElementById("copyAll1912PolygonsBtn");
-
-        if (bar) bar.classList.add("active");
-        if (bar1904) bar1904.classList.add("active");
-        if (bar1912) bar1912.classList.add("active");
-
-        let selectedPolygon = null;
-        const modifiedPolygons = new Set();
-        const handlesByPolygon = new Map();
-
-        function getReadoutEl(poly) {
-          const svg = poly && poly.ownerSVGElement;
-          if (svg && svg.id === "sanborn-1912-overlay" && coords1912Out) {
-            return coords1912Out;
-          }
-          if (svg && svg.id === "sanborn-1904-overlay" && coords1904Out) {
-            return coords1904Out;
-          }
-          return coordsOut;
-        }
-
-        function clientToSvg(svg, clientX, clientY) {
-          const rect = svg.getBoundingClientRect();
-          const x = Math.max(0, Math.min(851, Math.round(((clientX - rect.left) / rect.width) * 851)));
-          const y = Math.max(0, Math.min(1010, Math.round(((clientY - rect.top) / rect.height) * 1010)));
-          return { x, y };
-        }
-
-        function parsePoints(poly) {
-          return (poly.getAttribute("points") || "")
-            .trim()
-            .split(/\s+/)
-            .filter(Boolean)
-            .map((pair) => {
-              const [x, y] = pair.split(",").map(Number);
-              return { x, y };
-            });
-        }
-
-        function formatPoints(pts) {
-          return pts.map((p) => `${p.x},${p.y}`).join(" ");
-        }
-
-        function getCentroid(pts) {
-          if (!pts.length) return { x: 0, y: 0 };
-          let area = 0;
-          let cx = 0;
-          let cy = 0;
-          for (let i = 0; i < pts.length; i++) {
-            const p0 = pts[i];
-            const p1 = pts[(i + 1) % pts.length];
-            const cross = p0.x * p1.y - p1.x * p0.y;
-            area += cross;
-            cx += (p0.x + p1.x) * cross;
-            cy += (p0.y + p1.y) * cross;
-          }
-          if (Math.abs(area) < 1e-3) {
-            const sum = pts.reduce((acc, p) => ({ x: acc.x + p.x, y: acc.y + p.y }), { x: 0, y: 0 });
-            return { x: Math.round(sum.x / pts.length), y: Math.round(sum.y / pts.length) };
-          }
-          return {
-            x: Math.round(cx / (3 * area)),
-            y: Math.round(cy / (3 * area))
-          };
-        }
-
-        function renderSheetLabels(svg) {
-          let labelsGroup = svg.querySelector("g.sanborn-labels");
-          if (!labelsGroup) {
-            labelsGroup = document.createElementNS(SVG_NS, "g");
-            labelsGroup.setAttribute("class", "sanborn-labels");
-            const handlesGroup = svg.querySelector("g.sanborn-handles");
-            if (handlesGroup) {
-              svg.insertBefore(labelsGroup, handlesGroup);
-            } else {
-              svg.appendChild(labelsGroup);
-            }
-          }
-          labelsGroup.innerHTML = "";
-
-          svg.querySelectorAll("polygon").forEach((poly) => {
-            const sheet = poly.getAttribute("data-sheet");
-            if (!sheet) return;
-            const pts = parsePoints(poly);
-            if (!pts.length) return;
-            const center = getCentroid(pts);
-            const text = document.createElementNS(SVG_NS, "text");
-            text.setAttribute("class", "sanborn-sheet-label");
-            text.setAttribute("x", center.x);
-            text.setAttribute("y", center.y);
-            text.textContent = sheet;
-            labelsGroup.appendChild(text);
-          });
-        }
-
-        function updateReadout(poly) {
-          if (!poly) return;
-          const svg = poly.ownerSVGElement;
-          const year = svg ? (svg.getAttribute("data-map-year") || "") : "";
-          const sheet = poly.getAttribute("data-sheet") || "?";
-          const label = (poly.parentElement && poly.parentElement.querySelector("title"))
-            ? poly.parentElement.querySelector("title").textContent
-            : `Sheet ${sheet}`;
-          const ptsStr = poly.getAttribute("points") || "";
-          const out = getReadoutEl(poly);
-          if (out) out.textContent = `[${year} - ${label}] points="${ptsStr}"`;
-          console.log(`[${year} - ${label}]`, ptsStr);
-        }
-
-        function selectPolygon(poly) {
-          if (selectedPolygon && selectedPolygon !== poly) {
-            selectedPolygon.classList.remove("selected-poly");
-          }
-          selectedPolygon = poly;
-          selectedPolygon.classList.add("selected-poly");
-          updateReadout(poly);
-        }
-
-        function renderHandlesForPolygon(svg, handlesGroup, poly) {
-          const existing = handlesByPolygon.get(poly) || [];
-          existing.forEach((c) => c.remove());
-
-          const pts = parsePoints(poly);
-          const nextHandles = [];
-
-          pts.forEach((pt, idx) => {
-            const circle = document.createElementNS(SVG_NS, "circle");
-            circle.setAttribute("class", "sanborn-handle");
-            circle.setAttribute("cx", pt.x);
-            circle.setAttribute("cy", pt.y);
-            circle.setAttribute("r", "5.5");
-            circle.dataset.vertexIndex = String(idx);
-
-            circle.addEventListener("pointerdown", (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              selectPolygon(poly);
-              circle.setPointerCapture(e.pointerId);
-              circle.classList.add("dragging");
-
-              function onMove(moveEvent) {
-                const next = clientToSvg(svg, moveEvent.clientX, moveEvent.clientY);
-                const currentPts = parsePoints(poly);
-                currentPts[idx] = next;
-                const nextStr = formatPoints(currentPts);
-                poly.setAttribute("points", nextStr);
-                circle.setAttribute("cx", next.x);
-                circle.setAttribute("cy", next.y);
-                modifiedPolygons.add(poly);
-                renderSheetLabels(svg);
-                updateReadout(poly);
-              }
-
-              function onUp() {
-                circle.classList.remove("dragging");
-                circle.removeEventListener("pointermove", onMove);
-                circle.removeEventListener("pointerup", onUp);
-                circle.removeEventListener("pointercancel", onUp);
-              }
-
-              circle.addEventListener("pointermove", onMove);
-              circle.addEventListener("pointerup", onUp);
-              circle.addEventListener("pointercancel", onUp);
-            });
-
-            nextHandles.push(circle);
-            handlesGroup.appendChild(circle);
-          });
-
-          handlesByPolygon.set(poly, nextHandles);
-        }
-
-        document.querySelectorAll(".sanborn-overlay").forEach((svg) => {
-          renderSheetLabels(svg);
-
-          const handlesGroup = document.createElementNS(SVG_NS, "g");
-          handlesGroup.setAttribute("class", "sanborn-handles");
-          handlesGroup.dataset.forSvg = svg.id;
-          svg.appendChild(handlesGroup);
-
-          const polygons = Array.from(svg.querySelectorAll("polygon"));
-          polygons.forEach((poly) => {
-            poly.addEventListener("click", (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              selectPolygon(poly);
-            });
-
-            renderHandlesForPolygon(svg, handlesGroup, poly);
-
-            const parentLink = poly.closest("a");
-            if (parentLink) {
-              parentLink.addEventListener("click", (e) => {
-                e.preventDefault();
-                selectPolygon(poly);
-              });
-            }
-          });
-        });
-
-        function handleAddPoint(fallbackOut) {
-          if (!selectedPolygon) {
-            if (fallbackOut) fallbackOut.textContent = "Select a polygon first before adding a point.";
-            return;
-          }
-          const pts = parsePoints(selectedPolygon);
-          if (pts.length < 2) return;
-
-          let bestEdgeIndex = 0;
-          let maxDistSq = -1;
-          for (let i = 0; i < pts.length; i++) {
-            const a = pts[i];
-            const b = pts[(i + 1) % pts.length];
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq > maxDistSq) {
-              maxDistSq = distSq;
-              bestEdgeIndex = i;
-            }
-          }
-
-          const p1 = pts[bestEdgeIndex];
-          const p2 = pts[(bestEdgeIndex + 1) % pts.length];
-          const mid = {
-            x: Math.round((p1.x + p2.x) / 2),
-            y: Math.round((p1.y + p2.y) / 2)
-          };
-
-          pts.splice(bestEdgeIndex + 1, 0, mid);
-          selectedPolygon.setAttribute("points", formatPoints(pts));
-          modifiedPolygons.add(selectedPolygon);
-
-          const svg = selectedPolygon.ownerSVGElement;
-          const handlesGroup = svg ? svg.querySelector("g.sanborn-handles") : null;
-          if (svg && handlesGroup) {
-            renderHandlesForPolygon(svg, handlesGroup, selectedPolygon);
-            renderSheetLabels(svg);
-          }
-          updateReadout(selectedPolygon);
-        }
-
-        function handleCopyPoints() {
-          if (!selectedPolygon) return;
-          const ptsStr = selectedPolygon.getAttribute("points") || "";
-          navigator.clipboard?.writeText(ptsStr).catch(() => {});
-        }
-
-        function handleCopyAll(svgFilterId) {
-          let list = modifiedPolygons.size
-            ? Array.from(modifiedPolygons)
-            : (selectedPolygon ? [selectedPolygon] : []);
-          if (svgFilterId) {
-            const filtered = list.filter((p) => p.ownerSVGElement && p.ownerSVGElement.id === svgFilterId);
-            if (filtered.length) {
-              list = filtered;
-            } else {
-              list = Array.from(document.querySelectorAll(`#${svgFilterId} polygon`));
-            }
-          }
-          if (!list.length) return;
-          const output = list.map((p) => {
-            const svg = p.ownerSVGElement;
-            const year = svg ? (svg.getAttribute("data-map-year") || "") : "";
-            const titleText = (p.parentElement && p.parentElement.querySelector("title"))
-              ? p.parentElement.querySelector("title").textContent
-              : `Sheet ${p.getAttribute("data-sheet") || ""}`;
-            return `<!-- ${year} - ${titleText} -->\n<polygon data-sheet="${p.getAttribute("data-sheet")}" points="${p.getAttribute("points")}"></polygon>`;
-          }).join("\n");
-          navigator.clipboard?.writeText(output).catch(() => {});
-        }
-
-        if (addPointBtn) addPointBtn.addEventListener("click", () => handleAddPoint(coordsOut));
-        if (copyPointsBtn) copyPointsBtn.addEventListener("click", handleCopyPoints);
-        if (copyAllPolygonsBtn) copyAllPolygonsBtn.addEventListener("click", () => handleCopyAll());
-
-        if (addPoint1904Btn) addPoint1904Btn.addEventListener("click", () => handleAddPoint(coords1904Out));
-        if (copyPoints1904Btn) copyPoints1904Btn.addEventListener("click", handleCopyPoints);
-        if (copyAll1904PolygonsBtn) {
-          copyAll1904PolygonsBtn.addEventListener("click", () => handleCopyAll("sanborn-1904-overlay"));
-        }
-
-        if (addPoint1912Btn) addPoint1912Btn.addEventListener("click", () => handleAddPoint(coords1912Out));
-        if (copyPoints1912Btn) copyPoints1912Btn.addEventListener("click", handleCopyPoints);
-        if (copyAll1912PolygonsBtn) {
-          copyAll1912PolygonsBtn.addEventListener("click", () => handleCopyAll("sanborn-1912-overlay"));
-        }
-      }
-    })();
-  </script>
 </body>
 </html>
