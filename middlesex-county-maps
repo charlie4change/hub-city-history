@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Middlesex County Maps — Hub City History</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .breadcrumb-link {
+      display: inline-block;
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .breadcrumb-link:hover {
+      text-decoration: underline;
+    }
+    .resource-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .resource-section h3 {
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+    .map-thumb-btn {
+      display: block;
+      width: 100%;
+      max-width: 1024px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #efeae0;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      text-decoration: none;
+    }
+    .map-thumb-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><a href="/">Hub City History</a></h1>
+      <p>The Rich History of the City of New Brunswick, New Jersey</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="/oldest-buildings.html">Oldest Buildings</a>
+      <a href="/significant-events.html">Significant Events</a>
+      <a href="/local-government.html">Local Government</a>
+      <a href="/city-leaders.html">City Leaders</a>
+      <a href="/election-results.html">Election Results</a>
+      <a href="/school-system.html">School System</a>
+      <a href="/parking-authority.html">Parking Authority</a>
+      <a href="/housing-authority.html">Housing Authority</a>
+      <a href="/rutgers-university.html">Rutgers University</a>
+      <a href="/population-data.html">Population Data</a>
+      <a class="active" href="/resources.html">Resources</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <p><a class="breadcrumb-link" href="/resources.html">&larr; Back to Resources</a></p>
+    <h2>Middlesex County Maps</h2>
+    <p class="lead">Historical maps of Middlesex County, New Jersey from the American Revolution through the mid-20th century.</p>
+
+    <section class="resource-section" aria-labelledby="map-middlesex-rev-war">
+      <h3 id="map-middlesex-rev-war">Middlesex County During The American Revolution</h3>
+      <a class="map-thumb-btn" href="/images/maps/Middlesex-County-Revolutionary-War-Map.jpg" target="_blank" rel="noopener">
+        <img src="/images/maps/Middlesex-County-Revolutionary-War-Map.jpg" alt="The County of Middlesex in the Province of New Jersey during the American Revolution" />
+      </a>
+    </section>
+
+    <section class="resource-section" aria-labelledby="map-middlesex-1781">
+      <h3 id="map-middlesex-1781">1781 Map of Middlesex County</h3>
+      <a class="map-thumb-btn" href="/images/maps/MiddlesexCounty1781-cropped-rotated.jpg" target="_blank" rel="noopener">
+        <img src="/images/maps/MiddlesexCounty1781-cropped-rotated.jpg" alt="1781 Map of Middlesex County by John Hills" />
+      </a>
+    </section>
+
+    <section class="resource-section" aria-labelledby="map-middlesex-1850">
+      <h3 id="map-middlesex-1850">1850 Map of Middlesex County</h3>
+      <a class="map-thumb-btn" href="/images/maps/Middlesex-County-1850-map.jpg" target="_blank" rel="noopener">
+        <img src="/images/maps/Middlesex-County-1850-map.jpg" alt="1850 Map of Middlesex County, New Jersey" />
+      </a>
+    </section>
+
+    <section class="resource-section" aria-labelledby="map-middlesex-1861">
+      <h3 id="map-middlesex-1861">1861 Map of Middlesex County</h3>
+      <a class="map-thumb-btn" href="/images/maps/1861-middlesex-county-map.jpg" target="_blank" rel="noopener">
+        <img src="/images/maps/1861-middlesex-county-map.jpg" alt="1861 Map of the County of Middlesex, New Jersey" />
+      </a>
+    </section>
+
+    <section class="resource-section" aria-labelledby="map-middlesex-1882">
+      <h3 id="map-middlesex-1882">1882 Map of Middlesex County</h3>
+      <a class="map-thumb-btn" href="/images/maps/middlesex_county_map_1882.jpg" target="_blank" rel="noopener">
+        <img src="/images/maps/middlesex_county_map_1882.jpg" alt="1882 Map of Middlesex County, New Jersey" />
+      </a>
+    </section>
+
+    <section class="resource-section" aria-labelledby="map-middlesex-1947">
+      <h3 id="map-middlesex-1947">1947 Map of Middlesex County</h3>
+      <a class="map-thumb-btn" href="/images/maps/MiddlesexCounty_1947.jpg" target="_blank" rel="noopener">
+        <img src="/images/maps/MiddlesexCounty_1947.jpg" alt="1947 Map of Middlesex County, New Jersey" />
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
+  </footer>
+</body>
+</html>
