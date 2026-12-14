@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resources — Hub City History</title>
+  <title>20th Century NB Maps — Hub City History</title>
   <link rel="stylesheet" href="/styles.css" />
   <style>
+    .breadcrumb-link {
+      display: inline-block;
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .breadcrumb-link:hover {
+      text-decoration: underline;
+    }
     .resource-section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -14,98 +24,11 @@
       margin-bottom: 1.5rem;
     }
     .resource-section h3 {
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.75rem;
       padding-bottom: 0.4rem;
       border-bottom: 2px solid var(--border);
       color: var(--navy);
       font-size: 1.35rem;
-    }
-    .resource-meta {
-      margin: 0 0 1rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    .book-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .book-list li {
-      padding: 0.65rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 1rem;
-      line-height: 1.5;
-    }
-    .book-list li:first-child {
-      padding-top: 0;
-    }
-    .book-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-    .book-list a {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .book-list a:hover {
-      text-decoration: underline;
-    }
-    .book-author {
-      color: var(--ink);
-    }
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin-top: 0.75rem;
-    }
-    .category-card {
-      display: flex;
-      flex-direction: column;
-      background: #efeae0;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      text-decoration: none;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .category-card:hover,
-    .category-card:focus {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .category-card-thumb {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border);
-    }
-    .category-card-title {
-      display: block;
-      padding: 0.75rem 0.95rem;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.3;
-    }
-    .more-map-item {
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .more-map-item:first-of-type {
-      padding-top: 0.25rem;
-    }
-    .more-map-item:last-of-type {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-    .more-map-item h4 {
-      margin: 0 0 0.65rem;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--navy);
     }
     .map-thumb-btn {
       display: block;
@@ -124,16 +47,6 @@
       display: block;
       width: 100%;
       height: auto;
-    }
-    .map-thumb-caption {
-      display: block;
-      padding: 0.65rem 0.9rem;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--navy);
-      background: #efeae0;
-      border-top: 1px solid var(--border);
     }
   </style>
 </head>
@@ -162,138 +75,34 @@
   </nav>
 
   <main class="container">
-    <h2>Resources</h2>
-    <p class="lead">See below for links to books about our city's history and a collection of historic maps that focus on New Brunswick and Middlesex County.</p>
+    <p><a class="breadcrumb-link" href="/resources.html">&larr; Back to Resources</a></p>
+    <h2>20th Century NB Maps</h2>
+    <p class="lead">Historic municipal, street, and infrastructure maps of New Brunswick from the 1900s.</p>
 
-    <section class="resource-section" aria-labelledby="books-section">
-      <h3 id="books-section">Books</h3>
-      <p class="resource-meta">Historical volumes and published references.</p>
-      <ul class="book-list" id="booksList">
-        <li>
-          <a href="https://kenlew.com/collections/newbrunswick/ViewsofNewBrunswickNewJerseyPublishedbyLHNelsonCoofPortlandMaine1905/" target="_blank" rel="noopener">Views of New Brunswick, New Jersey</a>
-          <span class="book-author">published by L. H. Nelson Co., Portland, Maine (1905)</span>
-        </li>
-        <li>
-          <a href="https://ia801408.us.archive.org/9/items/newbrunswicknewj00wall/newbrunswicknewj00wall.pdf" target="_blank" rel="noopener">New Brunswick in the World War, 1917–1918</a>
-          <span class="book-author">by John P. Wall (1921)</span>
-        </li>
-        <li>
-          <a href="https://ia601909.us.archive.org/14/items/historyofrutgers00dema/historyofrutgers00dema.pdf" target="_blank" rel="noopener">A History of Rutgers College, 1766–1924</a>
-          <span class="book-author">by William H. S. Demarest (1924)</span>
-        </li>
-        <li>
-          <a href="https://dn720006.ca.archive.org/0/items/newbrunswickinhi00bene_0/newbrunswickinhi00bene_0.pdf" target="_blank" rel="noopener">New Brunswick in History</a>
-          <span class="book-author">by William H. Benedict (1925)</span>
-        </li>
-        <li>
-          <a href="https://kenlew.com/collections/newbrunswick/TheOfficialBookofNewBrunswick/" target="_blank" rel="noopener">The Official Book of New Brunswick</a>
-          <span class="book-author">(1927)</span>
-        </li>
-        <li>
-          <a href="https://kenlew.com/collections/newbrunswick/250_and_200/OnthehighwayNewBrunswick16801930SupplementtotheSundayTimesNewBrunswickNJOctober51930/" target="_blank" rel="noopener">New Brunswick On The Highway</a>
-          <span class="book-author">Supplement to the Sunday Times (1930)</span>
-        </li>
-        <li>
-          <a href="https://kenlew.com/collections/newbrunswick/250_and_200/PictorialHistoryofNewBrunswick/" target="_blank" rel="noopener">Pictorial History of New Brunswick</a>
-          <span class="book-author">(1930)</span>
-        </li>
-        <li>
-          <a href="https://dn760109.eu.archive.org/0/items/chroniclesofnewb00wall/chroniclesofnewb00wall.pdf" target="_blank" rel="noopener">Chronicles of New Brunswick, N.J., 1667–1931</a>
-          <span class="book-author">by John P. Wall (1931)</span>
-        </li>
-        <li>
-          <a href="https://kenlew.com/collections/newbrunswick/ArchitecturalHistoryofNewBrunswick1976/index.html" target="_blank" rel="noopener">Architectural History of New Brunswick, New Jersey 1681–1900</a>
-          <span class="book-author">by Barbara Cyviner Listokin (1976)</span>
-        </li>
-        <li>
-          <a href="https://kenlew.com/collections/newbrunswick/NewBrunswickYesterdayAPictorialGlimpsepublishedbyFirstSavings1977/" target="_blank" rel="noopener">New Brunswick Yesterday: A Pictorial Glimpse</a>
-          <span class="book-author">published by First Savings (1977)</span>
-        </li>
-        <li>
-          <a href="http://www.nbfplarchive.org/nbrevitalization/files/nb__nj_histories/the_tercentennial_lectures.pdf" target="_blank" rel="noopener">The Tercentennial Lectures</a>
-          <span class="book-author">(1980)</span>
-        </li>
-      </ul>
+    <section class="resource-section" aria-labelledby="map-1911-sewer-systems">
+      <h3 id="map-1911-sewer-systems">1911 New Brunswick Sewer Systems Map</h3>
+      <a class="map-thumb-btn" href="/images/maps/NewBrunsSewerSystems1911.gif" target="_blank" rel="noopener">
+        <img src="/images/maps/NewBrunsSewerSystems1911.gif" alt="Map Showing the Sewer Systems of the City of New Brunswick, N.J., 1911" />
+      </a>
     </section>
 
-    <section class="resource-section" aria-labelledby="maps-by-category-section">
-      <h3 id="maps-by-category-section">Maps by Category</h3>
-      <div class="category-grid">
-        <a class="category-card" href="/19th-century-nb-maps.html">
-          <img class="category-card-thumb" src="/images/maps/1876-ward-3-4.jpg" alt="1876 Map of Third and Fourth Wards, New Brunswick" />
-          <span class="category-card-title">19th Century NB Maps</span>
-        </a>
-        <a class="category-card" href="/20th-century-nb-maps.html">
-          <img class="category-card-thumb" src="/images/maps/NewBrunsSewerSystems1911.gif" alt="Map Showing the Sewer Systems of the City of New Brunswick, N.J., 1911" />
-          <span class="category-card-title">20th Century NB Maps</span>
-        </a>
-        <a class="category-card" href="/sanborn-fire-insurance-maps.html">
-          <img class="category-card-thumb" src="/images/maps/1904-sanborn-index.png" alt="1904 Fire Insurance Index Map of New Brunswick, New Jersey" />
-          <span class="category-card-title">Fire Insurance Maps</span>
-        </a>
-        <a class="category-card" href="/middlesex-county-maps.html">
-          <img class="category-card-thumb" src="/images/maps/Middlesex-County-1850-map.jpg" alt="1850 Map of Middlesex County, New Jersey" />
-          <span class="category-card-title">Middlesex County Maps</span>
-        </a>
-        <a class="category-card" href="/rutgers-university-maps.html">
-          <img class="category-card-thumb" src="/images/maps/rutgers-map-with-building-drawings.jpeg" alt="Illustrated Map of Rutgers University, New Brunswick, New Jersey" />
-          <span class="category-card-title">Rutgers University Maps</span>
-        </a>
-      </div>
+    <section class="resource-section" aria-labelledby="map-boylan-nb">
+      <h3 id="map-boylan-nb">Boylan Map of New Brunswick</h3>
+      <a class="map-thumb-btn" href="/images/maps/boylan-map-cropped.png" target="_blank" rel="noopener">
+        <img src="/images/maps/boylan-map-cropped.png" alt="Map of the City of New Brunswick, New Jersey by William H. Boylan, Architect" />
+      </a>
     </section>
 
-    <section class="resource-section" aria-labelledby="more-maps-section">
-      <h3 id="more-maps-section">More Maps</h3>
-      <p class="resource-meta">Additional historic, regional, and panoramic maps of New Brunswick and the Raritan Valley.</p>
+    <section class="resource-section" aria-labelledby="map-schneider-brothers-nb">
+      <h3 id="map-schneider-brothers-nb">Schneider Brothers Map of New Brunswick</h3>
+      <a class="map-thumb-btn" href="/images/maps/schneider-bros-map-of-NB.jpeg" target="_blank" rel="noopener">
+        <img src="/images/maps/schneider-bros-map-of-NB.jpeg" alt="Schneider Brothers Map of the City of New Brunswick, New Jersey" />
+      </a>
+    </section>
+  </main>
 
-      <div class="more-map-item" aria-labelledby="map-1678-1688-inians-ferry">
-        <h4 id="map-1678-1688-inians-ferry">1678-1688 Map of Inian's Ferry and Vicinity</h4>
-        <a class="map-thumb-btn" href="/images/maps/inians-ferry-map.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/inians-ferry-map.jpg" alt="1678-1688 Map of Inian's Ferry and Vicinity" />
-        </a>
-      </div>
-
-      <div class="more-map-item" aria-labelledby="map-1681-1800-nb-farms">
-        <h4 id="map-1681-1800-nb-farms">1681-1800 Map of New Brunswick Farms, Fields &amp; Plots</h4>
-        <a class="map-thumb-btn" href="/images/maps/benedict-historical-NB-map.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/benedict-historical-NB-map.jpg" alt="1681-1800 Map of New Brunswick Farms, Fields &amp; Plots" />
-        </a>
-      </div>
-
-      <div class="more-map-item" aria-labelledby="map-1685-rariton-river">
-        <h4 id="map-1685-rariton-river">1685 Map of the "Rariton River"</h4>
-        <a class="map-thumb-btn" href="/images/maps/1685-Raritan-River-map.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/1685-Raritan-River-map.jpg" alt="1685 Map of the Rariton River, Millstone River, South River, Rarway River, Bound Brook, Green Brook, and Cedar Brook" />
-        </a>
-      </div>
-
-      <div class="more-map-item" aria-labelledby="map-1769-survey">
-        <h4 id="map-1769-survey">1769 Survey of New Brunswick</h4>
-        <a class="map-thumb-btn" href="/images/maps/1769-survey.jpg" target="_blank" rel="noopener">
-          <img src="/images/maps/1769-survey.jpg" alt="1769 Survey of New Brunswick, New Jersey" />
-        </a>
-      </div>
-
-      <div class="more-map-item" aria-labelledby="map-nb-fortified-1776-1777">
-        <h4 id="map-nb-fortified-1776-1777">New Brunswick as Fortified in 1776-1777 Map</h4>
-        <a class="map-thumb-btn" href="/images/maps/new-brunswick-revolutionary-war.jpeg" target="_blank" rel="noopener">
-          <img src="/images/maps/new-brunswick-revolutionary-war.jpeg" alt="New Brunswick as Fortified in 1776-1777 Map" />
-        </a>
-      </div>
-
-      <div class="more-map-item" aria-labelledby="map-nb-copper-tunnel">
-        <h4 id="map-nb-copper-tunnel">Map of New Brunswick Copper Mining Tunnel</h4>
-        <a class="map-thumb-btn" href="/images/maps/NB-tunnel-map.jpeg" target="_blank" rel="noopener">
-          <img src="/images/maps/NB-tunnel-map.jpeg" alt="Map Showing Location etc. of a Tunnel Constructed for Copper Mining about 1750 near Rutgers College, New Brunswick, N.J." />
-        </a>
-      </div>
-
-      <div class="more-map-item" aria-labelledby="map-1800">
-        <h4 id="map-1800">1800 Map of New Brunswick</h4>
-        <a class="map-thumb-btn" href="/images/maps/1800-map.jpeg" target="_blank" rel="noopener">
-          <img src="/images/maps/1800-map.jpeg" alt="1800 Map of New Brunswick, New Jersey" />
-        </a>
-      </div>
-
-      <div class="more-map-item" aria-labelledby="map-dr-canal-1976">
-        <h
+  <footer>
+    &copy; 2026 HubCityHistory.com &middot; New Brunswick, New Jersey
+  </footer>
+</body>
+</html>
